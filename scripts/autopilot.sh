@@ -29,13 +29,26 @@ sig()    { grep -E '^(FAIL|FIX)' .git/fix-input.txt 2>/dev/null | cut -c1-70 | s
 
 WORK_PERM=(--permission-mode acceptEdits --permission-prompts none --allowedTools "Bash(pnpm *)" "Bash(npm *)" "Bash(npx playwright *)" "Bash(npx astro *)" "Bash(node *)" "Bash(git switch *)" "Bash(git checkout -b *)" "Bash(git add *)" "Bash(git commit *)" "Bash(git status *)" "Bash(git log *)" "Bash(git diff *)" "Bash(git fetch *)" "Bash(git show *)" "Bash(mkdir *)" "Bash(mv *)" "Bash(cp *)" "Bash(ls *)" "Bash(bash scripts/*)")
 
-work() {  # $1 prompt, $2 optional model override → live feed to terminal + docs/metrics/live.log; prints result text
+work() {  # $1 prompt, $2 optional model override → live feed + docs/metrics/live.log; prints result text.
+          # Watchdog: if no agent activity for IDLE_MIN minutes (model hung / provider stuck), stop the step.
   CUR_MODEL=${2:-$OMNI_MODEL}; rm -f .git/last-result.txt
   echo "──── $(date '+%H:%M:%S') $1 (model ${CUR_MODEL}) ────" | tee -a docs/metrics/live.log >&2
-  OMNI_MODEL_OVERRIDE="${2:-}" bash scripts/omni.sh -p "$1" "${WORK_PERM[@]}" --output-format stream-json --verbose 2>>"$LOG" \
-    | python3 scripts/live-view.py --result .git/last-result.txt | tee -a docs/metrics/live.log >&2
+  ( OMNI_MODEL_OVERRIDE="${2:-}" bash scripts/omni.sh -p "$1" "${WORK_PERM[@]}" --output-format stream-json --verbose 2>>"$LOG" \
+      | python3 scripts/live-view.py --result .git/last-result.txt | tee -a docs/metrics/live.log >&2 ) &
+  local pid=$! idle mt
+  while kill -0 "$pid" 2>/dev/null; do
+    sleep 20
+    mt=$(stat -f %m docs/metrics/live.log 2>/dev/null || stat -c %Y docs/metrics/live.log)
+    idle=$(( $(date +%s) - mt ))
+    if [ "$idle" -gt $(( ${IDLE_MIN:-8} * 60 )) ]; then
+      echo "$(date '+%F %T') ⚠ no agent activity for ${IDLE_MIN:-8} min (model ${CUR_MODEL} stuck?) — stopping this step" | tee -a "$LOG" docs/metrics/live.log >&2
+      pkill -P "$pid" 2>/dev/null; kill "$pid" 2>/dev/null; jr step "" STALLED "$1"; break
+    fi
+  done
+  wait "$pid" 2>/dev/null
   cat .git/last-result.txt 2>/dev/null
 }
+
 run_plan() {  # planning on the worker lane, validated by script; one retry with the errors
   local res st br try
   for try in 1 2; do
