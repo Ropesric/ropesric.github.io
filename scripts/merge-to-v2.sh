@@ -3,7 +3,7 @@
 #   bash scripts/merge-to-v2.sh E0-S01
 # 1) zero-token gate (scripts/verify-gate.sh)  2) Claude Pro verdict (/verify-story), cached per commit
 # 3) push the branch to origin, open a PR into v2, wait for CI, merge with "Rebase and merge" (never merge commits)  4) journal
-# Exit 0 merged · 1 gate/brain said FIX (see .git/fix-input.txt) · 2 error · 4 branch had no commits
+# Exit 0 merged · 1 gate/brain said FIX (see .git/fix-input.txt) · 2 error · 4 branch had no commits · 5 Claude Pro review unavailable (limit)
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
 ID=${1:?usage: merge-to-v2.sh <STORY-ID or scrum branch>}; BASE=v2
@@ -37,7 +37,7 @@ if [ ! -f "$V/pass-$SHA" ]; then
   rev=$(echo "$out" | jq -r '.result // ""' 2>/dev/null)
   mkdir -p docs/metrics/reviews; printf '# Claude review %s (%s) @ %s\n\n%s\n' "$ID" "$(date '+%F %T')" "${SHA:0:8}" "$rev" > "docs/metrics/reviews/$ID.md"
   if echo "$rev" | tail -1 | grep -q "VERDICT: PASS"; then touch "$V/pass-$SHA"; bash scripts/journal.sh brain "$ID" PASS
-  elif [ -z "$rev" ] || echo "$out" | grep -qiE "limit|rate"; then bash scripts/journal.sh brain "$ID" UNAVAILABLE; echo "merge-to-v2: Claude Pro review unavailable (limit?) — try later"; exit 2
+  elif [ -z "$rev" ] || echo "$out" | grep -qiE "limit|rate"; then bash scripts/journal.sh brain "$ID" UNAVAILABLE; echo "merge-to-v2: Claude Pro review unavailable (limit?) — try later"; exit 5
   else
     printf 'Must-fix findings from the Claude reviewer:\n%s\n' "$rev" > .git/fix-input.txt
     bash scripts/journal.sh brain "$ID" FIX "$(echo "$rev" | grep -c '^FIX') findings"
