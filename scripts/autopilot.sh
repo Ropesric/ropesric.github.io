@@ -56,6 +56,7 @@ ship() {  # gate → Claude verdict → merge; fixes loop back to the worker lan
   while :; do
     bash scripts/merge-to-v2.sh "$id" >>"$LOG" 2>&1; rc=$?
     [ $rc -eq 0 ] && { say "✔ $id merged into $BASE"; return 0; }
+    [ $rc -eq 4 ] && { say "$id branch had no commits — nothing merged (story stays open)"; jr ship "$id" EMPTY; return 0; }
     [ $rc -eq 2 ] && { notify "merge-to-v2 error on $id (see $LOG)"; jr ship "$id" ERROR; return 2; }
     s=$(sig)
     if [ -n "$prev" ] && [ "$s" = "$prev" ]; then
