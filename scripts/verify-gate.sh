@@ -42,13 +42,21 @@ if git rev-parse --verify -q "$BASE" >/dev/null; then
   fi
 fi
   # New dependencies: must exist on npm (hallucinated package names are common); listed for the Claude reviewer.
-  if git diff "$BASE"...HEAD -- package.json >/dev/null 2>&1; then
-    newdeps=$(git diff "$BASE"...HEAD -U0 -- package.json | grep -E '^\+\s+"[@a-z0-9][^"]*":\s*"[~^0-9*]' | sed -E 's/^\+\s+"([^"]+)".*/\1/' | grep -vE '^(name|version|type|private)$')
-    for d in $newdeps; do
-      if npm view "$d" version >/dev/null 2>&1; then echo "INFO  new dependency: $d (check it's needed)"
-      else echo "FAIL  dependency '$d' doesn't exist on npm (hallucinated package?)"; FAIL=1; fi
-    done
-  fi
+  newdeps=$(python3 - "$BASE" <<'PY'
+import json, subprocess, sys
+def deps(ref):
+    try: j = json.loads(subprocess.run(["git", "show", f"{ref}:package.json"], capture_output=True, text=True, check=True).stdout)
+    except Exception: return set()
+    return set(j.get("dependencies", {})) | set(j.get("devDependencies", {}))
+try: head = json.load(open("package.json")); now = set(head.get("dependencies", {})) | set(head.get("devDependencies", {}))
+except Exception: now = set()
+print("\n".join(sorted(now - deps(sys.argv[1]))))
+PY
+)
+  for d in $newdeps; do
+    if npm view "$d" name >/dev/null 2>&1; then echo "INFO  new dependency: $d"
+    else echo "FAIL  dependency '$d' doesn't exist on npm (hallucinated package?)"; FAIL=1; fi
+  done
   echo "$added" | grep -qE 'TODO|lorem ipsum|FIXME' && echo "WARN  TODO/FIXME/lorem added"
 rm -f "$TMP"
 [ $FAIL -eq 0 ] && echo "GATE: PASS" || echo "GATE: FAIL"

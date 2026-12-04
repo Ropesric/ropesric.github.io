@@ -12,6 +12,7 @@ export default tseslint.config(
       "public/**",
       ".github/extensions/**",
       "tests/templates/**",
+      ".claude/**",
     ],
   },
   js.configs.recommended,
