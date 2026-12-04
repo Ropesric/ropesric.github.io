@@ -29,11 +29,13 @@ sig()    { grep -E '^(FAIL|FIX)' .git/fix-input.txt 2>/dev/null | cut -c1-70 | s
 
 WORK_PERM=(--permission-mode acceptEdits --permission-prompts none --allowedTools "Bash(pnpm *)" "Bash(npm *)" "Bash(npx playwright *)" "Bash(npx astro *)" "Bash(node *)" "Bash(git switch *)" "Bash(git checkout -b *)" "Bash(git add *)" "Bash(git commit *)" "Bash(git status *)" "Bash(git log *)" "Bash(git diff *)" "Bash(git fetch *)" "Bash(git show *)" "Bash(mkdir *)" "Bash(mv *)" "Bash(cp *)" "Bash(ls *)" "Bash(bash scripts/*)")
 
-work() {  # $1 prompt, $2 optional model override → prints result text (worker lane only, never Claude Pro)
-  CUR_MODEL=${2:-$OMNI_MODEL}
-  OMNI_MODEL_OVERRIDE="${2:-}" bash scripts/omni.sh -p "$1" "${WORK_PERM[@]}" --output-format json 2>>"$LOG" | jq -r '.result // ""' 2>/dev/null
+work() {  # $1 prompt, $2 optional model override → live feed to terminal + docs/metrics/live.log; prints result text
+  CUR_MODEL=${2:-$OMNI_MODEL}; rm -f .git/last-result.txt
+  echo "──── $(date '+%H:%M:%S') $1 (model ${CUR_MODEL}) ────" | tee -a docs/metrics/live.log >&2
+  OMNI_MODEL_OVERRIDE="${2:-}" bash scripts/omni.sh -p "$1" "${WORK_PERM[@]}" --output-format stream-json --verbose 2>>"$LOG" \
+    | python3 scripts/live-view.py --result .git/last-result.txt | tee -a docs/metrics/live.log >&2
+  cat .git/last-result.txt 2>/dev/null
 }
-
 run_plan() {  # planning on the worker lane, validated by script; one retry with the errors
   local res st br try
   for try in 1 2; do
@@ -73,6 +75,8 @@ ship() {  # gate → Claude verdict → merge; fixes loop back to the worker lan
 }
 
 say "=== autopilot start (worker: ${OMNI_MODEL}, strong: ${OMNI_STRONG_MODEL:-none}, max $MAX_STEPS steps)"
+[ "$OMNI_MODEL" = "auto" ] && say "⚠ OMNI_MODEL=auto lets OmniRoute pick any free model (it picked weak ones before and burned tokens). Prefer a coding model or a coding-only combo."
+bash scripts/board.sh | tee -a docs/metrics/live.log
 cur=$(git branch --show-current)
 [ "$cur" = "master" ] && { git switch -q "$BASE" || exit 1; cur=$BASE; }
 case "$cur" in story/*) id=$(echo "$cur" | grep -oE 'E[0-9]+-S[0-9]{2}'); say "finishing $cur first"; ship "$id" || exit $? ;;
@@ -88,7 +92,7 @@ while [ "$step" -lt "$MAX_STEPS" ]; do
   say "step $step: ${status:-NO STATUS}"; jr step "$id" "${status%% *}" "$status"
   [ "$(git branch --show-current)" = "master" ] && { notify "A step switched to master — stopping"; exit 2; }
   case "$status" in
-    SHIPPED*) fails=0; ship "$id" || exit $? ;;
+    SHIPPED*) fails=0; ship "$id" || exit $?; bash scripts/board.sh | tee -a docs/metrics/live.log ;;
     NEEDS_KICKOFF*|SPRINT_DONE*)
       fails=0; pst=$(run_plan | tail -1); say "planning: ${pst:-NO STATUS}"
       case "$pst" in
