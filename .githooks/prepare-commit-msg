@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Adds Story/Epic trailers from the branch name (story/E3-S01-...) if they are missing.
+[ "${2:-}" = "merge" ] && exit 0
+br=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
+story=$(echo "$br" | grep -oE 'E[0-9]+-S[0-9]{2}' | head -1)
+[ -z "$story" ] && exit 0
+grep -q '^Story:' "$1" && exit 0
+git interpret-trailers --in-place --trailer "Story: $story" --trailer "Epic: ${story%%-*}" "$1"

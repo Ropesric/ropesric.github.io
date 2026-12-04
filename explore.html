@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111619">
+  <title>Ropesric City — Intro</title>
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./css/tailwind.css?v=3">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <link rel="stylesheet" href="./css/pages/explore.css?v=4">
+  <script src="./js/app.js" defer></script>
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body class="explore-intro-page">
+  <a class="skip-link" href="#explore-fallback">Skip to regular site</a>
+
+  <main class="explore-cinematic" id="explore-cinematic">
+    <canvas id="explore-canvas" aria-hidden="true"></canvas>
+
+    <div class="explore-vignette" aria-hidden="true"></div>
+    <div class="explore-grain" aria-hidden="true"></div>
+
+    <section class="explore-start-screen" data-explore-start-screen>
+      <div class="explore-start-content">
+        <p class="explore-status-kicker" data-explore-start-kicker>ROPESRIC CITY / LOADING</p>
+        <h1 data-explore-start-title>Preparing your arrival.</h1>
+        <div class="explore-progress" aria-label="City loading progress">
+          <span data-explore-start-progress></span>
+        </div>
+        <p class="explore-progress-state" data-explore-start-state>Bay / horizon</p>
+        <button type="button" class="explore-start-button" data-explore-start disabled>
+          Start intro <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <header class="explore-topbar">
+      <a class="explore-brand" href="index.html" aria-label="Ropesric home">
+        <img src="./assets/Ropesric_logo_wordmark.png" alt="Ropesric" width="212" height="76">
+      </a>
+
+      <div class="explore-scene-index" aria-label="Intro scene">
+        <span data-explore-scene>00</span>
+        <i aria-hidden="true"></i>
+        <small data-explore-duration>LOADING FLIGHT</small>
+      </div>
+
+      <div class="explore-actions">
+        <button type="button" data-explore-pause aria-label="Pause cinematic" aria-pressed="false">
+          <span aria-hidden="true" data-pause-icon>Ⅱ</span>
+          <span class="explore-action-label">Pause</span>
+        </button>
+        <button type="button" data-explore-sound aria-label="Turn sound on" aria-pressed="false">
+          <span aria-hidden="true">♪</span>
+          <span class="explore-action-label">Sound</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="explore-status" aria-live="polite" aria-atomic="true">
+      <p class="explore-status-kicker" data-explore-kicker>APPROACHING ROPESRIC BAY</p>
+      <h1 data-explore-title>Assembling the city.</h1>
+      <div class="explore-progress" aria-label="City loading progress">
+        <span data-explore-progress></span>
+      </div>
+      <p class="explore-progress-state" data-explore-state>Bay / horizon</p>
+    </section>
+
+    <aside class="explore-end-card" data-explore-end-card hidden>
+      <p class="explore-status-kicker">INTRO / SCENE 01 COMPLETE</p>
+      <h2>The city is in view.</h2>
+      <p>The flythrough is ready. Continue when you want to move toward the café and meet Pip.</p>
+      <div class="explore-end-actions">
+        <button class="explore-primary" type="button" data-explore-replay>Replay intro</button>
+        <a class="explore-secondary" href="index.html">Back to Ropesric</a>
+      </div>
+    </aside>
+
+    <section class="explore-fallback" id="explore-fallback" data-explore-fallback hidden>
+      <p class="explore-status-kicker">HIGH-FIDELITY VIEW UNAVAILABLE</p>
+      <h1>Ropesric City</h1>
+      <p>The 3D introduction could not start. The regular Ropesric site is still available.</p>
+      <a href="index.html">Continue to Ropesric <span aria-hidden="true">→</span></a>
+    </section>
+
+    <footer class="explore-footer">
+      <div class="explore-chapters" aria-label="Intro scenes">
+        <span class="is-active" data-chapter="0"><b>00</b> Cabin to skyline</span>
+        <span data-chapter="1"><b>01</b> Aerial / landing</span>
+      </div>
+      <button type="button" class="explore-skip" data-explore-skip>Skip to city reveal <span aria-hidden="true">→</span></button>
+      <a class="explore-direct" href="index.html">Regular site</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# macOS
+.DS_Store
+.env
+.claude/
+
+# Jekyll / GitHub Pages
+_site/
+dist/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+.bundle/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor files
+.vscode/
+*.swp
+*~
+
+# Local metrics (per machine)
+docs/metrics/token-log.csv
+docs/metrics/autopilot.log
+docs/metrics/reviews/
+
+# Secrets — never commit (use GitHub/Cloudflare secrets)
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets/
+docs/metrics/agent-runs.jsonl
+
+# --- Not committed (local tools, generated files, heavy assets) ---
+.github/extensions/
+*.source-write.lock
+script.js.disabled
+css/tailwind.css
+js/*.bundle.js
+# Heavy 3D assets (133 MB) stay on disk for now; story E7-S08 ships compressed glTF/KTX2 (or Git LFS)
+public/textures/
+public/hdr/
+public/models/
+__pycache__/
+*.pyc
