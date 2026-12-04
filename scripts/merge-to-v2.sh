@@ -54,12 +54,27 @@ if ! gh pr view "$BR" --json state -q .state 2>/dev/null | grep -q OPEN; then
     || { echo "merge-to-v2: PR create failed"; bash scripts/journal.sh merge "$ID" PR_FAIL; exit 2; }
 fi
 url=$(gh pr view "$BR" --json url -q .url); echo "merge-to-v2: PR $url"; bash scripts/journal.sh pr "$ID" OPEN "$url"
-sleep 10
-if gh pr checks "$BR" 2>&1 | grep -qi "no checks"; then echo "merge-to-v2: no CI checks configured yet"
-elif ! gh pr checks "$BR" --watch --fail-fast >/dev/null 2>&1; then
-  gh pr checks "$BR" 2>&1 | grep -iE 'fail|error' | head -10 > .git/fix-input.txt
-  bash scripts/journal.sh merge "$ID" CI_RED; echo "merge-to-v2: CI red on $url — fix .git/fix-input.txt items, commit, rerun"; exit 1
-fi
+# Wait for CI on the PR head (REST API). No checks at all → treat as "no CI yet".
+head=$(git rev-parse HEAD); ci=timeout
+for i in $(seq 1 90); do
+  runs=$(gh api "repos/{owner}/{repo}/commits/$head/check-runs" --jq '[.check_runs[] | {n:.name, s:.status, c:(.conclusion // "")}]' 2>/dev/null || echo '[]')
+  stat=$(gh api "repos/{owner}/{repo}/commits/$head/status" --jq '{state:.state, n:.total_count}' 2>/dev/null || echo '{"state":"","n":0}')
+  total=$(( $(echo "$runs" | jq length) + $(echo "$stat" | jq .n) ))
+  if [ "$total" -eq 0 ]; then [ "$i" -ge 3 ] && { ci=none; break; }; sleep 10; continue; fi
+  bad=$(echo "$runs" | jq -r '.[] | select(.c|test("failure|cancelled|timed_out|action_required|startup_failure")) | .n')
+  [ "$(echo "$stat" | jq -r .state)" = "failure" ] || [ "$(echo "$stat" | jq -r .state)" = "error" ] && bad="$bad commit-status"
+  [ -n "$bad" ] && { ci=red; break; }
+  pending=$(echo "$runs" | jq '[.[] | select(.s != "completed")] | length')
+  [ "$pending" -eq 0 ] && [ "$(echo "$stat" | jq -r .state)" != "pending" -o "$(echo "$stat" | jq .n)" -eq 0 ] && { ci=green; break; }
+  sleep 20
+done
+case "$ci" in
+  none)  echo "merge-to-v2: no CI checks on this PR yet — merging" ;;
+  green) echo "merge-to-v2: CI green" ;;
+  red)   echo "CI failed on $url: $bad" > .git/fix-input.txt; bash scripts/journal.sh merge "$ID" CI_RED "$bad"
+         echo "merge-to-v2: CI red on $url ($bad) — fix, commit, rerun"; exit 1 ;;
+  *)     echo "merge-to-v2: CI still running after 30 min — rerun later"; exit 2 ;;
+esac
 if gh pr merge "$BR" --rebase --delete-branch >/dev/null 2>&1; then
   git switch -q "$BASE" 2>/dev/null; git pull -q --ff-only origin "$BASE" 2>/dev/null; git branch -q -D "$BR" 2>/dev/null
   rm -f .git/fix-input.txt; bash scripts/journal.sh merge "$ID" MERGED "rebase-merged $url"
