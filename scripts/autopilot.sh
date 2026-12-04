@@ -70,6 +70,7 @@ ship() {  # gate → Claude verdict → merge; fixes loop back to the worker lan
     bash scripts/merge-to-v2.sh "$id" >>"$LOG" 2>&1; rc=$?
     [ $rc -eq 0 ] && { say "✔ $id merged into $BASE"; return 0; }
     [ $rc -eq 4 ] && { say "$id branch had no commits — nothing merged (story stays open)"; jr ship "$id" EMPTY; return 0; }
+    if [ $rc -eq 5 ]; then say "Claude Pro limit — the verdict waits ${LIMIT_WAIT_MIN} min (work is safe on its branch)"; sleep $((LIMIT_WAIT_MIN*60)); continue; fi
     [ $rc -eq 2 ] && { notify "merge-to-v2 error on $id (see $LOG)"; jr ship "$id" ERROR; return 2; }
     s=$(sig)
     if [ -n "$prev" ] && [ "$s" = "$prev" ]; then
@@ -94,7 +95,8 @@ bash scripts/board.sh | tee -a docs/metrics/live.log
 cur=$(git branch --show-current)
 [ "$cur" = "master" ] && { git switch -q "$BASE" || exit 1; cur=$BASE; }
 case "$cur" in story/*) id=$(echo "$cur" | grep -oE 'E[0-9]+-S[0-9]{2}'); say "finishing $cur first"; ship "$id" || exit $? ;;
-               scrum/*) git switch -q "$BASE"; git branch -D "$cur" >/dev/null 2>&1; say "dropped leftover $cur (planning is local-only)" ;; esac
+               scrum/*) if [ "$(git rev-list --count "$BASE".."$cur" 2>/dev/null)" != "0" ]; then say "merging leftover $cur first"; bash scripts/merge-to-v2.sh scrum >>"$LOG" 2>&1 || { notify "leftover $cur couldn't be merged (see $LOG)"; exit 2; }
+                        else git switch -q "$BASE"; git branch -D "$cur" >/dev/null 2>&1; fi ;; esac
 [ -n "$(git status --porcelain)" ] && { notify "Working tree not clean — commit or stash first"; exit 1; }
 sync_base || exit 1
 fails=0; step=0
