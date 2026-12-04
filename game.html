@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08151a">
+  <script>(function(){try{var t=localStorage.getItem('ropesric-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}})();</script>
+  <meta name="description" content="Play a touch-first studio puzzle: arrange the stages of taking a web or mobile product from idea to release.">
+  <title>Studio experiment — Ropesric</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="css/tailwind.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/pages/game.css?v=3">
+  <script src="js/app.js" defer></script>
+  <script src="js/game.js" defer></script>
+</head>
+<body class="min-h-screen bg-background text-foreground font-body antialiased">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Ropesric home"><img src="assets/Ropesric_logo_wordmark.png" alt="Ropesric" width="212" height="76"></a>
+      <nav class="site-menu" id="site-menu" aria-label="Main navigation">
+        <a href="services.html">Services</a><a href="process.html">How we work</a><a href="work.html">Work</a><a href="about.html">Why Ropesric</a><a class="nav-cta" href="contact.html">Start a project <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container game-hero">
+      <div>
+        <p class="eyebrow">A studio experiment</p>
+        <h1>Can you map a product <span class="accent-text">from idea to release?</span></h1>
+      </div>
+      <p>Arrange eight product stages from an early idea to customer-ready software. No timer or penalties—just a small puzzle about how the work connects.</p>
+    </section>
+
+    <section class="container game-section" aria-label="Product lifecycle ordering puzzle">
+      <div class="game-panel">
+        <div class="game-panel-head">
+          <div><p class="eyebrow">Product path puzzle</p><h2>Build the sequence</h2></div>
+          <p class="game-progress-label"><span id="game-progress-count">0</span> of 8 in the right place</p>
+        </div>
+        <div class="game-progress" role="progressbar" aria-label="Correctly placed stages" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><span id="game-progress-bar"></span></div>
+
+        <div class="game-intro" id="game-intro">
+          <div>
+            <p class="eyebrow">Your mission</p>
+            <h3>Move from the first idea to a product customers can use.</h3>
+            <p>Tap a stage, then tap another to swap their places. Or select a stage and use the move controls. You can ask for a hint or start over any time.</p>
+          </div>
+          <button class="button button-primary" type="button" id="game-start">Start arranging <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="game-play" id="game-play" hidden>
+          <div class="game-instructions">
+            <p id="game-status" role="status" aria-live="polite">Choose a stage to move it.</p>
+            <div class="game-controls" role="group" aria-label="Move the selected stage">
+              <button class="button button-secondary" type="button" id="move-earlier" disabled>Move earlier</button>
+              <button class="button button-secondary" type="button" id="move-later" disabled>Move later</button>
+            </div>
+          </div>
+          <ol class="puzzle-board" id="puzzle-board" aria-label="Product stages, arranged in your chosen order"></ol>
+          <div class="game-actions">
+            <button class="text-link" type="button" id="game-hint">Show the next stage</button>
+            <button class="text-link" type="button" id="game-restart">Start over</button>
+          </div>
+        </div>
+
+        <div class="game-complete" id="game-complete" role="status" aria-live="polite" hidden>
+          <p class="eyebrow">Sequence complete</p>
+          <h3 id="game-complete-title" tabindex="-1">The product path is in place.</h3>
+          <p>Clear requirements, design, experience, and engineering decisions all contribute to a release that is ready for real use.</p>
+          <div class="game-complete-actions"><a class="button button-primary" href="process.html">Explore each stage <span aria-hidden="true">→</span></a><button class="button button-secondary" type="button" id="game-play-again">Play again</button></div>
+        </div>
+      </div>
+      <p class="game-footnote">Studio experiment only—not a client project or a product demo.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="brand" href="index.html"><img src="assets/Ropesric_logo_wordmark.png" alt="Ropesric" width="212" height="76"></a><p>Web &amp; mobile products, made for real life.</p><a class="footer-email" href="mailto:ropesric@gmail.com">ropesric@gmail.com <span aria-hidden="true">↗</span></a></div>
+    <div class="container footer-bottom"><span>© <span data-year></span> Ropesric Technologies Inc.</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="people.html">People</a><a href="contact.html">Contact</a></nav></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08151a">
+  <script>(function(){try{var t=localStorage.getItem('ropesric-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.theme='light';}}catch(e){}})();</script>
+  <meta name="description" content="See how Ropesric keeps product strategy, design, and engineering moving together from discovery through release.">
+  <title>How we work — Ropesric</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="css/tailwind.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/pages/process.css?v=3">
+  <script src="js/app.js" defer></script>
+  <script src="js/product-journey.js" defer></script>
+</head>
+<body class="min-h-screen bg-background text-foreground font-body antialiased">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Ropesric home"><img src="assets/Ropesric_logo_wordmark.png" alt="Ropesric" width="212" height="76"></a>
+      <nav class="site-menu" id="site-menu" aria-label="Main navigation">
+        <a href="services.html">Services</a><a href="process.html" aria-current="page">How we work</a><a href="work.html">Work</a><a href="about.html">Why Ropesric</a><a class="nav-cta" href="contact.html">Start a project <span aria-hidden="true">↗</span></a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-theme-toggle><span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span><span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span></button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container process-intro">
+      <p class="eyebrow">A focused, collaborative process</p>
+      <h1>Less waiting between <span class="accent-text">idea and implementation.</span></h1>
+      <p>Product, design, and engineering decisions move together through discovery, definition, design, build, validation, and release. Work stays iterative, visible, and grounded in the constraints of the product.</p>
+    </section>
+
+    <section class="container process-explorer" id="process-journey" data-product-lifecycle aria-label="Interactive product lifecycle">
+      <div class="process-step-list" role="group" aria-label="Choose a product stage">
+        <button class="journey-step" type="button" data-lifecycle-step="discovery" aria-pressed="true"><span class="journey-step-number">01</span><span class="journey-step-name">Discovery</span><span class="journey-step-note">Understand the opportunity</span></button>
+        <button class="journey-step" type="button" data-lifecycle-step="definition" aria-pressed="false"><span class="journey-step-number">02</span><span class="journey-step-name">Definition</span><span class="journey-step-note">Agree on goals and scope</span></button>
+        <button class="journey-step" type="button" data-lifecycle-step="design" aria-pressed="false"><span class="journey-step-number">03</span><span class="journey-step-name">Design</span><span class="journey-step-note">Prototype the important paths</span></button>
+        <button class="journey-step" type="button" data-lifecycle-step="build" aria-pressed="false"><span class="journey-step-number">04</span><span class="journey-step-name">Build</span><span class="journey-step-note">Develop in useful slices</span></button>
+        <button class="journey-step" type="button" data-lifecycle-step="validate" aria-pressed="false"><span class="journey-step-number">05</span><span class="journey-step-name">Validate</span><span class="journey-step-note">Check behavior and quality</span></button>
+        <button class="journey-step" type="button" data-lifecycle-step="operate" aria-pressed="false"><span class="journey-step-number">06</span><span class="journey-step-name">Release and operate</span><span class="journey-step-note">Support use and learn</span></button>
+      </div>
+
+      <article class="process-stage-panel glass-panel" aria-live="polite">
+        <span class="process-stage-count" data-lifecycle-count>01 / 06</span>
+        <p class="eyebrow" data-lifecycle-name>Discovery</p>
+        <h2 data-lifecycle-title>Understand the opportunity</h2>
+        <p data-lifecycle-description>Learn who the product is for, what is difficult today, and what the business needs to change.</p>
+        <dl class="process-output">
+          <dt>Useful output</dt><dd data-lifecycle-output>Problem frame, user context, open questions</dd>
+        </dl>
+        <div class="journey-progress" aria-hidden="true"><span data-lifecycle-progress></span></div>
+        <div class="process-panel-controls">
+          <button class="button button-secondary" type="button" data-lifecycle-prev disabled>Previous</button>
+          <button class="button button-primary journey-next" type="button" data-lifecycle-next>Next stage <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="container lifecycle-note">
+      <div><p class="eyebrow">Lightweight by design</p><h2>Use only the artifacts that help the team move.</h2></div>
+      <p>A brief, user stories, or behavior-driven scenarios can clarify needs and expected behavior. They are tools—not paperwork gates. Choose the lightest format that keeps decisions clear and work reviewable.</p>
+    </section>
+
+    <section class="container cta-band">
+      <h2>Start wherever your product is today.</h2>
+      <a class="button button-primary" href="contact.html">Talk through a next step <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="brand" href="index.html"><img src="assets/Ropesric_logo_wordmark.png" alt="Ropesric" width="212" height="76"></a><p>Web &amp; mobile products, made for real life.</p><a class="footer-email" href="mailto:ropesric@gmail.com">ropesric@gmail.com <span aria-hidden="true">↗</span></a></div>
+    <div class="container footer-bottom"><span>© <span data-year></span> Ropesric Technologies Inc.</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="people.html">People</a><a href="about.html">Why Ropesric</a><a href="contact.html">Contact</a></nav></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,511 @@
+.process-intro {
+  padding-block: 74px 48px;
+}
+
+.process-intro h1 {
+  max-width: 13ch;
+}
+
+.process-intro > p:last-child {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+[data-product-journey][data-active-stage="idea"] { --stage-accent: var(--accent); }
+[data-product-journey][data-active-stage="brd"] { --stage-accent: var(--good); }
+[data-product-journey][data-active-stage="bdd"] { --stage-accent: var(--violet); }
+[data-product-journey][data-active-stage="design"] { --stage-accent: var(--warm); }
+[data-product-journey][data-active-stage="ux"] { --stage-accent: var(--accent); }
+[data-product-journey][data-active-stage="backend"] { --stage-accent: var(--good); }
+[data-product-journey][data-active-stage="infrastructure"] { --stage-accent: var(--violet); }
+[data-product-journey][data-active-stage="customer-ready"] { --stage-accent: var(--good); }
+
+.process-explorer {
+  display: grid;
+  grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: 88px;
+}
+
+.process-step-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.process-step-list .journey-step {
+  display: grid;
+  min-height: 76px;
+  grid-template-columns: 28px 1fr;
+  align-items: start;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.process-step-list .journey-step:hover {
+  color: var(--ink);
+  background: var(--accent-wash);
+}
+
+.process-step-list .journey-step[aria-pressed="true"] {
+  border-color: var(--stage-accent, var(--accent));
+  background: var(--accent-wash);
+  box-shadow: inset 3px 0 0 var(--stage-accent, var(--accent));
+}
+
+.process-step-list .journey-step-number {
+  padding-top: 2px;
+  font-size: .68rem;
+}
+
+.process-step-list .journey-step-name {
+  overflow: visible;
+  white-space: normal;
+  font-size: .78rem;
+  line-height: 1.25;
+}
+
+.process-step-list .journey-step-note {
+  grid-column: 2;
+  color: var(--quiet);
+  font-size: .68rem;
+  line-height: 1.3;
+}
+
+.process-stage-panel {
+  position: sticky;
+  top: 110px;
+  min-height: 370px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(25px, 4vw, 44px);
+}
+
+.process-stage-panel::before {
+  width: 52px;
+  height: 4px;
+  margin-bottom: 28px;
+  background: var(--stage-accent, var(--accent));
+  content: "";
+}
+
+.process-stage-count {
+  margin-bottom: 10px;
+  color: var(--stage-accent, var(--accent));
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.process-stage-panel h2 {
+  max-width: 14ch;
+  margin-bottom: 14px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.process-stage-panel > p:not(.eyebrow) {
+  max-width: 56ch;
+  color: var(--muted);
+}
+
+.process-output {
+  display: grid;
+  grid-template-columns: minmax(100px, .35fr) minmax(0, 1fr);
+  gap: 12px 22px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: .82rem;
+}
+
+.process-output dt {
+  color: var(--quiet);
+}
+
+.process-output dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.process-explorer .journey-progress {
+  margin-top: 21px;
+}
+
+.process-definition {
+  max-width: 76ch;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.process-definition strong {
+  color: var(--ink);
+}
+
+.process-panel-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.process-panel-controls button {
+  min-height: 44px;
+}
+
+.lifecycle-phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 25px;
+  border-block: 1px solid var(--line);
+}
+
+.lifecycle-phase {
+  min-height: 155px;
+  padding: 20px 20px 18px 0;
+}
+
+.lifecycle-phase + .lifecycle-phase {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.lifecycle-phase span {
+  color: var(--accent);
+  font-size: .7rem;
+}
+
+.lifecycle-phase h3 {
+  margin: 10px 0 7px;
+  font-size: 1.02rem;
+  letter-spacing: -.025em;
+}
+
+.lifecycle-phase p {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+@media (max-width: 850px) {
+  .process-explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .process-stage-panel {
+    position: static;
+    min-height: 330px;
+  }
+
+  .lifecycle-phases {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lifecycle-phase {
+    padding: 18px 18px 18px 0;
+  }
+
+  .lifecycle-phase + .lifecycle-phase {
+    padding-left: 18px;
+  }
+
+  .lifecycle-phase:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .lifecycle-phase:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 480px) {
+  .process-step-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .process-step-list .journey-step {
+    min-height: 70px;
+    padding: 9px;
+  }
+
+  .process-output {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .process-output dd {
+    margin-bottom: 9px;
+  }
+}
+
+/* The process is a route map, not a phase checklist */
+.process-intro {
+  position: relative;
+  padding-block: 70px 52px;
+}
+
+.process-intro::after {
+  width: 130px;
+  height: 130px;
+  position: absolute;
+  top: 54px;
+  right: max(40px, calc((100vw - var(--container)) / 2));
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  box-shadow: 0 0 0 15px var(--accent-wash), 0 0 0 32px color-mix(in srgb, var(--violet) 11%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.process-intro h1 {
+  max-width: 12ch;
+  font-size: clamp(3.4rem, 6vw, 6.1rem);
+  line-height: .94;
+}
+
+.process-intro > p:last-child {
+  max-width: 63ch;
+  font-size: 1rem;
+}
+
+.process-explorer {
+  grid-template-columns: 1fr;
+  gap: 25px;
+  padding-bottom: 66px;
+}
+
+.process-step-list {
+  position: relative;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.process-step-list::before {
+  height: 1px;
+  position: absolute;
+  top: 29px;
+  right: 7%;
+  left: 7%;
+  background: linear-gradient(90deg, var(--accent), var(--violet), var(--good));
+  content: "";
+  opacity: .48;
+}
+
+.process-step-list .journey-step {
+  position: relative;
+  z-index: 1;
+  min-height: 124px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: transparent;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.process-step-list .journey-step:hover {
+  transform: translateY(-3px);
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.process-step-list .journey-step-number {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: .62rem;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.process-step-list .journey-step[aria-pressed="true"] {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.process-step-list .journey-step[aria-pressed="true"] .journey-step-number {
+  border-color: var(--stage-accent, var(--accent));
+  background: var(--stage-accent, var(--accent));
+  color: var(--bg);
+}
+
+.process-step-list .journey-step-name {
+  grid-column: auto;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: .86rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.process-step-list .journey-step-note {
+  grid-column: auto;
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: .55rem;
+  line-height: 1.5;
+}
+
+.process-stage-panel {
+  top: 100px;
+  min-height: 330px;
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 92% 8%, var(--accent-wash), transparent 38%),
+    var(--surface);
+}
+
+.process-stage-panel::before {
+  width: 100%;
+  height: 3px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  margin: 0;
+  border-radius: 30px 30px 0 0;
+  background: linear-gradient(90deg, var(--stage-accent, var(--accent)), transparent 72%);
+}
+
+.process-stage-count {
+  align-self: flex-end;
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .06em;
+}
+
+.process-stage-panel .eyebrow {
+  margin-bottom: 10px;
+}
+
+.process-stage-panel h2 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  letter-spacing: -.07em;
+}
+
+.process-stage-panel > p:not(.eyebrow) {
+  font-size: .93rem;
+  line-height: 1.7;
+}
+
+.process-output {
+  padding-top: 20px;
+  font-size: .77rem;
+}
+
+.process-output dt {
+  font-family: var(--mono);
+  font-size: .62rem;
+  text-transform: uppercase;
+}
+
+.process-explorer .journey-progress {
+  height: 4px;
+  margin-top: 17px;
+  background: var(--surface-raised);
+}
+
+.process-explorer .journey-progress span {
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--stage-accent, var(--accent)), var(--violet));
+}
+
+.process-panel-controls button {
+  border-radius: 12px;
+}
+
+.lifecycle-note {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 40px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: var(--surface-raised);
+}
+
+.lifecycle-note h2 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+}
+
+.lifecycle-note > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+@media (max-width: 900px) {
+  .process-step-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .process-step-list::before {
+    display: none;
+  }
+
+  .process-step-list .journey-step {
+    min-height: 115px;
+  }
+
+  .lifecycle-note {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .process-intro::after {
+    display: none;
+  }
+
+  .process-step-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-step-list .journey-step {
+    min-height: 106px;
+  }
+
+  .process-stage-panel {
+    min-height: 0;
+    padding: 25px 20px;
+    border-radius: 22px;
+  }
+
+  .lifecycle-note {
+    padding: 23px;
+    border-radius: 21px;
+  }
+}

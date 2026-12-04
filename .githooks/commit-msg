@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Every commit must name its task:  type(scope): E3-S01-T2 summary
+# Allowed without a task id: merges, reverts, "chore(scrum): ..." sprint docs, "chore(release): vX.Y.Z", "hotfix: ...".
+msg=$(head -1 "$1")
+re_task='^(feat|fix|test|refactor|style|docs|chore|ci|perf|build)(\([a-z0-9-]+\))?!?: E[0-9]+-S[0-9]{2}-T[0-9]+ .+'
+re_free='^(Merge |Revert |chore\(scrum\): |chore\(release\): v[0-9]|hotfix: |fixup! |squash! )'
+if echo "$msg" | grep -Eq "$re_task" || echo "$msg" | grep -Eq "$re_free"; then exit 0; fi
+echo "✖ Commit message must look like: feat(home): E3-S01-T2 hero headline" >&2
+echo "  (see docs/SCRUM-PLAN.md §5). Got: $msg" >&2
+exit 1

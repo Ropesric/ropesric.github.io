@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# 1) Never commit secrets or personal data.  2) Validate Scrum docs whenever they are part of a commit.
+bash scripts/secret-scan.sh || exit 1
+if git diff --cached --name-only | grep -qE '^docs/(STATUS\.md|sprints/)'; then
+  bash scripts/validate-plan.sh || { echo "✖ Scrum docs failed validation (see above). Fix them, then commit again." >&2; exit 1; }
+fi
+exit 0

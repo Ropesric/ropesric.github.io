@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Nothing on this machine pushes master except you, deliberately: ROPESRIC_RELEASE=1 git push origin master
+while read -r _ _ remote_ref _; do
+  if [ "$remote_ref" = "refs/heads/master" ] && [ "${ROPESRIC_RELEASE:-0}" != "1" ]; then
+    echo "✖ Pushing master is blocked. Release by merging v2 → master yourself: ROPESRIC_RELEASE=1 git push origin master" >&2; exit 1
+  fi
+done
+exit 0

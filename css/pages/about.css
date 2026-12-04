@@ -1,0 +1,258 @@
+.why-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: clamp(40px, 8vw, 125px);
+  padding-block: 84px 74px;
+}
+
+.why-hero h1 {
+  max-width: 11ch;
+}
+
+.why-hero-copy > p:not(.eyebrow) {
+  max-width: 60ch;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.why-hero-points {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.why-hero-point {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  padding-block: 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.why-hero-point span {
+  color: var(--accent);
+  font-size: .73rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.why-hero-point p {
+  max-width: 46ch;
+  margin: 0;
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.why-proof {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(35px, 7vw, 95px);
+}
+
+.why-proof-heading h2 {
+  max-width: 11ch;
+  margin-bottom: 12px;
+}
+
+.why-proof-heading p:last-child {
+  max-width: 37ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.why-proof-list {
+  border-top: 1px solid var(--line);
+}
+
+.why-proof-row {
+  display: grid;
+  grid-template-columns: minmax(145px, .55fr) 1fr;
+  gap: 25px;
+  padding-block: 19px;
+  border-bottom: 1px solid var(--line);
+}
+
+.why-proof-row h3 {
+  margin: 0;
+  font-size: .99rem;
+  letter-spacing: -.02em;
+}
+
+.why-proof-row p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.fit-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.fit-panel {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.fit-panel h3 {
+  margin-bottom: 15px;
+  font-size: 1.16rem;
+}
+
+.fit-panel ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-panel li {
+  display: grid;
+  grid-template-columns: 17px 1fr;
+  gap: 10px;
+  color: var(--muted);
+  font-size: .87rem;
+}
+
+.fit-panel li::before {
+  width: 7px;
+  height: 7px;
+  margin-top: .55em;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.fit-panel-not li::before {
+  background: var(--quiet);
+}
+
+.why-note {
+  max-width: 70ch;
+  margin: 26px 0 0;
+  color: var(--quiet);
+  font-size: .78rem;
+}
+
+@media (max-width: 760px) {
+  .why-hero,
+  .why-proof {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-block: 62px 52px;
+  }
+
+  .why-hero h1 {
+    max-width: 12ch;
+  }
+
+  .why-proof-row {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .fit-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.why-hero {
+  position: relative;
+  gap: clamp(32px, 7vw, 94px);
+  padding-block: 76px 70px;
+}
+
+.why-hero::before {
+  width: 170px;
+  height: 170px;
+  position: absolute;
+  top: 76px;
+  right: 18%;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  box-shadow: 0 0 0 16px var(--accent-wash), 0 0 0 35px color-mix(in srgb, var(--warm) 10%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.why-hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+.why-hero h1 {
+  max-width: 10ch;
+  font-size: clamp(3.5rem, 6.2vw, 6rem);
+  line-height: .93;
+}
+
+.why-hero-copy > p:not(.eyebrow) {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.why-proof {
+  padding-block: 62px 78px;
+}
+
+.why-proof-row {
+  grid-template-columns: minmax(160px, .62fr) 1fr;
+  align-items: start;
+  gap: 28px;
+  padding-block: 23px;
+}
+
+.why-proof-row h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.02rem;
+}
+
+.why-proof-row p {
+  font-size: .82rem;
+  line-height: 1.65;
+}
+
+.why-proof-row:nth-child(2) h3 { color: var(--violet); }
+.why-proof-row:nth-child(3) h3 { color: var(--good); }
+.why-proof-row:nth-child(4) h3 { color: var(--warm); }
+
+.fit-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0, var(--accent-wash), transparent 44%),
+    var(--surface);
+}
+
+.fit-panel-not {
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--violet) 13%, transparent), transparent 44%),
+    var(--surface);
+}
+
+.fit-panel h3 {
+  max-width: 20ch;
+  font-size: 1.25rem;
+}
+
+.fit-panel li {
+  font-size: .82rem;
+}
+
+.fit-panel li::before {
+  border-radius: 50%;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+@media (max-width: 760px) {
+  .why-hero::before {
+    display: none;
+  }
+}
