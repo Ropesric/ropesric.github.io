@@ -53,3 +53,4 @@ public/hdr/
 public/models/
 __pycache__/
 *.pyc
+docs/metrics/autopilot.launchd.log
