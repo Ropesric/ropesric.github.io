@@ -3,7 +3,7 @@
 #   bash scripts/merge-to-v2.sh E0-S01
 # 1) zero-token gate (scripts/verify-gate.sh)  2) Claude Pro verdict (/verify-story), cached per commit
 # 3) push the branch to origin, open a PR into v2, wait for CI, merge with "Rebase and merge" (never merge commits)  4) journal
-# Exit 0 merged · 1 gate/brain said FIX (see .git/fix-input.txt) · 2 error
+# Exit 0 merged · 1 gate/brain said FIX (see .git/fix-input.txt) · 2 error · 4 branch had no commits
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
 ID=${1:?usage: merge-to-v2.sh <STORY-ID or scrum branch>}; BASE=v2
@@ -11,7 +11,7 @@ BR=$(git branch --show-current)
 case "$BR" in story/*|scrum/*|fix/*) ;; *) echo "merge-to-v2: run this on a story/, scrum/ or fix/ branch (now on '$BR')"; exit 2 ;; esac
 [ -n "$(git status --porcelain)" ] && { echo "merge-to-v2: commit your changes first"; exit 2; }
 git fetch -q origin "$BASE" 2>/dev/null && git rebase -q "origin/$BASE" 2>/dev/null || git rebase -q "$BASE" || { git rebase --abort 2>/dev/null; echo "merge-to-v2: rebase on $BASE has conflicts — resolve, then rerun"; bash scripts/journal.sh merge "$ID" CONFLICT; exit 2; }
-if [ "$(git rev-list --count "$BASE"..HEAD 2>/dev/null)" = "0" ]; then git switch -q "$BASE"; echo "merge-to-v2: $BR has no commits — nothing to merge"; exit 0; fi
+if [ "$(git rev-list --count "$BASE"..HEAD 2>/dev/null)" = "0" ]; then git switch -q "$BASE"; git branch -q -D "$BR" 2>/dev/null; echo "merge-to-v2: $BR has no commits — nothing to merge"; exit 4; fi
 SHA=$(git rev-parse HEAD); V=.git/verdicts; mkdir -p "$V"
 
 # 1) gate (cached per commit)
