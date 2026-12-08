@@ -1,4 +1,8 @@
 ---
+import Placeholder from "@components/Placeholder/Placeholder.astro";
+import "@components/Placeholder/placeholder.css";
+import "@styles/base.css";
+import { placeholderLabel } from "@content/placeholder";
 ---
 
 <html lang="en">
@@ -8,6 +12,6 @@
     <title>Ropesric</title>
   </head>
   <body>
-    <main></main>
+    <main><Placeholder label={placeholderLabel} /></main>
   </body>
 </html>
