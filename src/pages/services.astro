@@ -1,0 +1,9 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pages } from "@content/pages";
+const { title, heading } = pages.services;
+---
+
+<BaseLayout title={title}>
+  <h1>{heading}</h1>
+</BaseLayout>

@@ -1,17 +1,9 @@
 ---
-import Placeholder from "@components/Placeholder/Placeholder.astro";
-import "@components/Placeholder/placeholder.css";
-import "@styles/base.css";
-import { placeholderLabel } from "@content/placeholder";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pages } from "@content/pages";
+const { title, heading } = pages.home;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ropesric</title>
-  </head>
-  <body>
-    <main><Placeholder label={placeholderLabel} /></main>
-  </body>
-</html>
+<BaseLayout title={title}>
+  <h1>{heading}</h1>
+</BaseLayout>
