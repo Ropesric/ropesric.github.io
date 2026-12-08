@@ -3,4 +3,4 @@ node_modules
 css/tailwind.css
 js
 public
-package-lock.json
+package-lock.json.astro/

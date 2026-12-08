@@ -54,3 +54,6 @@ public/models/
 __pycache__/
 *.pyc
 docs/metrics/autopilot.launchd.log
+.astro/
+test-results/
+playwright-report/
