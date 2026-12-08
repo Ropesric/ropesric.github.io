@@ -2,7 +2,7 @@
 
 Source for ropesric.com. A studio site for websites, apps, AI agents and LLM solutions.
 
-The site is moving from a hand-written HTML site to Astro 6 (static output). Both exist in this repo for now.
+The site is moving from a hand-written HTML site to Astro 7 (static output). Both exist in this repo for now.
 
 ## Prerequisites
 
