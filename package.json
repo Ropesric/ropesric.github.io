@@ -5,6 +5,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "test:e2e": "playwright test",
     "dev:legacy": "vite --host 0.0.0.0",
     "build:legacy": "npm run typecheck && npm run build:css && vite build && node scripts/copy-static-scripts.mjs",
     "build:css": "tailwindcss -i ./css/tailwind.input.css -o ./css/tailwind.css --minify",
