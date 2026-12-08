@@ -1,13 +1,21 @@
 {
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
+    "strict": true,
     "target": "ES2020",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "strict": true,
     "types": ["vite/client"],
     "noEmit": true,
     "skipLibCheck": true,
-    "lib": ["ES2020", "DOM", "DOM.Iterable"]
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@content/*": ["src/content/*"],
+      "@styles/*": ["src/styles/*"]
+    }
   },
-  "include": ["src/**/*.ts", "vite.config.mts"]
+  "include": ["src/**/*.ts", "src/**/*.astro", "vite.config.mts", ".astro/types.d.ts"],
+  "exclude": ["dist"]
 }
