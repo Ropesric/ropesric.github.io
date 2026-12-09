@@ -14,18 +14,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  secrets:
+    name: Secret and PII scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash scripts/secret-scan.sh --all
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   checks:
     name: Install, typecheck, lint, test, build
+    needs: secrets
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      # Uses packageManager from package.json when present; falls back to the
-      # pinned major below (package.json has no packageManager field yet).
+      # Version comes from the packageManager field in package.json.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 12
 
       - uses: actions/setup-node@v4
         with:
