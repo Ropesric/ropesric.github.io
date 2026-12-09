@@ -47,6 +47,8 @@ const setTheme = (page: import("@playwright/test").Page, t: string | null) =>
 
 test.describe("/dev/tokens theme swap", () => {
   test.beforeEach(async ({ page }) => {
+    // No data-theme falls back to the OS setting (E1-S04), so pin the OS to light for the "no attribute = day" asserts.
+    await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/dev/tokens");
     await settle(page);
   });
