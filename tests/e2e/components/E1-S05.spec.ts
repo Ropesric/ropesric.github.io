@@ -133,7 +133,7 @@ async function snapshotStyle(loc: Locator) {
 
 test.describe("motion", () => {
   test("hover changes transform, shadow or background", async ({ page, meta }) => {
-    test.skip(meta.width < 1024, "hover needs a pointer: touch widths have none");
+    test.skip(meta.width < 1024, "hover checks run on pointer widths (>= 1024) only");
     for (const t of ["button-primary", "button-secondary", "button-link"]) {
       const b = id(page, t);
       await b.scrollIntoViewIfNeeded();
