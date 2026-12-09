@@ -1,8 +1,8 @@
 ---
 import "./theme-toggle.css";
-import { themeToggle } from "@content/pages";
+import { getSite } from "@content/index";
 
-const { toNight, toDay } = themeToggle;
+const { toNight, toDay } = (await getSite()).themeToggle;
 ---
 
 <theme-toggle data-label-to-night={toNight} data-label-to-day={toDay}>

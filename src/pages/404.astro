@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { pages } from "@content/pages";
-const { title, heading, backLink } = pages.notFound;
+import { getPageMeta } from "@content/index";
+const { title, heading, backLink } = await getPageMeta("notFound");
 ---
 
 <BaseLayout title={title}>

@@ -4,10 +4,10 @@ import GlassCard from "@components/GlassCard/GlassCard.astro";
 import GlassButton from "@components/GlassButton/GlassButton.astro";
 import Pill from "@components/Pill/Pill.astro";
 import HandNote from "@components/HandNote/HandNote.astro";
-import { pages } from "@content/pages";
+import { getPageMeta } from "@content/index";
 import "./components.css";
 
-const { title, heading, labels } = pages.devComponents;
+const { title, heading, labels } = await getPageMeta("devComponents");
 const L = labels ?? {};
 ---
 
