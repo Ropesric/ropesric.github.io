@@ -108,7 +108,8 @@ jobs:
   preview:
     name: Preview upload (wrangler versions upload)
     needs: [checks, e2e, lighthouse]
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    # Deploys are off until the repo variable CF_DEPLOY_ENABLED is 'true' (needs the CLOUDFLARE_* secrets).
+    if: vars.CF_DEPLOY_ENABLED == 'true' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
