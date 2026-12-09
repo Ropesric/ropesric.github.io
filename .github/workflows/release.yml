@@ -108,7 +108,8 @@ jobs:
   deploy:
     name: Deploy to production (wrangler deploy)
     needs: [secrets, checks, e2e, lighthouse]
-    if: github.ref == 'refs/heads/master'
+    # Deploys are off until the repo variable CF_DEPLOY_ENABLED is 'true' (needs the CLOUDFLARE_* secrets).
+    if: vars.CF_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production
