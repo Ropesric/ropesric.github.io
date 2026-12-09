@@ -18,6 +18,13 @@ fitCheck:
     someYes: We can likely help. Start with an email.
     noneYes: No problem. Email us when you’re ready.
   cta: Email us ›
+# Billboard notes (the "Notes from Ropesric" billboard on the Why board). Source of truth for the home page too.
+# These are placeholders copied from the board: [bracket] text is shown on the page and read by screen readers.
+# To swap in a real note, only edit its entry here:
+#   1. set `placeholder: false`
+#   2. add the image under public/images/ and set `photo: /images/<file>.jpg` (and a real `photoAlt`)
+#   3. write the real `quote`, `name` and `role`, with the person's written permission
+# A real note may not contain [brackets]; the build fails if photo is missing or a placeholder marker remains.
 notes:
   - photoAlt: "[Founder photo]"
     quote: “I build payment systems for a living. Ropesric brings that care to small businesses.”
