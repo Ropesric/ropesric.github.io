@@ -15,10 +15,8 @@ test.describe("city", () => {
     test.skip(res.status() === 404, "city not built yet (E7)");
     // /city is a placeholder heading until E7 ships the scene: skip while the HTML has no canvas or city marker.
     const html = await res.text();
-    test.skip(
-      !/<canvas|data-city/i.test(html),
-      "city scene not built yet (E7): placeholder page only",
-    );
+    const noScene = !/<canvas|data-city/i.test(html);
+    test.skip(noScene, "city scene not built yet (E7): placeholder page only");
   });
 
   test("WebGL scene loads without errors and the exit is visible", async ({
@@ -57,7 +55,7 @@ test.describe("city", () => {
       )
       .then(() => true)
       .catch(() => false);
-    test.skip(!hasHook, "window.__city test hook not available yet");
+    test.skip(!hasHook, "window.__city test hook not built yet");
     await page.evaluate(async () => {
       await (window as unknown as { __city: CityHook }).__city.ready;
       await (window as unknown as { __city: CityHook }).__city.quests.complete("q1");
