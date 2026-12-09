@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+/*
+ * One source of truth: tokens.css. Every value below is a var(--…) reference,
+ * so utilities resolve the token at the use site and the night theme swaps apply.
+ * Default palette, radius and shadow scales are cleared so only tokens exist.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-sky-1: var(--sky-1);
+  --color-sky-2: var(--sky-2);
+  --color-sky-3: var(--sky-3);
+  --color-ink: var(--ink);
+  --color-outline: var(--outline);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+  --color-yellow: var(--yellow);
+  --color-lime: var(--lime);
+  --color-green: var(--green);
+  --color-lilac: var(--lilac);
+  --color-glass: var(--glass);
+  --color-glass-edge: var(--glass-edge);
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-*: initial;
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --font-head: var(--font-head);
+  --font-body: var(--font-body);
+  --font-hand: var(--font-hand);
+  --font-mono: var(--font-mono);
+}
