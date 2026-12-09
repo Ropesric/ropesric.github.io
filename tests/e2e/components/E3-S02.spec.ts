@@ -68,7 +68,7 @@ test("Tab order skips the cards", async ({ page }) => {
 });
 
 test("phone: card is full width of its container", async ({ page, meta }) => {
-  test.skip(meta.width !== 390, "phone layout asserted at 390 only");
+  test.skip(meta.width !== 390, "phone layout checks run on 390 only");
   for (const n of NAMES) {
     const r = await id(page, `card-${n}`).evaluate((wrap) => {
       const c = wrap.querySelector(".action-card") as HTMLElement;
