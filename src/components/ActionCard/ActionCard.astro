@@ -1,0 +1,164 @@
+---
+import GlassCard from "../GlassCard/GlassCard.astro";
+import "./action-card.css";
+
+// Static demo card. Every string is a prop (from home.yaml `mock`); nothing here is a real result.
+interface Props {
+  variant: "enquiries" | "order" | "chat" | "handbook";
+  /** Small visible label such as "Sample": the card is illustrative, not a client or a result. */
+  sample: string;
+  /** enquiries, chat, handbook: the line with the status dot. */
+  status?: string;
+  /** enquiries, order: the card headline. */
+  title?: string;
+  /** enquiries: the starting number (the loop ticks from this to `value`). */
+  from?: string;
+  /** enquiries: the resting number. */
+  value?: string;
+  /** enquiries: the footnote. */
+  note?: string;
+  /** order: the one-letter shop badge. */
+  initial?: string;
+  /** order: the small line above the title. */
+  meta?: string;
+  /** order: the three step labels, last one is the final state. */
+  steps?: string[];
+  /** chat, handbook: what the visitor asked. */
+  question?: string;
+  /** chat, handbook: the reply. */
+  answer?: string;
+  /** chat: the handwritten check mark line. */
+  signoff?: string;
+  /** chat: who read it and when. */
+  byline?: string;
+  /** handbook: the document the answer came from. */
+  source?: string;
+  /** handbook: the privacy line. */
+  privacy?: string;
+  class?: string;
+}
+
+const {
+  variant,
+  sample,
+  status,
+  title,
+  from,
+  value,
+  note,
+  initial,
+  meta,
+  steps = [],
+  question,
+  answer,
+  signoff,
+  byline,
+  source,
+  privacy,
+  class: className = "",
+} = Astro.props;
+---
+
+<GlassCard class:list={["action-card", `action-card--${variant}`, className]} data-variant={variant}>
+  <span class="action-card__sample">{sample}</span>
+
+  {
+    variant === "enquiries" && (
+      <>
+        <p class="action-card__status">
+          <i class="action-card__dot" aria-hidden="true" />
+          {status}
+        </p>
+        <p class="action-card__title">{title}</p>
+        <div class="action-card__row">
+          <p class="action-card__figure">
+            <span class="action-card__from" aria-hidden="true">
+              {from}
+            </span>
+            <span class="action-card__value">{value}</span>
+          </p>
+          <svg class="action-card__spark" viewBox="0 0 120 34" aria-hidden="true" focusable="false">
+            <polyline
+              points="2,30 20,26 38,28 56,18 74,20 92,9 118,4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="118" cy="4" r="4" fill="currentColor" />
+          </svg>
+        </div>
+        <p class="action-card__note">{note}</p>
+      </>
+    )
+  }
+
+  {
+    variant === "order" && (
+      <>
+        <div class="action-card__head">
+          <span class="action-card__badge" aria-hidden="true">
+            {initial}
+          </span>
+          <div class="action-card__stack">
+            <p class="action-card__note">{meta}</p>
+            <p class="action-card__title">{title}</p>
+          </div>
+        </div>
+        <ol class="action-card__steps">
+          {steps.map((s, i) => (
+            <li class:list={["action-card__step", i === steps.length - 1 && "is-last"]}>
+              <span class="action-card__bar" aria-hidden="true" />
+              <span class="action-card__step-label">{s}</span>
+            </li>
+          ))}
+        </ol>
+      </>
+    )
+  }
+
+  {
+    variant === "chat" && (
+      <>
+        <p class="action-card__status">
+          <i class="action-card__dot action-card__dot--lilac" aria-hidden="true" />
+          {status}
+        </p>
+        <p class="action-card__bubble action-card__bubble--me">{question}</p>
+        <p class="action-card__bubble action-card__bubble--them">{answer}</p>
+        <p class="action-card__signoff">
+          <span class="action-card__hand">{signoff}</span>
+          <span class="action-card__note">{byline}</span>
+        </p>
+      </>
+    )
+  }
+
+  {
+    variant === "handbook" && (
+      <>
+        <p class="action-card__status">
+          <i class="action-card__dot action-card__dot--yellow" aria-hidden="true" />
+          {status}
+        </p>
+        <p class="action-card__title">{question}</p>
+        <p class="action-card__answer">{answer}</p>
+        <p class="action-card__source">
+          <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" focusable="false">
+            <path d="M1 1h6l4 4v8H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M7 1v4h4" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          {source}
+        </p>
+        <p class="action-card__note action-card__privacy">
+          <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true" focusable="false">
+            <rect x="1" y="6" width="9" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M3 6V4a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          {privacy}
+        </p>
+      </>
+    )
+  }
+</GlassCard>
