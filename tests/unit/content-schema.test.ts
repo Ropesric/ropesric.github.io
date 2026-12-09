@@ -95,8 +95,11 @@ describe("schemas reject bad copy", () => {
     const h = clone(load("home")) as { stops: { illustrative?: boolean }[] };
     h.stops[0].illustrative = false;
     expect(homeSchema.safeParse(h).success).toBe(false);
-    const w = clone(load("why")) as { quotes: Record<string, unknown>[] };
-    delete w.quotes[0].illustrative;
+    const w = clone(load("why")) as { notes: Record<string, unknown>[] };
+    delete w.notes[0].placeholder;
+    expect(whySchema.safeParse(w).success).toBe(false);
+    // An unmarked fictional note (no photo, not a placeholder) must fail too.
+    w.notes[0].placeholder = false;
     expect(whySchema.safeParse(w).success).toBe(false);
   });
 });
@@ -106,12 +109,21 @@ describe("content guardrails across all YAML", () => {
     for (const n of NAMES.filter((x) => x !== "site")) expect(raw(n), n).not.toContain("@");
     expect(raw("site")).toContain("@");
   });
-  it("every mock and quote item is flagged illustrative: true", () => {
+  it("every mock item is illustrative and every billboard note is marked or real", () => {
     const home = load("home") as { stops: { mock?: unknown; illustrative?: boolean }[] };
     for (const s of home.stops) if (s.mock) expect(s.illustrative).toBe(true);
-    const why = load("why") as { quotes: { illustrative?: boolean }[] };
-    expect(why.quotes.length).toBeGreaterThan(0);
-    for (const q of why.quotes) expect(q.illustrative).toBe(true);
+    const why = load("why") as {
+      notes: { placeholder: boolean; photo?: string; photoAlt: string; name: string }[];
+    };
+    expect(why.notes.length).toBeGreaterThan(0);
+    for (const n of why.notes) {
+      if (n.placeholder) {
+        expect(n.name, "placeholder name keeps [brackets]").toMatch(/\[[^\]]+\]/);
+        expect(n.photoAlt, "placeholder alt keeps [brackets]").toMatch(/\[[^\]]+\]/);
+      } else {
+        expect(n.photo, "real note needs a photo").toMatch(/^\/images\/\S+\.\w+$/);
+      }
+    }
   });
   it("no price patterns", () => {
     const PRICE = /[$€£]\s?\d|\/\s?mo\b|\/\s?month|per month/i;
