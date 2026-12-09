@@ -5,6 +5,7 @@
   --sky-2: #8cc4e8;
   --sky-3: #b4d8ef;
   --ink: #242725;
+  --outline: #242725;
   --muted: #2f3431;
   --accent: #b52d4b;
   --accent-2: #e17089;
@@ -15,4 +16,22 @@
   --lilac: #9b99c7;
   --glass: rgba(255, 255, 255, 0.32);
   --glass-blur: 18px;
+  --glass-edge: rgba(255, 255, 255, 0.5);
+  --glow-accent: none;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --sky-1: #0b1030;
+  --sky-2: #1a2048;
+  --sky-3: #262b5e;
+  --ink: #f3f1fa;
+  --outline: #e9e6ff;
+  --muted: #c9ccea;
+  --accent: #b52d4b;
+  --accent-2: #ff9bb0;
+  --glass: rgba(16, 22, 58, 0.62);
+  --glass-edge: rgba(140, 160, 255, 0.28);
+  --glow-accent: 0 0 24px rgba(181, 45, 75, 0.55);
 }
