@@ -31,8 +31,30 @@ const { title, noindex = false } = Astro.props;
       href="/fonts/dm-sans/dm-sans-latin-wght-normal.woff2"
     />
     <title>{title}</title>
+    <!--
+      Theme boot: runs before first paint. CSP forbids inline scripts unless hashed, so the
+      sha256 of this exact text lives in public/_headers (script-src). Change the script,
+      update the hash there.
+    -->
+    <script is:inline>
+      (() => {
+        const read = function () {
+          try {
+            return localStorage.getItem("theme");
+          } catch {
+            return null;
+          }
+        };
+        const saved = read();
+        const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved === "day" || saved === "night" ? saved : dark ? "night" : "day";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
-    <main><slot /></main>
+    <main>
+      <slot />
+    </main>
   </body>
 </html>
