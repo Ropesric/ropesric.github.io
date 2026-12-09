@@ -36,7 +36,7 @@ if [ ! -f "$V/pass-$SHA" ]; then
         --allowedTools "Read" "Grep" "Glob" "Bash(git diff *)" "Bash(git log *)" "Bash(git show *)" --output-format json 2>/dev/null)
   rev=$(echo "$out" | jq -r '.result // ""' 2>/dev/null)
   mkdir -p docs/metrics/reviews; printf '# Claude review %s (%s) @ %s\n\n%s\n' "$ID" "$(date '+%F %T')" "${SHA:0:8}" "$rev" > "docs/metrics/reviews/$ID.md"
-  if echo "$rev" | tail -1 | grep -q "VERDICT: PASS"; then touch "$V/pass-$SHA"; bash scripts/journal.sh brain "$ID" PASS
+  if echo "$rev" | grep -q "^VERDICT: PASS" && ! echo "$rev" | grep -q "^VERDICT: FIX"; then touch "$V/pass-$SHA"; bash scripts/journal.sh brain "$ID" PASS
   elif [ -z "$rev" ] || echo "$rev" | grep -qiE "usage limit|rate limit|limit reached"; then bash scripts/journal.sh brain "$ID" UNAVAILABLE; echo "merge-to-v2: Claude Pro review unavailable (limit?) — try later"; exit 5
   else
     printf 'Must-fix findings from the Claude reviewer:\n%s\n' "$rev" > .git/fix-input.txt
