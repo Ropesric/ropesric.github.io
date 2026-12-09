@@ -1,0 +1,5 @@
+.card {
+  color: rgb(181, 45, 75);
+  background: rgba(181, 45, 75, 0.5);
+  border-color: hsl(347, 60%, 45%);
+}
