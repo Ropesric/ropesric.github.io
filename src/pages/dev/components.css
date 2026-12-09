@@ -1,0 +1,42 @@
+.cg {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  background: linear-gradient(180deg, var(--sky-1), var(--sky-2) 55%, var(--sky-3));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.cg h1,
+.cg h2 {
+  font-family: var(--font-head);
+  line-height: var(--leading-tight);
+}
+
+.cg h1 {
+  font-size: var(--text-3xl);
+}
+
+.cg h2 {
+  margin-top: var(--space-7);
+  font-size: var(--text-xl);
+}
+
+.cg-sample {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.cg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.cg-row > .glass-card {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}

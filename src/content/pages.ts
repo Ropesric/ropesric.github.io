@@ -30,6 +30,32 @@ export const pages = {
       glassNote: "Glass card over a sky gradient",
     },
   },
+  devComponents: {
+    title: "Base components | Ropesric",
+    heading: "Base components",
+    labels: {
+      sampleNote: "Sample copy for the dev gallery, not site content",
+      card: "GlassCard",
+      cardShort: "Sample card with a short line",
+      cardLong:
+        "Sample card with a longer line of text to show how the content wraps inside the card on narrow screens without overflowing.",
+      cardArticle: "Sample card rendered as an article element",
+      button: "GlassButton",
+      primary: "Sample primary",
+      secondary: "Sample secondary",
+      primaryLink: "Sample email link",
+      primaryDisabled: "Sample primary disabled",
+      secondaryDisabled: "Sample secondary disabled",
+      longButton: "Sample button with a much longer label that has to wrap on a phone",
+      pill: "Pill",
+      pillInk: "Sample ink pill",
+      pillGlass: "Sample glass pill",
+      pillLong: "Sample pill with a long label that wraps",
+      note: "HandNote",
+      noteShort: "Sample handwritten note",
+      noteLong: "Sample handwritten note with more words so it has to wrap on a narrow screen",
+    },
+  },
   city: { title: "City | Ropesric", heading: "Ropesric City" },
 } satisfies Record<string, PageCopy>;
 

@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GlassCard from "@components/GlassCard/GlassCard.astro";
+import GlassButton from "@components/GlassButton/GlassButton.astro";
+import Pill from "@components/Pill/Pill.astro";
+import HandNote from "@components/HandNote/HandNote.astro";
+import { pages } from "@content/pages";
+import "./components.css";
+
+const { title, heading, labels } = pages.devComponents;
+const L = labels ?? {};
+---
+
+<BaseLayout title={title} noindex>
+  <div class="cg">
+    <h1>{heading}</h1>
+    <p class="cg-sample" data-testid="sample-label">{L.sampleNote}</p>
+
+    <section aria-labelledby="cg-card">
+      <h2 id="cg-card">{L.card}</h2>
+      <div class="cg-row">
+        <GlassCard data-testid="glass-card-short">{L.cardShort}</GlassCard>
+        <GlassCard data-testid="glass-card-long">{L.cardLong}</GlassCard>
+        <GlassCard as="article" data-testid="glass-card-article">{L.cardArticle}</GlassCard>
+      </div>
+    </section>
+
+    <section aria-labelledby="cg-button">
+      <h2 id="cg-button">{L.button}</h2>
+      <div class="cg-row">
+        <GlassButton data-testid="button-primary">{L.primary}</GlassButton>
+        <GlassButton variant="secondary" data-testid="button-secondary">{L.secondary}</GlassButton>
+        <GlassButton href="mailto:name@example.com" data-testid="button-link">{L.primaryLink}</GlassButton>
+        <GlassButton disabled data-testid="button-primary-disabled">{L.primaryDisabled}</GlassButton>
+        <GlassButton variant="secondary" disabled data-testid="button-secondary-disabled">
+          {L.secondaryDisabled}
+        </GlassButton>
+        <GlassButton data-testid="button-long">{L.longButton}</GlassButton>
+      </div>
+    </section>
+
+    <section aria-labelledby="cg-pill">
+      <h2 id="cg-pill">{L.pill}</h2>
+      <div class="cg-row">
+        <Pill data-testid="pill-ink">{L.pillInk}</Pill>
+        <Pill tone="glass" data-testid="pill-glass">{L.pillGlass}</Pill>
+        <Pill data-testid="pill-long">{L.pillLong}</Pill>
+      </div>
+    </section>
+
+    <section aria-labelledby="cg-note">
+      <h2 id="cg-note">{L.note}</h2>
+      <div class="cg-row">
+        <HandNote data-testid="hand-note-short">{L.noteShort}</HandNote>
+        <HandNote as="p" data-testid="hand-note-long">{L.noteLong}</HandNote>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
