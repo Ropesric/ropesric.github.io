@@ -57,3 +57,4 @@ docs/metrics/autopilot.launchd.log
 .astro/
 test-results/
 playwright-report/
+.wrangler/
