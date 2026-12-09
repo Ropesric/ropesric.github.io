@@ -135,7 +135,7 @@ export const whySchema = strict({
   lede: text,
   fitCheck: strict({
     title: text,
-    progressOf: text,
+    progress: text,
     questions: z.array(text).length(3),
     yes: text,
     no: text,
@@ -148,7 +148,6 @@ export const whySchema = strict({
         quote: text,
         label: text,
         photo: text,
-        attribution: text.optional(),
         illustrative,
       }),
     )
