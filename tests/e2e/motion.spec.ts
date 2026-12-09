@@ -6,7 +6,8 @@ for (const route of ROUTES) {
     test.skip(meta.theme === "night", "once per width");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(route);
-    await page.mouse.wheel(0, 1500);
+    // scrollBy, not mouse.wheel: mobile WebKit has no wheel events, and the scroll is what triggers animations.
+    await page.evaluate(() => window.scrollBy(0, 1500));
     const running = await page.evaluate(
       () =>
         document
