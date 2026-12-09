@@ -9,10 +9,8 @@ for (const route of ROUTES) {
     test.skip(!!meta.smoke, "visuals run on the Chromium matrix only");
     // Baselines are the first build approved against design/boards/. Until that approved build is committed there is
     // nothing to compare to, and we never auto-create one: skip when the baseline file is missing.
-    test.skip(
-      !existsSync(testInfo.snapshotPath(`${slug(route)}.png`)),
-      "no approved baseline committed yet",
-    );
+    const noBaseline = !existsSync(testInfo.snapshotPath(`${slug(route)}.png`));
+    test.skip(noBaseline, "approved baseline not built yet");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(route);
     await settle(page);

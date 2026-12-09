@@ -69,10 +69,8 @@ test("home stays within the 300-word budget (PRD §6A)", async ({ page }) => {
 
 test("unknown routes show the 404 page", async ({ page }) => {
   // Skipped until src/pages/404.astro exists (E1 layout work): with no custom page the preview server returns a bare 404.
-  test.skip(
-    !existsSync(join(process.cwd(), "dist", "404.html")),
-    "404 page not built yet (no dist/404.html)",
-  );
+  const no404 = !existsSync(join(process.cwd(), "dist", "404.html"));
+  test.skip(no404, "404 page not built yet (no dist/404.html)");
   const res = await page.goto("/this-page-does-not-exist");
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("link", { name: /home|back/i }).first()).toBeVisible();

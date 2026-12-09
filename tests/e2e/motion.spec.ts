@@ -23,10 +23,8 @@ for (const route of ROUTES) {
 test("drive car faces the scroll direction (html[data-dir])", async ({ page, meta }) => {
   test.skip(meta.theme === "night", "once per width");
   await page.goto("/");
-  test.skip(
-    (await page.locator("drive-car, .drive-car, .drive-car2").count()) === 0,
-    "drive car not built yet (E4-S02)",
-  );
+  const noCar = (await page.locator("drive-car, .drive-car, .drive-car2").count()) === 0;
+  test.skip(noCar, "drive car not built yet (E4-S02)");
   await page.mouse.wheel(0, 1200);
   await expect
     .poll(() => page.evaluate(() => document.documentElement.dataset.dir ?? "down"))

@@ -6,10 +6,8 @@ for (const route of ROUTES) {
     test.skip(meta.width < 1024, "keyboard checks run on desktop widths");
     await page.goto(route);
     // Skipped until the shared layout ships a skip link (E1 header work); BaseLayout is a bare placeholder today.
-    test.skip(
-      (await page.locator('a[href^="#"]').filter({ hasText: /skip/i }).count()) === 0,
-      "skip link not built yet",
-    );
+    const skipLinks = page.locator('a[href^="#"]').filter({ hasText: /skip/i });
+    test.skip((await skipLinks.count()) === 0, "skip link not built yet");
     await page.keyboard.press("Tab");
     const first = page.locator(":focus");
     await expect(first, "first Tab lands on the skip link").toHaveText(/skip/i);
