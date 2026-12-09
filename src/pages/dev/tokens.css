@@ -1,0 +1,112 @@
+.tk {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  background: var(--sky-1);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.tk h1,
+.tk h2 {
+  font-family: var(--font-head);
+  line-height: var(--leading-tight);
+}
+
+.tk h1 {
+  font-size: var(--text-3xl);
+}
+
+.tk h2 {
+  font-size: var(--text-xl);
+  margin-top: var(--space-7);
+}
+
+.tk code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.tk-grid,
+.tk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--space-4);
+}
+
+.tk-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--sky-2);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.tk-swatch,
+.tk-box {
+  display: block;
+  height: 4rem;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-sm);
+}
+
+.tk-box {
+  background: var(--sky-3);
+}
+
+.tk-samples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.tk-sample {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.tk-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.tk-list code {
+  flex: 0 0 8rem;
+}
+
+.tk-bar {
+  display: block;
+  height: var(--space-3);
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+
+.tk-glass-bg {
+  padding: var(--space-8) var(--space-5);
+  background: linear-gradient(135deg, var(--sky-1), var(--sky-2) 50%, var(--sky-3));
+  border-radius: var(--radius-lg);
+}
+
+.tk-glass-card {
+  max-width: 24rem;
+  padding: var(--space-5);
+  background: var(--glass);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+}

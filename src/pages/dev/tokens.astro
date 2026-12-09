@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pages } from "@content/pages";
+import "./tokens.css";
+
+const { title, heading, labels } = pages.devTokens;
+const L = labels ?? {};
+
+const colours = [
+  "sky-1",
+  "sky-2",
+  "sky-3",
+  "ink",
+  "outline",
+  "muted",
+  "accent",
+  "accent-2",
+  "on-accent",
+  "yellow",
+  "lime",
+  "green",
+  "lilac",
+  "glass",
+  "glass-edge",
+];
+const textTokens = ["ink", "muted", "accent"];
+const skies = ["sky-1", "sky-2", "sky-3"];
+const sizes = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl"];
+const radii = ["sm", "md", "lg", "pill"];
+const shadows = ["sm", "md", "lg"];
+const spaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+---
+
+<BaseLayout title={title} noindex>
+  <div class="tk">
+    <h1>{heading}</h1>
+
+    <section aria-labelledby="tk-colours">
+      <h2 id="tk-colours">{L.colours}</h2>
+      <ul class="tk-grid">
+        {colours.map((c) => (
+          <li class="tk-card">
+            <span class="tk-swatch" style={`background: var(--${c})`}></span>
+            <code>--{c}</code>
+            {textTokens.includes(c) && (
+              <div class="tk-samples">
+                {skies.map((s) => (
+                  <span class="tk-sample" style={`background: var(--${s}); color: var(--${c})`}>
+                    {L.sample}
+                  </span>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="tk-type">
+      <h2 id="tk-type">{L.type}</h2>
+      <ul class="tk-list">
+        {sizes.map((s) => (
+          <li>
+            <code>--text-{s}</code>
+            <span style={`font-size: var(--text-${s})`}>{L.sample}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="tk-radius">
+      <h2 id="tk-radius">{L.radius}</h2>
+      <ul class="tk-grid">
+        {radii.map((r) => (
+          <li class="tk-card">
+            <span class="tk-box" style={`border-radius: var(--radius-${r})`}></span>
+            <code>--radius-{r}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="tk-shadow">
+      <h2 id="tk-shadow">{L.shadow}</h2>
+      <ul class="tk-grid">
+        {shadows.map((s) => (
+          <li class="tk-card">
+            <span class="tk-box" style={`box-shadow: var(--shadow-${s})`}></span>
+            <code>--shadow-{s}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="tk-spacing">
+      <h2 id="tk-spacing">{L.spacing}</h2>
+      <ul class="tk-list">
+        {spaces.map((s) => (
+          <li>
+            <code>--space-{s}</code>
+            <span class="tk-bar" style={`width: var(--space-${s})`}></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="tk-glass">
+      <h2 id="tk-glass">{L.glass}</h2>
+      <div class="tk-glass-bg">
+        <div class="tk-glass-card">{L.glassNote}</div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
