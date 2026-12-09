@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { pages } from "@content/pages";
+import { getPageMeta } from "@content/index";
 import "./tokens.css";
 
-const { title, heading, labels } = pages.devTokens;
+const { title, heading, labels } = await getPageMeta("devTokens");
 const L = labels ?? {};
 
 const colours = [
