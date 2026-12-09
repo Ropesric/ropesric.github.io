@@ -1,0 +1,25 @@
+---
+import "./glass-button.css";
+
+interface Props {
+  variant?: "primary" | "secondary";
+  href?: string;
+  disabled?: boolean;
+  class?: string;
+}
+
+const { variant = "primary", href, disabled = false, class: className = "", ...rest } = Astro.props;
+const classes = ["glass-button", `glass-button--${variant}`, className];
+---
+
+{
+  href ? (
+    <a class:list={classes} href={href} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button class:list={classes} type="button" disabled={disabled} {...rest}>
+      <slot />
+    </button>
+  )
+}

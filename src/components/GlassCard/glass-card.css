@@ -1,0 +1,29 @@
+.glass-card {
+  box-sizing: border-box;
+  padding: var(--space-4) var(--space-5);
+  border: 1.5px solid var(--glass-edge);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+  background: var(--glass);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-lg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+}
+
+[data-theme="night"] .glass-card {
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 var(--glass-edge);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .glass-card {
+    box-shadow:
+      var(--shadow-lg),
+      inset 0 1px 0 var(--glass-edge);
+  }
+}
