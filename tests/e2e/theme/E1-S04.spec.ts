@@ -7,7 +7,9 @@ const ROUTE = "/";
 const html = (page: Page) => page.locator("html");
 
 async function fresh(browser: Browser, colorScheme: "light" | "dark", javaScriptEnabled = true) {
-  const context = await browser.newContext({ colorScheme, javaScriptEnabled });
+  // Keep the project's viewport so each width in the matrix is really tested.
+  const viewport = test.info().project.use.viewport ?? null;
+  const context = await browser.newContext({ colorScheme, javaScriptEnabled, viewport });
   return { context, page: await context.newPage() };
 }
 
