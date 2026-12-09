@@ -59,11 +59,14 @@ const {
 } = Astro.props;
 ---
 
-<GlassCard class:list={["action-card", `action-card--${variant}`, className]} data-variant={variant}>
-  <span class="action-card__sample">{sample}</span>
+<action-card>
+  <GlassCard
+    class:list={["action-card", `action-card--${variant}`, className]}
+    data-variant={variant}
+  >
+    <span class="action-card__sample">{sample}</span>
 
-  {
-    variant === "enquiries" && (
+    {variant === "enquiries" && (
       <>
         <p class="action-card__status">
           <i class="action-card__dot" aria-hidden="true" />
@@ -91,11 +94,9 @@ const {
         </div>
         <p class="action-card__note">{note}</p>
       </>
-    )
-  }
+    )}
 
-  {
-    variant === "order" && (
+    {variant === "order" && (
       <>
         <div class="action-card__head">
           <span class="action-card__badge" aria-hidden="true">
@@ -115,11 +116,9 @@ const {
           ))}
         </ol>
       </>
-    )
-  }
+    )}
 
-  {
-    variant === "chat" && (
+    {variant === "chat" && (
       <>
         <p class="action-card__status">
           <i class="action-card__dot action-card__dot--lilac" aria-hidden="true" />
@@ -132,11 +131,9 @@ const {
           <span class="action-card__note">{byline}</span>
         </p>
       </>
-    )
-  }
+    )}
 
-  {
-    variant === "handbook" && (
+    {variant === "handbook" && (
       <>
         <p class="action-card__status">
           <i class="action-card__dot action-card__dot--yellow" aria-hidden="true" />
@@ -146,19 +143,43 @@ const {
         <p class="action-card__answer">{answer}</p>
         <p class="action-card__source">
           <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" focusable="false">
-            <path d="M1 1h6l4 4v8H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            <path
+              d="M1 1h6l4 4v8H1z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
             <path d="M7 1v4h4" fill="none" stroke="currentColor" stroke-width="1.6" />
           </svg>
           {source}
         </p>
         <p class="action-card__note action-card__privacy">
           <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true" focusable="false">
-            <rect x="1" y="6" width="9" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" />
-            <path d="M3 6V4a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <rect
+              x="1"
+              y="6"
+              width="9"
+              height="6"
+              rx="1.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path
+              d="M3 6V4a2.5 2.5 0 015 0v2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
           </svg>
           {privacy}
         </p>
       </>
-    )
-  }
-</GlassCard>
+    )}
+  </GlassCard>
+</action-card>
+
+<script>
+  import "./action-card.ts";
+</script>
