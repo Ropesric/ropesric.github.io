@@ -1,0 +1,12 @@
+---
+import "./pill.css";
+
+interface Props {
+  tone?: "ink" | "glass";
+  class?: string;
+}
+
+const { tone = "ink", class: className = "", ...rest } = Astro.props;
+---
+
+<span class:list={["pill", `pill--${tone}`, className]} {...rest}><slot /></span>

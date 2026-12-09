@@ -1,0 +1,15 @@
+---
+import "./hand-note.css";
+
+interface Props {
+  as?: "span" | "p" | "div";
+  decorative?: boolean;
+  class?: string;
+}
+
+const { as: Tag = "span", decorative = true, class: className = "", ...rest } = Astro.props;
+---
+
+<Tag class:list={["hand-note", className]} aria-hidden={decorative ? "true" : undefined} {...rest}>
+  <slot />
+</Tag>

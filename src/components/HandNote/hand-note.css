@@ -1,0 +1,22 @@
+.hand-note {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+  transform: rotate(-4deg);
+  transform-origin: left top;
+}
+
+[data-theme="night"] .hand-note {
+  color: var(--accent-2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hand-note {
+    color: var(--accent-2);
+  }
+}
