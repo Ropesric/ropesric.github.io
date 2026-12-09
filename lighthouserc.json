@@ -29,6 +29,12 @@
           {
             "minScore": 0.9
           }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.05
+          }
         ]
       }
     },
