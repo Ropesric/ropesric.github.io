@@ -86,6 +86,12 @@ pages:
       note: HandNote
       noteShort: Sample handwritten note
       noteLong: Sample handwritten note with more words so it has to wrap on a narrow screen
+  devScenes:
+    title: Scenes and cards | Ropesric
+    heading: Scenes and cards
+    labels:
+      sampleNote: Illustrative sample data for the dev gallery. Not client results, not site content.
+      cardSample: Sample data
   city:
     title: City | Ropesric
     heading: Ropesric City

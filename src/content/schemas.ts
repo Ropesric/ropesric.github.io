@@ -48,6 +48,7 @@ export const siteSchema = strict({
     notFound: pageCopy,
     devTokens: pageCopy,
     devComponents: pageCopy,
+    devScenes: pageCopy,
     city: pageCopy,
   }),
 });
