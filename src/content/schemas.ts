@@ -1,0 +1,163 @@
+// Zod schemas for all site copy. Pure (no `astro:content` import) so Vitest can load them.
+// Rules: every string is non-empty, every link is a site path or mailto:, unknown keys fail the build.
+import { z } from "astro/zod";
+
+const text = z.string().min(1, "must not be empty");
+
+const SITE_PATH = /^\/(?!\/)\S*$/;
+const MAILTO = /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** A site path ("/services", "/#top") or a mailto: link. No external URLs. */
+export const link = z
+  .string()
+  .min(1, "must not be empty")
+  .refine((v) => SITE_PATH.test(v) || MAILTO.test(v), {
+    message: 'must be a site path starting with "/" or a "mailto:" link',
+  });
+
+const strict = <T extends z.ZodRawShape>(shape: T) => z.strictObject(shape);
+
+const navLink = strict({ label: text, href: link });
+
+const pageCopy = strict({
+  title: text,
+  heading: text,
+  backLink: text.optional(),
+  labels: z.record(z.string(), text).optional(),
+});
+
+export const siteSchema = strict({
+  brand: text,
+  tagline: text,
+  motto: text,
+  email: z.string().min(1, "must not be empty").pipe(z.email()),
+  ctaLabel: text,
+  nav: z.array(navLink).min(1),
+  footer: strict({
+    columns: z.array(strict({ title: text, links: z.array(navLink).min(1) })).min(1),
+    legal: text,
+    note: text,
+    humanNote: text,
+  }),
+  themeToggle: strict({ toNight: text, toDay: text }),
+  pages: strict({
+    home: pageCopy,
+    services: pageCopy,
+    howWeWork: pageCopy,
+    why: pageCopy,
+    notFound: pageCopy,
+    devTokens: pageCopy,
+    devComponents: pageCopy,
+    city: pageCopy,
+  }),
+});
+
+/** Fields copied from a board that show sample numbers or names, not real data. */
+const illustrative = z.literal(true);
+
+const cta = strict({ label: text, href: link });
+
+const homeStop = strict({
+  eyebrow: text,
+  headline: text,
+  body: text,
+  link: cta,
+  mock: z.array(text).min(1),
+  illustrative,
+});
+
+export const homeSchema = strict({
+  eyebrow: text,
+  headline: strict({ line1: text, line2: text }),
+  lede: text,
+  scrollHint: text,
+  ridePass: strict({ label: text, count: text, meta: text }),
+  scrollStart: text,
+  stops: z.array(homeStop).length(4),
+  billboard: strict({ todo: text }),
+  closing: strict({ headline: text, line1: text, line2: text, gateHint: text }),
+  cta: strict({ headline: text, body: text }),
+});
+
+export const servicesSchema = strict({
+  eyebrow: text,
+  kicker: text,
+  headline: text,
+  lede: text,
+  scrollHint: text,
+  items: z
+    .array(
+      strict({
+        number: text,
+        name: text,
+        headline: text,
+        body: text,
+        link: cta,
+        aside: text,
+      }),
+    )
+    .length(4),
+  end: strict({ headline: text, sub: text }),
+  cta: strict({ headline: text, body: text }),
+});
+
+const processStep = strict({
+  title: text,
+  body: text,
+  ai: text,
+  human: text,
+});
+
+export const processSchema = strict({
+  eyebrow: text,
+  headline: text,
+  lede: text,
+  tagline: text,
+  startHint: text,
+  filterHint: text,
+  chapters: z
+    .array(
+      strict({
+        number: text,
+        name: text,
+        summary: text,
+        steps: z.array(processStep).min(1),
+      }),
+    )
+    .length(6),
+  finale: strict({ headline: text, sub: text }),
+  cta: strict({ headline: text, body: text }),
+});
+
+export const whySchema = strict({
+  eyebrow: text,
+  headline: text,
+  lede: text,
+  fitCheck: strict({
+    title: text,
+    progressOf: text,
+    questions: z.array(text).length(3),
+    yes: text,
+    no: text,
+    results: strict({ pending: text, allYes: text, someYes: text, noneYes: text }),
+    cta: text,
+  }),
+  quotes: z
+    .array(
+      strict({
+        quote: text,
+        label: text,
+        photo: text,
+        attribution: text.optional(),
+        illustrative,
+      }),
+    )
+    .length(4),
+  reasons: strict({ title: text, items: z.array(text).length(3) }),
+});
+
+export type Site = z.infer<typeof siteSchema>;
+export type Home = z.infer<typeof homeSchema>;
+export type Services = z.infer<typeof servicesSchema>;
+export type Process = z.infer<typeof processSchema>;
+export type Why = z.infer<typeof whySchema>;
