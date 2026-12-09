@@ -3,6 +3,7 @@ import "@styles/fonts.css";
 import "@styles/tokens.css";
 import "@styles/tailwind.css";
 import "@styles/base.css";
+import ThemeToggle from "@components/ThemeToggle/ThemeToggle.astro";
 
 interface Props {
   title: string;
@@ -53,6 +54,7 @@ const { title, noindex = false } = Astro.props;
     </script>
   </head>
   <body>
+    <div class="theme-toggle-slot"><ThemeToggle /></div>
     <main>
       <slot />
     </main>

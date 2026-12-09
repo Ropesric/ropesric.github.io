@@ -32,3 +32,8 @@ export const pages = {
   },
   city: { title: "City | Ropesric", heading: "Ropesric City" },
 } satisfies Record<string, PageCopy>;
+
+export const themeToggle = {
+  toNight: "Switch to night theme",
+  toDay: "Switch to day theme",
+};
