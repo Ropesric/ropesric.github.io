@@ -1,5 +1,9 @@
 ---
 import "./stop-scene.css";
+import EnquiriesScene from "./EnquiriesScene.astro";
+import OrderScene from "./OrderScene.astro";
+import ChatScene from "./ChatScene.astro";
+import HandbookScene from "./HandbookScene.astro";
 
 // Board names (website, app, agent, llm) are accepted as aliases of the card names.
 type StopSceneName = "enquiries" | "order" | "chat" | "handbook";
@@ -23,8 +27,19 @@ const { scene, title, body, flip = false, class: className = "", ...rest } = Ast
 const name = (ALIASES[scene] ?? scene) as StopSceneName;
 ---
 
-<section class:list={["stop-scene", { "stop-scene--flip": flip }, className]} data-scene={name} {...rest}>
-  <div class="stop-scene__art"><slot name="art" /></div>
+<section
+  class:list={["stop-scene", { "stop-scene--flip": flip }, className]}
+  data-scene={name}
+  {...rest}
+>
+  <div class="stop-scene__art">
+    <slot name="art">
+      {name === "enquiries" && <EnquiriesScene />}
+      {name === "order" && <OrderScene />}
+      {name === "chat" && <ChatScene />}
+      {name === "handbook" && <HandbookScene />}
+    </slot>
+  </div>
   <div class="stop-scene__text">
     <slot name="eyebrow" />
     <h2 class="stop-scene__title">{title}</h2>

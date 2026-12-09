@@ -74,3 +74,61 @@
     gap: var(--space-9);
   }
 }
+
+/* Scene art: every colour is a token, so the night theme swaps the whole scene. */
+.stop-scene__svg {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.stop-scene__svg .ss-n {
+  stroke: none;
+}
+
+.stop-scene__svg .ss-sky {
+  fill: var(--sky-2);
+}
+
+.stop-scene__svg .ss-cloud {
+  stroke: var(--sky-3);
+  stroke-width: 9;
+}
+
+.stop-scene__svg .ss-wall {
+  fill: var(--sky-3);
+}
+
+.stop-scene__svg .ss-win {
+  fill: var(--sky-1);
+}
+
+.stop-scene__svg .ss-ink {
+  fill: var(--outline);
+}
+
+.stop-scene__svg .ss-red {
+  fill: var(--accent);
+}
+
+.stop-scene__svg .ss-pink {
+  fill: var(--accent-2);
+}
+
+.stop-scene__svg .ss-yel {
+  fill: var(--yellow);
+}
+
+.stop-scene__svg .ss-lime {
+  fill: var(--lime);
+}
+
+.stop-scene__svg .ss-grn {
+  fill: var(--green);
+}
+
+.stop-scene__svg .ss-lil {
+  fill: var(--lilac);
+}
