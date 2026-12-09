@@ -1,3 +1,73 @@
+.theme-toggle-slot {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) var(--space-4);
+}
+
 theme-toggle {
   display: inline-block;
+}
+
+theme-toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+theme-toggle button:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--outline);
+}
+
+theme-toggle button:active {
+  transform: scale(0.96);
+}
+
+theme-toggle button:focus-visible {
+  outline: 3px solid var(--outline);
+  outline-offset: 3px;
+}
+
+theme-toggle button[aria-pressed="true"] {
+  box-shadow: var(--glow-accent), var(--shadow-sm);
+}
+
+theme-toggle .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Show the icon of the theme the button switches to (sun/moon convention). */
+theme-toggle .icon-sun,
+theme-toggle button[aria-pressed="true"] .icon-moon {
+  display: none;
+}
+
+theme-toggle button[aria-pressed="true"] .icon-sun {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  theme-toggle button {
+    transition: none;
+  }
+
+  theme-toggle button:active {
+    transform: none;
+  }
 }
