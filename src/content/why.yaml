@@ -18,24 +18,27 @@ fitCheck:
     someYes: We can likely help. Start with an email.
     noneYes: No problem. Email us when you’re ready.
   cta: Email us ›
-# Quotes are board placeholders (photos and the founder name are not supplied): illustrative until the owner confirms them.
-quotes:
-  - quote: “I build payment systems for a living. Ropesric brings that care to small businesses.”
-    label: "[Name] · Founder"
-    photo: "[Founder photo]"
-    illustrative: true
-  - quote: “A person reads every email. Agents help with the work. People make the calls.”
-    label: Our promise
-    photo: "[Team photo]"
-    illustrative: true
-  - quote: “Start with the smallest useful step. Then make it better, one release at a time.”
-    label: How we think
-    photo: "[Studio photo]"
-    illustrative: true
-  - quote: “Plain words, no jargon. If we can’t explain it simply, we won’t build it.”
-    label: How we talk
-    photo: "[Client photo]"
-    illustrative: true
+notes:
+  - photoAlt: "[Founder photo]"
+    quote: “I build payment systems for a living. Ropesric brings that care to small businesses.”
+    name: "[Name]"
+    role: Founder
+    placeholder: true
+  - photoAlt: "[Team photo]"
+    quote: “A person reads every email. Agents help with the work. People make the calls.”
+    name: "[Name]"
+    role: Our promise
+    placeholder: true
+  - photoAlt: "[Studio photo]"
+    quote: “Start with the smallest useful step. Then make it better, one release at a time.”
+    name: "[Name]"
+    role: How we think
+    placeholder: true
+  - photoAlt: "[Client photo]"
+    quote: “Plain words, no jargon. If we can’t explain it simply, we won’t build it.”
+    name: "[Name]"
+    role: How we talk
+    placeholder: true
 reasons:
   title: Why clients choose us
   items:

@@ -74,7 +74,6 @@ export const homeSchema = strict({
   ridePass: strict({ label: text, count: text, meta: text }),
   scrollStart: text,
   stops: z.array(homeStop).length(4),
-  billboard: strict({ todo: text }),
   closing: strict({ headline: text, line1: text, line2: text, gateHint: text }),
   cta: strict({ headline: text, body: text }),
 });
@@ -129,6 +128,37 @@ export const processSchema = strict({
   cta: strict({ headline: text, body: text }),
 });
 
+const BRACKETED = /\[[^\]]+\]/;
+const IMAGE_PATH = /^\/images\/\S+\.(?:avif|webp|png|jpe?g|svg)$/i;
+
+/**
+ * One note on the Why-page billboard. Placeholders keep the board's [bracket] markers
+ * (text, so screen readers hear them too). A real note needs a photo under /images/
+ * and no brackets anywhere, so a fake testimonial can never ship unmarked.
+ */
+export const billboardNote = strict({
+  photo: z.string().optional(),
+  photoAlt: text,
+  quote: text,
+  name: text,
+  role: text,
+  placeholder: z.boolean(),
+}).superRefine((n, ctx) => {
+  const fail = (path: string, message: string) =>
+    ctx.addIssue({ code: "custom", path: [path], message });
+  if (n.placeholder) {
+    if (!BRACKETED.test(n.name))
+      fail("name", "placeholder note: name must keep its [bracket] marker");
+    if (!BRACKETED.test(n.photoAlt))
+      fail("photoAlt", "placeholder note: photoAlt must keep its [bracket] marker");
+    return;
+  }
+  if (!n.photo || !IMAGE_PATH.test(n.photo))
+    fail("photo", 'real note: photo is required and must be a path like "/images/name.jpg"');
+  for (const k of ["photoAlt", "quote", "name", "role"] as const)
+    if (BRACKETED.test(n[k])) fail(k, "real note: remove the [bracket] placeholder markers");
+});
+
 export const whySchema = strict({
   eyebrow: text,
   headline: text,
@@ -142,16 +172,7 @@ export const whySchema = strict({
     results: strict({ pending: text, allYes: text, someYes: text, noneYes: text }),
     cta: text,
   }),
-  quotes: z
-    .array(
-      strict({
-        quote: text,
-        label: text,
-        photo: text,
-        illustrative,
-      }),
-    )
-    .length(4),
+  notes: z.array(billboardNote).min(1),
   reasons: strict({ title: text, items: z.array(text).length(3) }),
 });
 

@@ -65,9 +65,7 @@ stops:
       - 30 days with a receipt. Store credit after that.
       - Policies.docx, page 2
       - Private to your team
-# The billboard is owned by E2-S02.
-billboard:
-  todo: E2-S02 billboard copy
+# The billboard notes live in why.yaml (single source).
 closing:
   headline: Your business, at full speed.
   line1: Agents do the work.
