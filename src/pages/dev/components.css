@@ -40,3 +40,13 @@
   flex: 1 1 14rem;
   max-width: 24rem;
 }
+
+.cg-pair {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.cg-card {
+  max-width: 24rem;
+}

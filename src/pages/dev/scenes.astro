@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StopScene from "@components/StopScene/StopScene.astro";
+import ActionCard from "@components/ActionCard/ActionCard.astro";
+import { getPage, getPageMeta } from "@content/index";
+import "./components.css";
+
+const { title, heading, labels } = await getPageMeta("devScenes");
+const L = labels ?? {};
+const { stops } = await getPage("home");
+const m = (i: number, n: number) => stops[i]!.mock[n];
+const scenes = ["enquiries", "order", "chat", "handbook"] as const;
+const cards = [
+  {
+    variant: "enquiries",
+    status: m(0, 2),
+    title: m(0, 3),
+    from: m(0, 4),
+    value: m(0, 5),
+    note: m(0, 6),
+  },
+  {
+    variant: "order",
+    initial: m(1, 2),
+    meta: m(1, 3),
+    title: m(1, 4),
+    steps: stops[1]!.mock.slice(5, 8),
+  },
+  {
+    variant: "chat",
+    status: m(2, 2),
+    question: m(2, 3),
+    answer: m(2, 4),
+    signoff: m(2, 5),
+    byline: m(2, 6),
+  },
+  {
+    variant: "handbook",
+    status: m(3, 2),
+    question: m(3, 3),
+    answer: m(3, 4),
+    source: m(3, 5),
+    privacy: m(3, 6),
+  },
+] as const;
+---
+
+<BaseLayout title={title} noindex>
+  <div class="cg">
+    <h1>{heading}</h1>
+    <p class="cg-sample" data-testid="sample-label">{L.sampleNote}</p>
+
+    {
+      scenes.map((name, i) => (
+        <section class="cg-pair">
+          <StopScene
+            scene={name}
+            title={stops[i]!.headline}
+            body={stops[i]!.body}
+            flip={i % 2 === 1}
+            data-testid={`scene-${name}`}
+          />
+          <div class="cg-card" data-testid={`card-${name}`}>
+            <ActionCard {...cards[i]!} sample={L.cardSample ?? ""} />
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
