@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 // E1-S01 AC3: data-theme swaps every themed token; day is the default. AC1 = stylelint, AC2 = tests/unit/tokens-contrast.test.ts.
 import { readFileSync } from "node:fs";
 import { test, expect, settle, freezeMotion } from "../fixtures";
@@ -88,6 +89,10 @@ test.describe("/dev/tokens visual", () => {
       // Both themes are captured inside each run, so only the day projects at 390 and 1440 take shots.
       const offMatrix = meta.smoke || ![390, 1440].includes(meta.width) || meta.theme !== "day";
       test.skip(offMatrix, "visuals run on chromium-1440-day and chromium-390-day only");
+      // One reference renderer for every baseline: Linux (CI). macOS/Windows fonts render differently.
+      test.skip(process.platform !== "linux", "visuals run on Linux CI only (one renderer)");
+      const baseline = test.info().snapshotPath(`dev-tokens-${t}.png`);
+      test.skip(!existsSync(baseline), "Linux baseline not built yet");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/dev/tokens");
       await settle(page);
