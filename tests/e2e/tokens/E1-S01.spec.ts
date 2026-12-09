@@ -85,10 +85,9 @@ test.describe("/dev/tokens theme swap", () => {
 test.describe("/dev/tokens visual", () => {
   for (const t of ["day", "night"] as const) {
     test(`swatches ${t}`, async ({ page, meta }) => {
-      test.skip(
-        meta.smoke || ![390, 1440].includes(meta.width) || meta.theme !== "day",
-        "run on chromium-1440-day and chromium-390-day only (both themes captured inside)",
-      );
+      // Both themes are captured inside each run, so only the day projects at 390 and 1440 take shots.
+      const offMatrix = meta.smoke || ![390, 1440].includes(meta.width) || meta.theme !== "day";
+      test.skip(offMatrix, "visuals run on chromium-1440-day and chromium-390-day only");
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/dev/tokens");
       await settle(page);
