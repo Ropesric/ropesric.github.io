@@ -26,6 +26,7 @@ export const pages = {
       spacing: "Spacing",
       glass: "Glass",
       sample: "Sample text",
+      button: "Sample button",
       glassNote: "Glass card over a sky gradient",
     },
   },
