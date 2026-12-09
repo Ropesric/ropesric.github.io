@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+
+  --sky-1: #5cb0de;
+  --sky-2: #8cc4e8;
+  --sky-3: #b4d8ef;
+  --ink: #242725;
+  --muted: #2f3431;
+  --accent: #b52d4b;
+  --accent-2: #e17089;
+  --on-accent: #ffffff;
+  --yellow: #f4e36a;
+  --lime: #c0df80;
+  --green: #73a45b;
+  --lilac: #9b99c7;
+  --glass: rgba(255, 255, 255, 0.32);
+  --glass-blur: 18px;
+}
