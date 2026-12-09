@@ -1,0 +1,38 @@
+# Services page copy, from design/boards/ServicesG.dc.html. The CTA label and address come from site.yaml.
+eyebrow: What we build
+kicker: come fly with us
+headline: Four ways to make your idea move.
+lede: One sky, four places. Each one is a service.
+scrollHint: Keep scrolling ↓  the ship flies past all four services
+items:
+  - number: 01 · Websites
+    name: Websites
+    headline: Get found.
+    body: A fast site that turns visitors into enquiries.
+    link: { label: Explore Websites ›, href: /services }
+    aside: your shop, open 24/7 ↘
+  - number: 02 · Apps
+    name: Apps
+    headline: One tap away.
+    body: Bookings and orders in your customers’ pocket.
+    link: { label: Explore Apps ›, href: /services }
+    aside: ↙ tap, book, done!
+  - number: 03 · AI agents
+    name: AI agents
+    headline: Never miss a customer.
+    body: Answers, books and follows up. A person checks it.
+    link: { label: Explore AI agents ›, href: /services }
+    aside: hi! I never sleep ↘
+  - number: 04 · LLM solutions
+    name: LLM solutions
+    headline: Answers in seconds.
+    body: Your team asks. Your own documents answer.
+    link: { label: Explore LLM solutions ›, href: /services }
+    aside: ask it anything ↘
+end:
+  headline: End of the ride. That’s all four services.
+  sub: pick the one you need, we’ll take it from there
+  ship: that’s you, along for the ride ↓
+cta:
+  headline: Not sure which one?
+  body: Email us the problem. We’ll suggest the smallest useful step.

@@ -97,7 +97,7 @@ export const servicesSchema = strict({
       }),
     )
     .length(4),
-  end: strict({ headline: text, sub: text }),
+  end: strict({ headline: text, sub: text, ship: text }),
   cta: strict({ headline: text, body: text }),
 });
 

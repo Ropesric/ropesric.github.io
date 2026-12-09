@@ -1,0 +1,78 @@
+# Home page copy, from design/boards/HomeG.dc.html. The CTA button label and address come from site.yaml.
+eyebrow: A focused studio for your businesses
+headline:
+  line1: Make your idea move.
+  line2: from “what if?” to “it works.”
+lede: Websites, apps and AI agents that help your businesses grow.
+scrollHint: Take the drive ↓
+ridePass:
+  label: Ride pass
+  count: "4"
+  meta: STOPS · ~1 MIN
+scrollStart: Scroll to start the drive ↓
+stops:
+  - eyebrow: Stop 01 · Website
+    headline: Websites that get you found.
+    body: We design and build fast websites that turn visitors into enquiries.
+    link: { label: See websites ›, href: /services }
+    # Sample UI shown on the board (made-up bakery, made-up numbers): illustrative, not a client or result.
+    illustrative: true
+    mock:
+      - +1 enquiry
+      - Table for 4 · Sat
+      - rosiesbakery.com · live
+      - Enquiries this week
+      - "12"
+      - "18"
+      - Most come from the new “Book a table” button.
+  - eyebrow: Stop 02 · App
+    headline: Apps your customers keep.
+    body: Booking and ordering apps, built around how your business works.
+    link: { label: See apps ›, href: /services }
+    illustrative: true
+    mock:
+      - Order #128
+      - Ready for pickup ✓
+      - R
+      - Rosie’s · now
+      - Order #128 is ready
+      - Received
+      - Baking
+      - Ready
+  - eyebrow: Stop 03 · AI agent
+    headline: AI agents that answer for you.
+    body: They reply, book and follow up day and night. A person checks the work.
+    link: { label: See AI agents ›, href: /services }
+    illustrative: true
+    mock:
+      - Can I book Friday?
+      - Booked ✓ Fri 10:30
+      - Website chat · 11:42 pm
+      - Can I book a cut Friday at 10:30?
+      - Friday 10:30 is free. You’re booked.
+      - Checked by Sam
+      - Owner · 8:05 am
+  - eyebrow: Stop 04 · LLM
+    headline: AI that knows your business.
+    body: Private AI assistants that answer your team from your own documents.
+    link: { label: See LLM solutions ›, href: /services }
+    illustrative: true
+    mock:
+      - Refund policy?
+      - 30 days, with receipt · p.3
+      - Ask the team handbook
+      - What’s our refund policy?
+      - 30 days with a receipt. Store credit after that.
+      - Policies.docx, page 2
+      - Private to your team
+# The billboard is owned by E2-S02.
+billboard:
+  todo: E2-S02 billboard copy
+closing:
+  headline: Your business, at full speed.
+  line1: Agents do the work.
+  line2: Humans do the thinking.
+  gateHint: "Tap the gate: the doors slide open and you fly into Ropesric City."
+cta:
+  headline: Have an idea? Let’s make it move.
+  body: Tell us about your business, what to improve, and any deadline.
