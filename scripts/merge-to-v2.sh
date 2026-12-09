@@ -13,7 +13,7 @@ case "$BR" in story/*|scrum/*|fix/*) ;; *) echo "merge-to-v2: run this on a stor
 git fetch -q origin "$BASE" 2>/dev/null && git rebase -q "origin/$BASE" 2>/dev/null || git rebase -q "$BASE" || { git rebase --abort 2>/dev/null; echo "merge-to-v2: rebase on $BASE has conflicts — resolve, then rerun"; bash scripts/journal.sh merge "$ID" CONFLICT; exit 2; }
 if [ "$(git rev-list --count "$BASE"..HEAD 2>/dev/null)" = "0" ]; then git switch -q "$BASE"; git branch -q -D "$BR" 2>/dev/null; echo "merge-to-v2: $BR has no commits — nothing to merge"; exit 4; fi
 case "$BR" in story/*|fix/*)
-  if ! git log --format=%s "$BASE"..HEAD | grep -qE "$ID-T[0-9]+"; then
+  if ! git log --format=%s "$BASE"..HEAD | grep -E "$ID-T[0-9]+" >/dev/null; then
     echo "merge-to-v2: $BR has no task commits for $ID (nothing was built) — not merging"; bash scripts/journal.sh merge "$ID" NO_TASKS; exit 4; fi ;; esac
 SHA=$(git rev-parse HEAD); V=.git/verdicts; mkdir -p "$V"
 
@@ -37,7 +37,7 @@ if [ ! -f "$V/pass-$SHA" ]; then
   rev=$(echo "$out" | jq -r '.result // ""' 2>/dev/null)
   mkdir -p docs/metrics/reviews; printf '# Claude review %s (%s) @ %s\n\n%s\n' "$ID" "$(date '+%F %T')" "${SHA:0:8}" "$rev" > "docs/metrics/reviews/$ID.md"
   if echo "$rev" | tail -1 | grep -q "VERDICT: PASS"; then touch "$V/pass-$SHA"; bash scripts/journal.sh brain "$ID" PASS
-  elif [ -z "$rev" ] || echo "$out" | grep -qiE "limit|rate"; then bash scripts/journal.sh brain "$ID" UNAVAILABLE; echo "merge-to-v2: Claude Pro review unavailable (limit?) — try later"; exit 5
+  elif [ -z "$rev" ] || echo "$rev" | grep -qiE "usage limit|rate limit|limit reached"; then bash scripts/journal.sh brain "$ID" UNAVAILABLE; echo "merge-to-v2: Claude Pro review unavailable (limit?) — try later"; exit 5
   else
     printf 'Must-fix findings from the Claude reviewer:\n%s\n' "$rev" > .git/fix-input.txt
     bash scripts/journal.sh brain "$ID" FIX "$(echo "$rev" | grep -c '^FIX') findings"
