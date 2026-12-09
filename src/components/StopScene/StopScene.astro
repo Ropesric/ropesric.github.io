@@ -1,0 +1,34 @@
+---
+import "./stop-scene.css";
+
+// Board names (website, app, agent, llm) are accepted as aliases of the card names.
+type StopSceneName = "enquiries" | "order" | "chat" | "handbook";
+const ALIASES: Record<string, StopSceneName> = {
+  website: "enquiries",
+  app: "order",
+  agent: "chat",
+  llm: "handbook",
+};
+
+interface Props {
+  scene: StopSceneName | "website" | "app" | "agent" | "llm";
+  title: string;
+  body: string;
+  /** Put the scene on the right on wide screens (the boards alternate sides). */
+  flip?: boolean;
+  class?: string;
+}
+
+const { scene, title, body, flip = false, class: className = "", ...rest } = Astro.props;
+const name = (ALIASES[scene] ?? scene) as StopSceneName;
+---
+
+<section class:list={["stop-scene", { "stop-scene--flip": flip }, className]} data-scene={name} {...rest}>
+  <div class="stop-scene__art"><slot name="art" /></div>
+  <div class="stop-scene__text">
+    <slot name="eyebrow" />
+    <h2 class="stop-scene__title">{title}</h2>
+    <p class="stop-scene__body">{body}</p>
+    <slot />
+  </div>
+</section>
