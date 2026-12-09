@@ -80,3 +80,28 @@
   --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
 }
+
+/*
+ * No-JS fallback: follow the OS when the boot script has not set data-theme.
+ * These values MUST match the [data-theme="night"] blocks above (qa tests parity).
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --sky-1: #0b1030;
+    --sky-2: #1a2048;
+    --sky-3: #262b5e;
+    --ink: #f3f1fa;
+    --outline: #e9e6ff;
+    --muted: #c9ccea;
+    --accent: #b52d4b;
+    --accent-2: #ff9bb0;
+    --glass: rgba(16, 22, 58, 0.62);
+    --glass-edge: rgba(140, 160, 255, 0.28);
+    --glow-accent: 0 0 24px rgba(181, 45, 75, 0.55);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+}
