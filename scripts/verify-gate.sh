@@ -54,7 +54,10 @@ print("\n".join(sorted(now - deps(sys.argv[1]))))
 PY
 )
   for d in $newdeps; do
-    if npm view "$d" name >/dev/null 2>&1; then echo "INFO  new dependency: $d"
+    # npm aliases ("x": "npm:real@1.2.3") are checked against the real package name.
+    spec=$(node -p "const p=require('./package.json');(p.dependencies||{})['$d']||(p.devDependencies||{})['$d']||''" 2>/dev/null)
+    case "$spec" in npm:*) t=${spec#npm:}; real=${t%@*}; [ -z "$real" ] && real=$t ;; *) real=$d ;; esac
+    if npm view "$real" name >/dev/null 2>&1; then echo "INFO  new dependency: $d${real:+ ($real)}"
     else echo "FAIL  dependency '$d' doesn't exist on npm (hallucinated package?)"; FAIL=1; fi
   done
   echo "$added" | grep -qE 'TODO|lorem ipsum|FIXME' && echo "WARN  TODO/FIXME/lorem added"
