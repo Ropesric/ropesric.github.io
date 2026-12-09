@@ -1,0 +1,91 @@
+# Site-wide copy. The studio email is defined here once; every mailto link and printed address reads it.
+brand: Ropesric
+tagline: Websites, apps, AI agents and private AI for small businesses.
+motto: Agents do the work. Humans do the thinking.
+email: hello@ropesric.com
+ctaLabel: Email us
+nav:
+  - { label: Services, href: /services }
+  - { label: How we work, href: /how-we-work }
+  - { label: Why Ropesric, href: /why }
+  - { label: Work, href: /city }
+footer:
+  columns:
+    - title: Services
+      links:
+        - { label: Websites, href: /services }
+        - { label: Apps, href: /services }
+        - { label: AI agents, href: /services }
+        - { label: LLM solutions, href: /services }
+    - title: Studio
+      links:
+        - { label: How we work, href: /how-we-work }
+        - { label: Why Ropesric, href: /why }
+        - { label: Work, href: /city }
+    - title: Resources
+      links:
+        - { label: Free AI checklist, href: /free-ai-checklist }
+        - { label: Privacy, href: /privacy }
+        - { label: Terms, href: /terms }
+  legal: © Ropesric
+  note: © Ropesric. Built with a human in the loop.
+  humanNote: A person reads and replies to every email.
+themeToggle:
+  toNight: Switch to night theme
+  toDay: Switch to day theme
+pages:
+  home:
+    title: Ropesric
+    heading: Ropesric
+  services:
+    title: Services | Ropesric
+    heading: Services
+  howWeWork:
+    title: How we work | Ropesric
+    heading: How we work
+  why:
+    title: Why Ropesric | Ropesric
+    heading: Why Ropesric
+  notFound:
+    title: Page not found | Ropesric
+    heading: Page not found
+    backLink: Back to the home page
+  devTokens:
+    title: Design tokens | Ropesric
+    heading: Design tokens
+    labels:
+      colours: Colours
+      type: Type scale
+      radius: Radius
+      shadow: Shadow
+      spacing: Spacing
+      glass: Glass
+      sample: Sample text
+      button: Sample button
+      glassNote: Glass card over a sky gradient
+  devComponents:
+    title: Base components | Ropesric
+    heading: Base components
+    labels:
+      sampleNote: Sample copy for the dev gallery, not site content
+      card: GlassCard
+      cardShort: Sample card with a short line
+      cardLong: Sample card with a longer line of text to show how the content wraps inside the card on narrow screens without overflowing.
+      cardArticle: Sample card rendered as an article element
+      button: GlassButton
+      primary: Sample primary
+      secondary: Sample secondary
+      primaryLink: Sample email link
+      primaryDisabled: Sample primary disabled
+      secondaryDisabled: Sample secondary disabled
+      longButton: Sample button with a much longer label that has to wrap on a phone
+      pill: Pill
+      pillInk: Sample ink pill
+      pillGlass: Sample glass pill
+      pillLong: Sample pill with a long label that wraps
+      note: HandNote
+      noteShort: Sample handwritten note
+      noteLong: Sample handwritten note with more words so it has to wrap on a narrow screen
+  city:
+    title: City | Ropesric
+    heading: Ropesric City
