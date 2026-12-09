@@ -27,3 +27,22 @@ describe("ActionCard", () => {
     expect(css).toMatch(/max-width: 599px[\s\S]*max-width: none/);
   });
 });
+
+describe("ActionCard loop", () => {
+  const css = read("action-card.css");
+  const ts = read("action-card.ts");
+  it("is paused until the element marks the card as playing", () => {
+    expect(css).toMatch(/animation-play-state: paused/);
+    expect(css).toMatch(/action-card\[data-playing\][^{]*\{\s*animation-play-state: running/);
+  });
+  it("turns every animation off for reduced motion", () => {
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*animation: none/);
+  });
+  it("observes visibility without inline script", () => {
+    expect(ts).toContain("IntersectionObserver");
+    expect(ts).toContain("data-playing");
+    expect(read("ActionCard.astro")).toMatch(
+      /<script>\s*import "\.\/action-card\.ts";\s*<\/script>/,
+    );
+  });
+});
