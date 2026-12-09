@@ -1,0 +1,44 @@
+# Why page copy, from design/boards/WhyG.dc.html. The CTA label comes from site.yaml.
+eyebrow: ★ Why Ropesric
+headline: Clear thinking. Useful software.
+lede: Builds like a payments team. Talks like a friend.
+fitCheck:
+  title: Quick fit check
+  # {answered} is replaced with the number of questions answered.
+  progress: "{answered} of 3"
+  questions:
+    - Do you have a real problem to solve?
+    - Can you share 30 minutes to talk it through?
+    - Do you want a clear plan before anything is built?
+  yes: "Yes"
+  no: Not yet
+  results:
+    pending: Answer three quick questions.
+    allYes: Looks like a great fit. Let’s talk.
+    someYes: We can likely help. Start with an email.
+    noneYes: No problem. Email us when you’re ready.
+  cta: Email us ›
+# Quotes are board placeholders (photos and the founder name are not supplied): illustrative until the owner confirms them.
+quotes:
+  - quote: “I build payment systems for a living. Ropesric brings that care to small businesses.”
+    label: "[Name] · Founder"
+    photo: "[Founder photo]"
+    illustrative: true
+  - quote: “A person reads every email. Agents help with the work. People make the calls.”
+    label: Our promise
+    photo: "[Team photo]"
+    illustrative: true
+  - quote: “Start with the smallest useful step. Then make it better, one release at a time.”
+    label: How we think
+    photo: "[Studio photo]"
+    illustrative: true
+  - quote: “Plain words, no jargon. If we can’t explain it simply, we won’t build it.”
+    label: How we talk
+    photo: "[Client photo]"
+    illustrative: true
+reasons:
+  title: Why clients choose us
+  items:
+    - Fintech-grade
+    - One team, website to AI
+    - Honest about AI

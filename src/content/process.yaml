@@ -1,0 +1,102 @@
+# How we work page copy, from design/boards/ProcessG.dc.html. Each step has an AI line and a Human line, as on the board.
+eyebrow: How we work
+headline: The anatomy of a product.
+lede: From tangled threads to a product your customers love. Sixteen steps, six chapters, and a person in the loop at every turn.
+tagline: Smart agents. Human judgment.
+startHint: "your idea, as it arrives: tangled ↙"
+filterHint: only what matters gets through →
+chapters:
+  - number: "01"
+    name: Understand
+    summary: Find the real problem before anything else.
+    steps:
+      - title: Your idea
+        body: Scraps, notes, a hunch. Bring it as it is.
+        ai: Takes notes during our first talk.
+        human: Listens and asks the right questions.
+      - title: Filter the real need
+        body: We separate what you want from what your customers need.
+        ai: Groups your notes into themes.
+        human: Decides the real problem to solve.
+      - title: Research with real users
+        body: Surveys and live interviews with the people who’ll use it.
+        ai: Transcribes interviews and finds patterns.
+        human: Runs the interviews and reads every answer.
+  - number: "02"
+    name: Plan
+    summary: Turn insight into a plan everyone can see.
+    steps:
+      - title: Product team
+        body: "Analysts write a clear BRD: goals, scope, priorities."
+        ai: Drafts a first outline of the BRD.
+        human: Analysts write and approve the BRD.
+      - title: Design
+        body: High-fidelity screens and prototypes in Figma and Adobe XD.
+        ai: Suggests layout variations.
+        human: Designers choose and polish every screen.
+      - title: System architecture
+        body: How the system, data and integrations fit together.
+        ai: Compares architecture options.
+        human: The architect makes the final call.
+  - number: "03"
+    name: Build
+    summary: Move fast with AI. Review everything by hand.
+    steps:
+      - title: Development
+        body: AI speeds up backend, web and mobile work. A person reviews every change.
+        ai: Drafts code and tests.
+        human: Engineers review every change before it ships.
+  - number: "04"
+    name: Prove
+    summary: Test it like the whole world is about to use it.
+    steps:
+      - title: QA testing
+        body: Every feature, every device, every edge case.
+        ai: Generates test cases.
+        human: Testers sign off quality.
+      - title: Load testing
+        body: Many users at once. It holds.
+        ai: Simulates many users at once.
+        human: Engineers read the results and fix limits.
+      - title: Performance testing
+        body: Fast pages, quick answers, smooth apps.
+        ai: Measures speed on every page.
+        human: Engineers decide what to optimise.
+      - title: Certification testing
+        body: Security, accessibility and compliance checks your project needs.
+        ai: Runs automated security scans.
+        human: A person signs off compliance.
+      - title: Pre-production
+        body: A full rehearsal in a copy of the real world.
+        ai: Runs the full rehearsal checklist.
+        human: The team makes the go / no-go call.
+  - number: "05"
+    name: Launch
+    summary: Switch it on carefully, then for everyone.
+    steps:
+      - title: "1% · internal users"
+        body: Our own team uses it first, in the real world.
+        ai: Watches early signals.
+        human: We decide when to widen the rollout.
+      - title: "100% · live"
+        body: Rolled out to all your customers.
+        ai: Monitors the rollout.
+        human: We open the doors for everyone.
+  - number: "06"
+    name: Care
+    summary: Watch it closely. Answer people quickly.
+    steps:
+      - title: Monitoring
+        body: Traffic, errors, speed, uptime and AI answers, tracked with alerts.
+        ai: Spots unusual traffic and errors.
+        human: Engineers investigate and fix.
+      - title: Customer support
+        body: Chat or call. AI helps sort it, a person answers.
+        ai: Sorts messages and drafts replies.
+        human: A person answers you by chat or call.
+finale:
+  headline: Customers happy.
+  sub: from tangle to thread, and we stay after launch ♥
+cta:
+  headline: Bring your tangle. We’ll find the thread.
+  body: Email us your idea, however rough. A person replies.
