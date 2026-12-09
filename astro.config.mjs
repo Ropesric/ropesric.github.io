@@ -5,5 +5,6 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   output: "static",
   site: "https://ropesric.com",
-  vite: { plugins: [tailwindcss()] },
+  // assetsInlineLimit 0: scripts ship as external files so the CSP (script-src 'self' + one boot hash) allows them.
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });
