@@ -57,4 +57,39 @@ docs/metrics/autopilot.launchd.log
 .astro/
 test-results/
 playwright-report/
+
+# Build, test and tool caches
 .wrangler/
+coverage/
+blob-report/
+playwright/.cache/
+.lighthouseci/
+.cache/
+.pnpm-store/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+*.log
+
+# OS and editors
+Thumbs.db
+.idea/
+
+# Local databases (e.g. tool state) — never committed
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# More secret and credential files
+.dev.vars.*
+!.dev.vars.example
+*.pfx
+*.jks
+*.keystore
+id_ecdsa*
+.npmrc
+.netrc
+*.local
