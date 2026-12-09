@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { pages } from "@content/pages";
-const { title, heading } = pages.notFound;
+const { title, heading, backLink } = pages.notFound;
 ---
 
 <BaseLayout title={title}>
   <h1>{heading}</h1>
-  <p><a href="/">Back to the home page</a></p>
+  <p>
+    <a href="/">{backLink}</a>
+  </p>
 </BaseLayout>

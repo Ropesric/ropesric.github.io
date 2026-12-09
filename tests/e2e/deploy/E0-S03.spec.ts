@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -36,4 +37,15 @@ test("404 page has a title, h1 and a link home", async ({ page }) => {
   expect((await page.title()).trim().length).toBeGreaterThan(0);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator('a[href="/"]')).toHaveCount(1);
+});
+
+test("wrangler deploy --dry-run succeeds against the built dist", () => {
+  // Runs after `pnpm build` (verify-gate and the CI e2e job build first); a missing dist fails here.
+  expect(existsSync(join(root, "dist", "index.html"))).toBe(true);
+  const out = execSync("pnpm exec wrangler deploy --dry-run", {
+    cwd: root,
+    encoding: "utf8",
+    timeout: 120_000,
+  });
+  expect(out).toContain("--dry-run: exiting now");
 });
