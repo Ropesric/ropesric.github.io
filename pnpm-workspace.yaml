@@ -1,3 +1,4 @@
 allowBuilds:
   esbuild: true
   sharp: true
+  workerd: false # wrangler runtime postinstall not needed for deploy/dry-run
