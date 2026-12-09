@@ -62,3 +62,15 @@ Other:
 ## Deploy
 
 `.github/workflows/deploy.yml` still targets GitHub Pages and uses npm. A later story updates it for the pnpm build and Cloudflare.
+
+## Deploy (Cloudflare)
+
+Config is in `wrangler.jsonc` (static assets from `dist/`, no Worker script).
+
+- `pnpm deploy:dry` builds and runs `wrangler deploy --dry-run` (no login needed).
+- `pnpm deploy` runs `wrangler deploy`. Production deploys run in CI on `master` only.
+
+Required variables (names only; set them as CI repo secrets or in your local shell, never commit values):
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
