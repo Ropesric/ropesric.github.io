@@ -1,0 +1,125 @@
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  min-height: 30rem;
+  justify-content: center;
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+}
+
+.home-hero__eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.home-hero__title {
+  max-width: 69rem;
+  margin: 0;
+  /* Room for the underline, the arrow and the sub line that hang below "move." */
+  padding-bottom: var(--space-9);
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.home-hero__move {
+  position: relative;
+  display: inline-block;
+  margin-left: var(--space-1);
+  font-family: var(--font-hand);
+  font-size: 1.7em;
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: 0;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-4deg);
+}
+
+.home-hero__underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--space-3));
+  width: 100%;
+  height: var(--space-3);
+  color: var(--ink);
+}
+
+.home-hero__sub {
+  position: absolute;
+  left: 40%;
+  top: 100%;
+  margin-top: var(--space-5);
+  white-space: nowrap;
+  font-family: var(--font-hand);
+  font-size: var(--text-xl);
+  line-height: 1;
+  letter-spacing: 0;
+  text-shadow: none;
+  color: var(--ink);
+  transform: rotate(-4deg);
+  transform-origin: left top;
+}
+
+.home-hero__arrow {
+  display: inline-block;
+  margin-right: var(--space-2);
+  vertical-align: -4px;
+  overflow: visible;
+}
+
+.home-hero__lede {
+  max-width: 37.5rem;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+  color: var(--muted);
+}
+
+.home-hero__hint {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.home-hero__hint:hover {
+  color: var(--accent-2);
+}
+
+.home-hero__hint:focus-visible {
+  outline: 3px solid var(--outline);
+  outline-offset: 3px;
+  border-radius: var(--radius-pill);
+}
+
+.home-hero__hint:active {
+  opacity: 0.8;
+}
+
+@media (max-width: 599px) {
+  .home-hero {
+    padding-inline: var(--space-4);
+  }
+
+  .home-hero__sub {
+    left: 0;
+    white-space: normal;
+    max-width: 14rem;
+  }
+}
