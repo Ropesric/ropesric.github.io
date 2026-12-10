@@ -1,0 +1,59 @@
+---
+import GlassButton from "../GlassButton/GlassButton.astro";
+import "./site-footer.css";
+
+interface FooterLink {
+  label: string;
+  href: string;
+  hidden?: boolean;
+}
+interface FooterColumn {
+  title: string;
+  links: FooterLink[];
+}
+interface Props {
+  headline: string;
+  body: string;
+  emailHref: string;
+  emailLabel: string;
+  columns: FooterColumn[];
+  motto: string;
+  legal: string;
+  navLabel?: string;
+}
+
+const { headline, body, emailHref, emailLabel, columns, motto, legal, navLabel } = Astro.props;
+const visible = columns
+  .map((c) => ({ ...c, links: c.links.filter((l) => !l.hidden) }))
+  .filter((c) => c.links.length > 0);
+---
+
+<footer class="site-footer">
+  <div class="site-footer__band">
+    <h2 class="site-footer__headline">{headline}</h2>
+    <p class="site-footer__body">{body}</p>
+    <GlassButton variant="primary" href={emailHref}>{emailLabel}</GlassButton>
+  </div>
+  <nav class="site-footer__cols" aria-label={navLabel}>
+    {
+      visible.map((col) => (
+        <section class="site-footer__col">
+          <h3 class="site-footer__title">{col.title}</h3>
+          <ul class="site-footer__list">
+            {col.links.map((l) => (
+              <li>
+                <a class="site-footer__link" href={l.href}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </nav>
+  <div class="site-footer__base">
+    <p class="site-footer__motto">{motto}</p>
+    <p class="site-footer__legal">{legal}</p>
+  </div>
+</footer>
