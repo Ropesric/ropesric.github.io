@@ -14,7 +14,7 @@ check() { local name=$1; shift
 echo "# Gate report ${ID:-} ($(date '+%F %T')) — branch $(git branch --show-current), base $BASE"
 check "secret + PII scan" bash scripts/secret-scan.sh --all
 [ -f docs/STATUS.md ] && check "scrum docs valid" bash scripts/validate-plan.sh
-for s in typecheck lint test build; do
+for s in typecheck lint build test; do  # build before test: some unit tests read dist/
   if has_script "$s"; then check "$s" $PM $s; else echo "SKIP  $s (no '$s' script yet)"; fi
 done
 if ls playwright.config.* >/dev/null 2>&1; then
