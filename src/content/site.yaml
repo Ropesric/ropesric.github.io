@@ -155,6 +155,11 @@ pages:
       cardSample: Sample data
   city:
     title: City | Ropesric
-    heading: Ropesric City
+    heading: Ropesric City is being built
+    eyebrow: Under construction
+    body: We're designing an explorable city that shows how we help small businesses. It isn't open yet. Until then, everything you need is on the regular site.
+    note: Hard hats on.
+    servicesLabel: See our services
+    servicesHref: /services
     description: Ropesric City is an optional explorable 3D map of the studio and its services. The normal pages work without it.
     ogImage: /og/city.png
