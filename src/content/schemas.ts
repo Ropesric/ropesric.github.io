@@ -65,6 +65,7 @@ export const siteSchema = strict({
     humanNote: text,
   }),
   themeToggle: strict({ toNight: text, toDay: text }),
+  a11y: strict({ skipLink: text, homeLabel: text, mainNavLabel: text, footerNavLabel: text }),
   legal: legalCopy,
   pages: strict({
     home: pageCopy,

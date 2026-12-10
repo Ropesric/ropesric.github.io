@@ -3,13 +3,18 @@ import "@styles/fonts.css";
 import "@styles/tokens.css";
 import "@styles/tailwind.css";
 import "@styles/base.css";
-import ThemeToggle from "@components/ThemeToggle/ThemeToggle.astro";
+import SiteHeader from "@components/SiteHeader/SiteHeader.astro";
+import SiteFooter from "@components/SiteFooter/SiteFooter.astro";
+import { getSite, mailto } from "@content/index";
 
 interface Props {
   title: string;
   noindex?: boolean;
 }
 const { title, noindex = false } = Astro.props;
+const site = await getSite();
+const emailHref = mailto(site);
+const currentPath = Astro.url.pathname;
 ---
 
 <html lang="en">
@@ -54,9 +59,71 @@ const { title, noindex = false } = Astro.props;
     </script>
   </head>
   <body>
-    <div class="theme-toggle-slot"><ThemeToggle /></div>
-    <main>
+    <a class="skip-link" href="#main">
+      {site.a11y.skipLink}
+    </a>
+    <SiteHeader
+      brand={site.brand}
+      homeHref="/"
+      homeLabel={site.a11y.homeLabel}
+      navLabel={site.a11y.mainNavLabel}
+      nav={site.nav}
+      currentPath={currentPath}
+      emailHref={emailHref}
+      emailLabel={site.ctaLabel}
+    />
+    <main id="main">
       <slot />
     </main>
+    <SiteFooter
+      brand={site.brand}
+      tagline={site.tagline}
+      motto={site.motto}
+      email={site.email}
+      emailHref={emailHref}
+      columns={site.footer.columns}
+      note={site.footer.note}
+      humanNote={site.footer.humanNote}
+      navLabel={site.a11y.footerNavLabel}
+    />
   </body>
 </html>
+
+<style is:global>
+  /* Page canvas from the boards: sky gradient, ink text, footer pinned below short pages. */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 40%, var(--sky-3) 100%);
+    color: var(--ink);
+  }
+
+  body > main {
+    flex: 1 0 auto;
+  }
+</style>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: var(--space-2);
+    z-index: 100;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    color: var(--on-accent);
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+    outline: 3px solid var(--outline);
+    outline-offset: 3px;
+  }
+</style>

@@ -33,6 +33,11 @@ footer:
 themeToggle:
   toNight: Switch to night theme
   toDay: Switch to day theme
+a11y:
+  skipLink: Skip to main content
+  homeLabel: Ropesric home
+  mainNavLabel: Main
+  footerNavLabel: Footer
 # Draft legal copy (pending owner review): /free-ai-checklist, /privacy, /terms. Pages are noindex.
 legal:
   draftBanner: Draft — pending owner review
