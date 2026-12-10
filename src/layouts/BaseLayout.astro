@@ -72,7 +72,7 @@ const currentPath = Astro.url.pathname;
       emailHref={emailHref}
       emailLabel={site.ctaLabel}
     />
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter
@@ -102,6 +102,11 @@ const currentPath = Astro.url.pathname;
 
   body > main {
     flex: 1 0 auto;
+  }
+
+  /* main takes focus only as the skip-link target; it is not a control, so no ring. */
+  body > main:focus {
+    outline: none;
   }
 </style>
 
