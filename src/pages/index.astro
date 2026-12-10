@@ -6,7 +6,7 @@ import HomeClosing from "@components/HomeClosing/HomeClosing.astro";
 import HomeCta from "@components/HomeCta/HomeCta.astro";
 import HomeHero from "@components/HomeHero/HomeHero.astro";
 import { getPage, getPageMeta, getSite, mailto } from "@content/index";
-const { title } = await getPageMeta("home");
+const { title, heading } = await getPageMeta("home");
 const home = await getPage("home");
 const site = await getSite();
 const { labels } = await getPageMeta("devScenes");
@@ -15,8 +15,8 @@ const { labels } = await getPageMeta("devScenes");
 <BaseLayout title={title}>
   <HomeHero
     eyebrow={home.eyebrow}
-    line1={home.headline.line1}
-    line2={home.headline.line2}
+    heading={heading}
+    subline={home.headline.line2}
     lede={home.lede}
     scrollHint={home.scrollHint}
     target="journey"

@@ -20,6 +20,11 @@
   color: var(--ink);
 }
 
+.home-hero__head {
+  position: relative;
+  max-width: 69rem;
+}
+
 .home-hero__title {
   max-width: 69rem;
   margin: 0;
@@ -58,9 +63,10 @@
 
 .home-hero__sub {
   position: absolute;
-  left: 40%;
-  top: 100%;
-  margin-top: var(--space-5);
+  right: -8.5rem;
+  /* Hangs below "move.": the title's bottom padding minus the gap under the word */
+  top: calc(100% - var(--space-9) + var(--space-5));
+  margin: 0;
   white-space: nowrap;
   font-family: var(--font-hand);
   font-size: var(--text-xl);
@@ -114,7 +120,8 @@
 
 @media (max-width: 1023px) {
   .home-hero__sub {
-    left: 0;
+    right: auto;
+    left: 70%;
     white-space: normal;
     max-width: 14rem;
   }
@@ -126,7 +133,8 @@
   }
 
   .home-hero__sub {
-    left: 0;
+    right: auto;
+    left: 33%;
     white-space: normal;
     max-width: 14rem;
   }

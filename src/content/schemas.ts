@@ -96,7 +96,7 @@ const homeStop = strict({
 
 export const homeSchema = strict({
   eyebrow: text,
-  headline: strict({ line1: text, line2: text }),
+  headline: strict({ line2: text }),
   lede: text,
   scrollHint: text,
   ridePass: strict({ label: text, count: text, meta: text }),

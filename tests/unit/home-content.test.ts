@@ -30,7 +30,6 @@ describe("Home page has no hard-coded copy", () => {
   it("does not contain the hero or ride pass strings", () => {
     const strings = [
       home.eyebrow,
-      home.headline.line1,
       home.headline.line2,
       home.lede,
       home.scrollHint,
@@ -39,6 +38,11 @@ describe("Home page has no hard-coded copy", () => {
       home.scrollStart,
     ];
     for (const src of sources) for (const s of strings) expect(src).not.toContain(s);
+  });
+
+  it("does not contain the site.yaml home heading", () => {
+    const { heading } = parse(read("src/content/site.yaml")).pages.home;
+    for (const src of sources) expect(src).not.toContain(heading);
   });
 
   it("does not contain any stop strings", () => {

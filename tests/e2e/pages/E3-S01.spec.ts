@@ -13,11 +13,12 @@ test.beforeEach(async ({ page }) => {
   await settle(page);
 });
 
-test("one h1 holds both headline lines", async ({ page }) => {
+test("one h1 is the site.yaml heading and the subline sits outside it", async ({ page }) => {
   const h1 = page.locator("h1");
   await expect(h1).toHaveCount(1);
-  await expect(h1).toContainText(home.headline.line1.replace(/\s+\S+$/, ""));
-  await expect(h1).toContainText(home.headline.line2);
+  await expect(h1).toHaveText(site.pages.home.heading);
+  await expect(h1).not.toContainText(home.headline.line2);
+  await expect(page.getByText(home.headline.line2, { exact: true })).toBeVisible();
 });
 
 test("hero text comes from home.yaml", async ({ page }) => {

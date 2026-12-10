@@ -1,7 +1,6 @@
 # Home page copy, from design/boards/HomeG.dc.html. The CTA button label and address come from site.yaml.
 eyebrow: A focused studio for your businesses
 headline:
-  line1: Make your idea move.
   line2: from “what if?” to “it works.”
 lede: Websites, apps and AI agents that help your businesses grow.
 scrollHint: Take the drive ↓
