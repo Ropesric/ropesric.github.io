@@ -48,7 +48,7 @@
   width: 100%;
   max-width: 22rem;
   height: auto;
-  stroke: var(--ink);
+  stroke: var(--cb-dark);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -58,6 +58,15 @@
 .construction-banner__scene .cb-fill,
 .construction-banner__scene .cb-cone path:first-child {
   fill: var(--yellow);
+}
+
+.construction-banner__scene .cb-ground,
+.construction-banner__scene .cb-skyline *,
+.construction-banner__scene .cb-mast,
+.construction-banner__scene .cb-jib,
+.construction-banner__scene .cb-hook line,
+.construction-banner__scene .cb-hook path {
+  stroke: var(--ink);
 }
 
 .construction-banner__scene .cb-skyline rect {
