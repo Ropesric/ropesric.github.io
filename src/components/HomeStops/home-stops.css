@@ -45,3 +45,24 @@
 .home-stop__link:active {
   opacity: 0.8;
 }
+
+/* Phone and tablet: one column, scene above text, as on the 834 and 390 boards. */
+@media (max-width: 1023px) {
+  .home-stop.stop-scene,
+  .home-stop.stop-scene--flip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+  }
+
+  .home-stop .stop-scene__art {
+    flex: none;
+    width: 100%;
+    max-width: 25rem;
+    margin-inline: auto;
+  }
+
+  .home-stop .stop-scene__text {
+    flex: none;
+  }
+}

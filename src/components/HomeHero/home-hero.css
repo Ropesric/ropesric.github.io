@@ -112,6 +112,14 @@
   opacity: 0.8;
 }
 
+@media (max-width: 1023px) {
+  .home-hero__sub {
+    left: 0;
+    white-space: normal;
+    max-width: 14rem;
+  }
+}
+
 @media (max-width: 599px) {
   .home-hero {
     padding-inline: var(--space-4);
