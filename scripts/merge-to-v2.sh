@@ -6,6 +6,7 @@
 # Exit 0 merged · 1 gate/brain said FIX (see .git/fix-input.txt) · 2 error · 4 branch had no commits · 5 Claude Pro review unavailable (limit)
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 2
+G=$(git rev-parse --git-dir)  # per-worktree git dir (".git" is a file inside a worktree)
 ID=${1:?usage: merge-to-v2.sh <STORY-ID or scrum branch>}; BASE=v2
 BR=$(git branch --show-current)
 case "$BR" in story/*|scrum/*|fix/*) ;; *) echo "merge-to-v2: run this on a story/, scrum/ or fix/ branch (now on '$BR')"; exit 2 ;; esac
@@ -15,15 +16,15 @@ if [ "$(git rev-list --count "$BASE"..HEAD 2>/dev/null)" = "0" ]; then git switc
 case "$BR" in story/*|fix/*)
   if ! git log --format=%s "$BASE"..HEAD | grep -E "$ID-T[0-9]+" >/dev/null; then
     echo "merge-to-v2: $BR has no task commits for $ID (nothing was built) — not merging"; bash scripts/journal.sh merge "$ID" NO_TASKS; exit 4; fi ;; esac
-SHA=$(git rev-parse HEAD); V=.git/verdicts; mkdir -p "$V"
+SHA=$(git rev-parse HEAD); V=$G/verdicts; mkdir -p "$V"
 
 # 1) gate (cached per commit)
 if [ ! -f "$V/gate-$SHA" ]; then
-  if bash scripts/verify-gate.sh "$ID" > .git/gate-report.txt 2>&1; then touch "$V/gate-$SHA"; bash scripts/journal.sh gate "$ID" PASS
+  if bash scripts/verify-gate.sh "$ID" > $G/gate-report.txt 2>&1; then touch "$V/gate-$SHA"; bash scripts/journal.sh gate "$ID" PASS
   else
-    cp .git/gate-report.txt .git/fix-input.txt
-    sig=$(grep -E '^FAIL' .git/gate-report.txt | cut -c1-60 | tr '\n' '|'); bash scripts/journal.sh gate "$ID" FAIL "$sig"
-    grep -E '^FAIL' .git/gate-report.txt; echo "merge-to-v2: GATE FAIL — fix the items in .git/fix-input.txt, commit, rerun"; exit 1
+    cp $G/gate-report.txt $G/fix-input.txt
+    sig=$(grep -E '^FAIL' $G/gate-report.txt | cut -c1-60 | tr '\n' '|'); bash scripts/journal.sh gate "$ID" FAIL "$sig"
+    grep -E '^FAIL' $G/gate-report.txt; echo "merge-to-v2: GATE FAIL — fix the items in $G/fix-input.txt, commit, rerun"; exit 1
   fi
 fi
 
@@ -39,9 +40,9 @@ if [ ! -f "$V/pass-$SHA" ]; then
   if echo "$rev" | grep -q "^VERDICT: PASS" && ! echo "$rev" | grep -q "^VERDICT: FIX"; then touch "$V/pass-$SHA"; bash scripts/journal.sh brain "$ID" PASS
   elif [ -z "$rev" ] || echo "$rev" | grep -qiE "usage limit|rate limit|limit reached"; then bash scripts/journal.sh brain "$ID" UNAVAILABLE; echo "merge-to-v2: Claude Pro review unavailable (limit?) — try later"; exit 5
   else
-    printf 'Must-fix findings from the Claude reviewer:\n%s\n' "$rev" > .git/fix-input.txt
+    printf 'Must-fix findings from the Claude reviewer:\n%s\n' "$rev" > $G/fix-input.txt
     bash scripts/journal.sh brain "$ID" FIX "$(echo "$rev" | grep -c '^FIX') findings"
-    echo "$rev"; echo "merge-to-v2: Claude says FIX — fix the items in .git/fix-input.txt, commit, rerun"; exit 1
+    echo "$rev"; echo "merge-to-v2: Claude says FIX — fix the items in $G/fix-input.txt, commit, rerun"; exit 1
   fi
 fi ;; esac
 
@@ -74,13 +75,13 @@ done
 case "$ci" in
   none)  echo "merge-to-v2: no CI checks on this PR yet — merging" ;;
   green) echo "merge-to-v2: CI green" ;;
-  red)   echo "CI failed on $url: $bad" > .git/fix-input.txt; bash scripts/journal.sh merge "$ID" CI_RED "$bad"
+  red)   echo "CI failed on $url: $bad" > $G/fix-input.txt; bash scripts/journal.sh merge "$ID" CI_RED "$bad"
          echo "merge-to-v2: CI red on $url ($bad) — fix, commit, rerun"; exit 1 ;;
   *)     echo "merge-to-v2: CI still running after 30 min — rerun later"; exit 2 ;;
 esac
 if gh pr merge "$BR" --rebase --delete-branch >/dev/null 2>&1; then
   git switch -q "$BASE" 2>/dev/null; git pull -q --ff-only origin "$BASE" 2>/dev/null; git branch -q -D "$BR" 2>/dev/null
-  rm -f .git/fix-input.txt; bash scripts/journal.sh merge "$ID" MERGED "rebase-merged $url"
+  rm -f $G/fix-input.txt; bash scripts/journal.sh merge "$ID" MERGED "rebase-merged $url"
   echo "merge-to-v2: rebase-merged into $BASE ($url)"; exit 0
 fi
 bash scripts/journal.sh merge "$ID" MERGE_FAIL "$url"
