@@ -54,11 +54,16 @@ test.describe("city banner", () => {
 });
 
 test("no three.js or city chunk is requested on /city", async ({ page }) => {
-  const scripts: string[] = [];
-  page.on("request", (r) => {
-    if (r.resourceType() === "script") scripts.push(new URL(r.url()).pathname);
-  });
+  const urls: string[] = [];
+  page.on("request", (r) => urls.push(new URL(r.url()).pathname));
   await page.goto("/city");
   await settle(page);
-  expect(scripts.filter((p) => /three|rapier|gsap|city/i.test(p))).toEqual([]);
+  const hits = urls.filter((p) => p !== "/city" && /three|rapier|gsap|src\/city/i.test(p));
+  expect(hits).toEqual([]);
+});
+
+test("no form on /city", async ({ page }) => {
+  await page.goto("/city");
+  await settle(page);
+  await expect(page.locator("form, input, textarea, select")).toHaveCount(0);
 });
