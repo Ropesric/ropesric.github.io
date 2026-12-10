@@ -240,3 +240,41 @@ export function buildKeyframes(c: PathConfig, s: SampledPath): PathKeyframes {
   }
   return { car, side, rideLength: svEnd };
 }
+
+/** Band from viewport width (BUILD-SPEC section 6). Wide (>=1680) reuses desktop; any width maps to a band. */
+export function bandForWidth(width: number): PathBand {
+  if (!(width >= 600)) return 'phone';
+  if (width < 1024) return 'tablet';
+  return 'desktop';
+}
+
+export interface BuiltPath {
+  band: PathBand;
+  config: PathConfig;
+  /** SVG path `d` for the road. */
+  d: string;
+  segments: BezierSegment[];
+  /** Index of the hidden (underground) segment. */
+  hiddenIndex: number;
+  samples: SampledPath;
+  keyframes: PathKeyframes;
+  /** Where the car ends up. */
+  parking: Point;
+}
+
+/** Single entry point: road `d`, keyframes and parking for a band, from measured anchors or defaults. */
+export function buildPath(band: PathBand, anchors?: PathAnchors): BuiltPath {
+  const config = resolveConfig(band, anchors);
+  const geo = buildSegments(config);
+  const samples = samplePath(config, geo);
+  return {
+    band,
+    config,
+    d: geo.d,
+    segments: geo.segments,
+    hiddenIndex: geo.hiddenIndex,
+    samples,
+    keyframes: buildKeyframes(config, samples),
+    parking: config.park,
+  };
+}
