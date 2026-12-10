@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSite, mailto } from "@content/index";
+const site = await getSite();
+const { checklist } = site.legal;
+---
+
+<BaseLayout title={checklist.title} noindex>
+  <h1>{checklist.heading}</h1>
+  <p>{checklist.soon}</p>
+  <p>
+    <a href={mailto(site)}>{checklist.ask}</a>
+  </p>
+</BaseLayout>

@@ -26,6 +26,31 @@ const pageCopy = strict({
   labels: z.record(z.string(), text).optional(),
 });
 
+const EXTERNAL_URL = /^https:\/\/\S+$/;
+const legalSection = strict({ heading: text, items: z.array(text).min(1) });
+const legalPage = strict({
+  title: text,
+  heading: text,
+  intro: text,
+  sections: z.array(legalSection).min(1),
+});
+
+/** Draft legal pages. `lastReviewed` stays omitted until the owner approves the copy. */
+const legalCopy = strict({
+  draftBanner: text,
+  lastReviewed: text.optional(),
+  checklist: strict({ title: text, heading: text, soon: text, ask: text }),
+  privacy: legalPage.extend({
+    providerNote: text,
+    provider: strict({
+      label: text,
+      href: z.string().regex(EXTERNAL_URL, 'must be an "https://" URL'),
+    }),
+    contactLabel: text,
+  }),
+  terms: legalPage.extend({ contactLabel: text }),
+});
+
 export const siteSchema = strict({
   brand: text,
   tagline: text,
@@ -40,6 +65,7 @@ export const siteSchema = strict({
     humanNote: text,
   }),
   themeToggle: strict({ toNight: text, toDay: text }),
+  legal: legalCopy,
   pages: strict({
     home: pageCopy,
     services: pageCopy,
