@@ -1,0 +1,23 @@
+---
+import "./home-ride-pass.css";
+
+interface Props {
+  label: string;
+  count: string;
+  meta: string;
+  scrollStart: string;
+}
+
+const { label, count, meta, scrollStart } = Astro.props;
+---
+
+<div class="ride-pass">
+  <div class="ride-pass__card">
+    <p class="ride-pass__stub">
+      <span class="ride-pass__label">{label}</span>
+      <span class="ride-pass__count">{count}</span>
+      <span class="ride-pass__meta">{meta}</span>
+    </p>
+    <p class="ride-pass__start">{scrollStart}</p>
+  </div>
+</div>

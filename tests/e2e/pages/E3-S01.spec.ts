@@ -36,6 +36,13 @@ test("the scroll hint targets #journey, which exists", async ({ page }) => {
   await expect(page.locator("#journey")).toHaveCount(1);
 });
 
+test("ride pass shows label, count, meta and the scroll-start line", async ({ page }) => {
+  await expect(page.getByText(home.ridePass.label, { exact: true })).toBeVisible();
+  await expect(page.getByText(home.ridePass.count, { exact: true })).toBeVisible();
+  await expect(page.getByText(home.ridePass.meta, { exact: true })).toBeVisible();
+  await expect(page.getByText(home.scrollStart, { exact: true })).toBeVisible();
+});
+
 test("no horizontal scroll", async ({ page }) => {
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
