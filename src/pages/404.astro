@@ -1,12 +1,59 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPageMeta } from "@content/index";
+import GlassCard from "@components/GlassCard/GlassCard.astro";
+import GlassButton from "@components/GlassButton/GlassButton.astro";
+import { getPageMeta, getSite, mailto } from "@content/index";
 const { title, heading, backLink } = await getPageMeta("notFound");
+const site = await getSite();
 ---
 
-<BaseLayout title={title}>
-  <h1>{heading}</h1>
-  <p>
-    <a href="/">{backLink}</a>
-  </p>
+<BaseLayout title={title} noindex>
+  <section class="not-found">
+    <GlassCard class="not-found__card">
+      <h1 class="not-found__title">{heading}</h1>
+      <div class="not-found__actions">
+        <GlassButton variant="primary" href="/" data-testid="not-found-home">{backLink}</GlassButton>
+        <GlassButton variant="secondary" href={mailto(site)} data-testid="not-found-email"
+          >{site.ctaLabel}</GlassButton
+        >
+      </div>
+    </GlassCard>
+  </section>
 </BaseLayout>
+
+<style>
+  .not-found {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .not-found__card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 36rem;
+    padding: var(--space-7) var(--space-5);
+    text-align: center;
+  }
+
+  .not-found__title {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+</style>
