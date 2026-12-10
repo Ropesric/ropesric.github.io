@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { test, expect, settle } from "../fixtures";
 
+const site = parse(readFileSync(join(process.cwd(), "src/content/site.yaml"), "utf8"));
+
 const home = parse(readFileSync(join(process.cwd(), "src/content/home.yaml"), "utf8"));
 
 test.beforeEach(async ({ page }) => {
@@ -113,4 +115,27 @@ test("the city gate is a real link to /city, art is aria-hidden, hint is its nam
 test("clicking the gate link reaches /city", async ({ page }) => {
   await page.getByTestId("city-gate").click();
   await expect(page).toHaveURL(/\/city\/?$/);
+});
+
+test("CTA band shows headline, body and the email button from content", async ({ page }) => {
+  const band = page.locator(".home-cta");
+  await expect(band.locator("h2")).toHaveText(home.cta.headline);
+  await expect(band.getByText(home.cta.body, { exact: true })).toBeVisible();
+  const btn = band.getByRole("link", { name: site.ctaLabel });
+  await expect(btn).toHaveAttribute("href", `mailto:${site.email}`);
+});
+
+test("no form, no price text, one h1", async ({ page }) => {
+  await expect(page.locator("form")).toHaveCount(0);
+  await expect(page.locator("h1")).toHaveCount(1);
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/[$£€]|price/i);
+});
+
+test("tab order: gate link comes before the email button, then the footer", async ({ page }) => {
+  await page.getByTestId("city-gate").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("cta-email")).toBeFocused();
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest("footer"))).toBe(true);
 });
