@@ -1,34 +1,58 @@
+/* Header per design/boards/HomeG*, WhyG*: wordmark left; nav, theme toggle and Email us right. */
 .site-header {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  justify-content: space-between;
+  gap: var(--space-4);
   box-sizing: border-box;
-  max-width: 100%;
-  padding: var(--space-3) var(--space-5);
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
   font-family: var(--font-body);
 }
 
 .site-header__logo {
+  --logo-ink: color-mix(in srgb, var(--accent) 60%, black);
+
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  font-family: var(--font-head);
-  font-size: var(--text-xl);
-  font-weight: 700;
-  color: var(--ink);
+  padding: 0 var(--space-2);
+  font-family: var(--font-hand);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--logo-ink);
   text-decoration: none;
   border-radius: var(--radius-sm);
+  transform: rotate(-4deg);
+  transition: opacity 0.15s ease;
+}
+
+/* Night: the board wordmark is a light pink. */
+:root[data-theme="night"] .site-header__logo {
+  --logo-ink: color-mix(in srgb, var(--accent-2) 60%, white);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .site-header__logo {
+    --logo-ink: color-mix(in srgb, var(--accent-2) 60%, white);
+  }
+}
+
+.site-header__logo:hover {
+  opacity: 0.85;
 }
 
 .site-header__nav {
-  flex: 1;
+  display: none;
+  margin-left: auto;
   min-width: 0;
 }
 
 .site-header__list {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -39,27 +63,33 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 var(--space-3);
-  font-size: var(--text-base);
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--ink);
+  color: var(--muted);
   text-decoration: none;
-  border-radius: var(--radius-pill);
-  transition: background-color 0.15s ease;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease;
 }
 
 .site-header__link:hover {
-  background: var(--glass);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .site-header__link:active {
-  background: var(--glass-edge);
+  opacity: 0.75;
 }
 
 .site-header__link[aria-current="page"] {
   font-weight: 700;
-  background: var(--glass);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
 .site-header__logo:focus-visible,
@@ -75,8 +105,95 @@
   flex-shrink: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Email us: dark pill by day, yellow pill by night (board). Still a GlassButton; only the colours differ. */
+.site-header .site-header__cta {
+  background: var(--ink);
+  color: var(--on-accent);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+:root[data-theme="night"] .site-header .site-header__cta {
+  background: var(--yellow);
+  color: var(--sky-1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .site-header .site-header__cta {
+    background: var(--yellow);
+    color: var(--sky-1);
+  }
+}
+
+/* Tablet (600-1023): nav appears; the board header is the same row as desktop. */
+@media (min-width: 600px) {
+  .site-header {
+    padding: var(--space-4) var(--space-6);
+    gap: var(--space-5);
+  }
+
+  .site-header__logo {
+    font-size: 3rem;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  /* Narrow tablet: nav drops to its own row under the logo and actions so nothing overflows. */
+  .site-header__nav {
+    display: block;
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .site-header__actions {
+    margin-left: auto;
+  }
+
+  .site-header__list {
+    gap: var(--space-1);
+    justify-content: center;
+  }
+}
+
+/* Tablet board (820 and up): one row, logo | nav | toggle + Email us. */
+@media (min-width: 820px) {
+  .site-header {
+    flex-wrap: nowrap;
+  }
+
+  .site-header__nav {
+    order: 0;
+    flex-basis: auto;
+    margin-left: auto;
+  }
+
+  .site-header__actions {
+    margin-left: 0;
+  }
+
+  .site-header__list {
+    justify-content: flex-start;
+  }
+}
+
+/* Desktop and wide (1024+): roomier nav gaps. The 80rem cap keeps the wide board's header centred. */
+@media (min-width: 1024px) {
+  .site-header__list {
+    gap: var(--space-3);
+  }
+
   .site-header__link {
+    padding: 0 var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__link,
+  .site-header__logo {
     transition: none;
   }
 }

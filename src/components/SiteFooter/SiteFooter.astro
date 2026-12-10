@@ -1,59 +1,78 @@
 ---
-import GlassButton from "../GlassButton/GlassButton.astro";
 import "./site-footer.css";
 
 interface FooterLink {
   label: string;
   href: string;
-  hidden?: boolean;
 }
 interface FooterColumn {
   title: string;
   links: FooterLink[];
 }
 interface Props {
-  headline: string;
-  body: string;
-  emailHref: string;
-  emailLabel: string;
-  columns: FooterColumn[];
+  brand: string;
+  tagline: string;
   motto: string;
-  legal: string;
-  navLabel?: string;
+  email: string;
+  emailHref: string;
+  columns: FooterColumn[];
+  note: string;
+  humanNote: string;
+  navLabel: string;
 }
 
-const { headline, body, emailHref, emailLabel, columns, motto, legal, navLabel } = Astro.props;
-const visible = columns
-  .map((c) => ({ ...c, links: c.links.filter((l) => !l.hidden) }))
-  .filter((c) => c.links.length > 0);
+const { brand, tagline, motto, email, emailHref, columns, note, humanNote, navLabel } = Astro.props;
+
+// The board accents the second sentence of the motto. Split at the first sentence end; no split means no accent.
+const cut = motto.indexOf(". ");
+const mottoLead = cut === -1 ? motto : motto.slice(0, cut + 1);
+const mottoAccent = cut === -1 ? "" : motto.slice(cut + 2);
 ---
 
 <footer class="site-footer">
-  <div class="site-footer__band">
-    <h2 class="site-footer__headline">{headline}</h2>
-    <p class="site-footer__body">{body}</p>
-    <GlassButton variant="primary" href={emailHref}>{emailLabel}</GlassButton>
-  </div>
-  <nav class="site-footer__cols" aria-label={navLabel}>
-    {
-      visible.map((col) => (
-        <section class="site-footer__col">
-          <h3 class="site-footer__title">{col.title}</h3>
-          <ul class="site-footer__list">
-            {col.links.map((l) => (
-              <li>
-                <a class="site-footer__link" href={l.href}>
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-  </nav>
-  <div class="site-footer__base">
-    <p class="site-footer__motto">{motto}</p>
-    <p class="site-footer__legal">{legal}</p>
+  <svg
+    class="site-footer__wave"
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 1440 60"
+    preserveAspectRatio="none"
+  >
+    <path d="M0 60 C120 12 240 12 360 38 C480 64 600 14 720 30 C840 46 960 4 1080 28 C1200 52 1320 18 1440 28 L1440 60 Z"></path>
+  </svg>
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <span class="site-footer__logo">{brand}</span>
+        <p class="site-footer__tagline">{tagline}</p>
+        <p class="site-footer__motto">
+          {mottoLead}
+          {mottoAccent && " "}
+          {mottoAccent && <span>{mottoAccent}</span>}
+        </p>
+        <a class="site-footer__email" href={emailHref}>
+          {email} ›
+        </a>
+      </div>
+      <nav class="site-footer__cols" aria-label={navLabel}>
+        {columns.map((col) => (
+          <div class="site-footer__col">
+            <h2 class="site-footer__title">{col.title}</h2>
+            <ul class="site-footer__list">
+              {col.links.map((l) => (
+                <li>
+                  <a class="site-footer__link" href={l.href}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <p>{note}</p>
+      <p>{humanNote}</p>
+    </div>
   </div>
 </footer>
