@@ -49,3 +49,46 @@ test("no horizontal scroll", async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("four stops in order, each with h2, eyebrow, body and link", async ({ page }) => {
+  const stops = page.getByTestId("home-stop");
+  await expect(stops).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    const s = home.stops[i];
+    const stop = stops.nth(i);
+    await expect(stop.locator("h2")).toHaveText(s.headline);
+    await expect(stop.getByText(s.eyebrow, { exact: true })).toBeVisible();
+    await expect(stop.getByText(s.body, { exact: true })).toBeVisible();
+    await expect(stop.getByRole("link", { name: s.link.label })).toHaveAttribute(
+      "href",
+      s.link.href,
+    );
+  }
+  await expect(stops.first()).toHaveAttribute("id", "journey");
+});
+
+test("each stop has an illustrative label and a decorative scene", async ({ page }) => {
+  const stops = page.getByTestId("home-stop");
+  for (let i = 0; i < 4; i++) {
+    await expect(stops.nth(i).locator(".action-card__sample")).not.toBeEmpty();
+    const svg = stops.nth(i).locator(".stop-scene__art svg").first();
+    await expect(svg).toHaveAttribute("aria-hidden", "true");
+  }
+});
+
+test("tab order reaches the four stop links in order", async ({ page }) => {
+  const links = page.getByTestId("home-stop").locator("a.home-stop__link");
+  await expect(links).toHaveCount(4);
+  const hrefs: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    await links.nth(i).focus();
+    await expect(links.nth(i)).toBeFocused();
+    hrefs.push((await links.nth(i).getAttribute("href")) ?? "");
+  }
+  expect(hrefs).toEqual(home.stops.map((s: { link: { href: string } }) => s.link.href));
+  await links.nth(0).focus();
+  for (let i = 1; i < 4; i++) {
+    await page.keyboard.press("Tab");
+    await expect(links.nth(i)).toBeFocused();
+  }
+});

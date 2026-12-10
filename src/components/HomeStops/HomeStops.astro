@@ -1,0 +1,87 @@
+---
+import "./home-stops.css";
+import StopScene from "../StopScene/StopScene.astro";
+import ActionCard from "../ActionCard/ActionCard.astro";
+
+interface Stop {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  link: { label: string; href: string };
+  mock: string[];
+}
+
+interface Props {
+  stops: Stop[];
+  /** Small visible label on each demo card: the card is illustrative, not a client or a result. */
+  sample: string;
+  /** Id of the first stop, the target of the hero scroll hint. */
+  firstId?: string;
+}
+
+const { stops, sample, firstId = "journey" } = Astro.props;
+const SCENES = ["website", "app", "agent", "llm"] as const;
+
+// Maps the ordered `mock` strings in home.yaml onto each card's props (no copy added here).
+function cardProps(i: number, m: string[]) {
+  if (i === 0) {
+    return {
+      variant: "enquiries",
+      status: m[2],
+      title: m[3],
+      from: m[4],
+      value: m[5],
+      note: m[6],
+    } as const;
+  }
+  if (i === 1) {
+    return {
+      variant: "order",
+      initial: m[2],
+      meta: m[3],
+      title: m[4],
+      steps: m.slice(5, 8),
+    } as const;
+  }
+  if (i === 2) {
+    return {
+      variant: "chat",
+      status: m[2],
+      question: m[3],
+      answer: m[4],
+      signoff: m[5],
+      byline: m[6],
+    } as const;
+  }
+  return {
+    variant: "handbook",
+    status: m[2],
+    question: m[3],
+    answer: m[4],
+    source: m[5],
+    privacy: m[6],
+  } as const;
+}
+---
+
+<div class="home-stops">
+  {stops.map((stop, i) => (
+    <div id={i === 0 ? firstId : undefined} data-testid="home-stop">
+      <StopScene
+        scene={SCENES[i]!}
+        title={stop.headline}
+        body={stop.body}
+        flip={i % 2 === 1}
+        class="home-stop"
+      >
+        <p slot="eyebrow" class="home-stop__eyebrow">
+          {stop.eyebrow}
+        </p>
+        <ActionCard {...cardProps(i, stop.mock)} sample={sample} />
+        <a class="home-stop__link" href={stop.link.href}>
+          {stop.link.label}
+        </a>
+      </StopScene>
+    </div>
+  ))}
+</div>

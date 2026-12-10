@@ -20,7 +20,11 @@ describe("home.yaml", () => {
 });
 
 describe("Home page has no hard-coded copy", () => {
-  const sources = ["src/pages/index.astro", "src/components/HomeHero/HomeHero.astro"].map(read);
+  const sources = [
+    "src/pages/index.astro",
+    "src/components/HomeHero/HomeHero.astro",
+    "src/components/HomeStops/HomeStops.astro",
+  ].map(read);
 
   it("does not contain the hero or ride pass strings", () => {
     const strings = [
@@ -34,5 +38,18 @@ describe("Home page has no hard-coded copy", () => {
       home.scrollStart,
     ];
     for (const src of sources) for (const s of strings) expect(src).not.toContain(s);
+  });
+
+  it("does not contain any stop strings", () => {
+    for (const stop of home.stops) {
+      const strings = [
+        stop.eyebrow,
+        stop.headline,
+        stop.body,
+        stop.link.label,
+        ...stop.mock,
+      ].filter((t) => t.length > 6);
+      for (const src of sources) for (const t of strings) expect(src).not.toContain(t);
+    }
   });
 });
