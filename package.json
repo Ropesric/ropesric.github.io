@@ -4,7 +4,8 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run validate:quests && astro build",
+    "validate:quests": "node scripts/validate-quests.ts",
     "preview": "astro preview",
     "test:e2e": "playwright test",
     "fonts:copy": "node scripts/copy-fonts.mjs",
