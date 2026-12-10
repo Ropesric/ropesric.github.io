@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { test, expect, settle } from "../fixtures";
+import { test, expect, settle, skipTabOnMacWebkit } from "../fixtures";
 
 const home = parse(readFileSync(join(process.cwd(), "src/content/home.yaml"), "utf8"));
 
@@ -59,7 +59,9 @@ test("reduced motion: final static layout, nothing hidden or animating", async (
 
 test("keyboard: header, hero link, 4 stop links, gate, email, footer, each with visible focus", async ({
   page,
+  browserName,
 }) => {
+  skipTabOnMacWebkit(browserName);
   await page.goto("/");
   await settle(page);
   const seq: string[] = [];

@@ -1,6 +1,6 @@
 // E1-S05: base components on /dev/components, day + night, every width.
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect, settle } from "../fixtures";
+import { test, expect, settle, skipTabOnMacWebkit } from "../fixtures";
 import type { Locator, Page } from "@playwright/test";
 
 const ROUTE = "/dev/components";
@@ -96,7 +96,11 @@ test.describe("layout", () => {
 });
 
 test.describe("keyboard", () => {
-  test("Tab reaches every enabled button/link, with a visible focus outline", async ({ page }) => {
+  test("Tab reaches every enabled button/link, with a visible focus outline", async ({
+    page,
+    browserName,
+  }) => {
+    skipTabOnMacWebkit(browserName);
     const seen = new Set<string>();
     for (let i = 0; i < 40 && seen.size < ENABLED.length; i++) {
       await page.keyboard.press("Tab");

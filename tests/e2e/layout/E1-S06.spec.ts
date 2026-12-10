@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect, settle } from "../fixtures";
+import { test, expect, settle, skipTabOnMacWebkit } from "../fixtures";
 import type { Page } from "@playwright/test";
 
 const ROUTES = [
@@ -87,7 +87,8 @@ for (const route of ROUTES) {
       }
     });
 
-    test("skip link is first Tab stop and moves focus to main", async ({ page }) => {
+    test("skip link is first Tab stop and moves focus to main", async ({ page, browserName }) => {
+      skipTabOnMacWebkit(browserName);
       await page.keyboard.press("Tab");
       const skip = page.locator("a.skip-link");
       await expect(skip).toBeFocused();
@@ -102,7 +103,8 @@ for (const route of ROUTES) {
       expect(inMain).toBe(true);
     });
 
-    test("keyboard order: logo, nav, theme toggle, Email us", async ({ page }) => {
+    test("keyboard order: logo, nav, theme toggle, Email us", async ({ page, browserName }) => {
+      skipTabOnMacWebkit(browserName);
       const navVisible = await page.locator("header nav").isVisible();
       const navCount = await page.locator("header nav a").count();
       const expected = [

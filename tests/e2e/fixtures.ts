@@ -60,6 +60,12 @@ export const test = base.extend<{ meta: Meta; consoleErrors: string[]; foreignRe
 );
 export { expect };
 
+/** Call first in Tab-order tests. */
+export function skipTabOnMacWebkit(browserName: string) {
+  const macWebkit = browserName === "webkit" && process.platform === "darwin";
+  test.skip(macWebkit, "macOS WebKit skips links on Tab; runs on Linux CI and chromium");
+}
+
 export async function settle(page: Page) {
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => (document as Document & { fonts?: FontFaceSet }).fonts?.ready);

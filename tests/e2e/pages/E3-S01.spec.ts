@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { test, expect, settle } from "../fixtures";
+import { test, expect, settle, skipTabOnMacWebkit } from "../fixtures";
 
 const site = parse(readFileSync(join(process.cwd(), "src/content/site.yaml"), "utf8"));
 
@@ -79,7 +79,8 @@ test("each stop has an illustrative label and a decorative scene", async ({ page
   }
 });
 
-test("tab order reaches the four stop links in order", async ({ page }) => {
+test("tab order reaches the four stop links in order", async ({ page, browserName }) => {
+  skipTabOnMacWebkit(browserName);
   const links = page.getByTestId("home-stop").locator("a.home-stop__link");
   await expect(links).toHaveCount(4);
   const hrefs: string[] = [];
@@ -133,7 +134,11 @@ test("no form, no price text, one h1", async ({ page }) => {
   expect(text).not.toMatch(/[$£€]|price/i);
 });
 
-test("tab order: gate link comes before the email button, then the footer", async ({ page }) => {
+test("tab order: gate link comes before the email button, then the footer", async ({
+  page,
+  browserName,
+}) => {
+  skipTabOnMacWebkit(browserName);
   await page.getByTestId("city-gate").focus();
   await page.keyboard.press("Tab");
   await expect(page.getByTestId("cta-email")).toBeFocused();
