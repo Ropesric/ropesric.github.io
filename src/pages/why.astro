@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPageMeta } from "@content/index";
+import { getPageMeta, getSeo } from "@content/index";
+const seo = await getSeo("why");
 const { title, heading } = await getPageMeta("why");
 ---
 
-<BaseLayout title={title}>
+<BaseLayout title={title} seo={seo}>
   <h1>{heading}</h1>
 </BaseLayout>
