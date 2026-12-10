@@ -1,0 +1,106 @@
+.construction-banner {
+  --cb-dark: var(--ink);
+
+  box-sizing: border-box;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--space-7) var(--space-5) var(--space-9);
+}
+
+[data-theme="night"] .construction-banner {
+  --cb-dark: var(--sky-1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .construction-banner {
+    --cb-dark: var(--sky-1);
+  }
+}
+
+.construction-banner__frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Hazard bands: yellow and dark stripes (the dark token flips in night so stripes keep 3:1). */
+.construction-banner__stripes {
+  height: var(--space-5);
+  border: 2px solid var(--outline);
+  border-radius: var(--radius-sm);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--yellow) 0 var(--space-4),
+    var(--cb-dark) var(--space-4) var(--space-5)
+  );
+}
+
+.construction-banner__sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.construction-banner__scene {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.construction-banner__scene .cb-fill,
+.construction-banner__scene .cb-cone path:first-child {
+  fill: var(--yellow);
+}
+
+.construction-banner__scene .cb-skyline rect {
+  fill: var(--glass);
+}
+
+.construction-banner__scene .cb-dash {
+  stroke-dasharray: 2 5;
+}
+
+.construction-banner__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.construction-banner__body {
+  max-width: 36rem;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+}
+
+.construction-banner__note {
+  margin: 0;
+}
+
+.construction-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 599px) {
+  .construction-banner {
+    padding-inline: var(--space-4);
+  }
+
+  .construction-banner__actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}
