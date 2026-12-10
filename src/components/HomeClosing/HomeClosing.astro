@@ -1,0 +1,48 @@
+---
+import "./home-closing.css";
+
+interface Props {
+  headline: string;
+  line1: string;
+  line2: string;
+  /** Hint text; it is also the link's accessible name. */
+  gateHint: string;
+  href: string;
+}
+
+const { headline, line1, line2, gateHint, href } = Astro.props;
+---
+
+<section class="home-closing" aria-labelledby="home-closing-title">
+  <h2 id="home-closing-title" class="home-closing__title">{headline}</h2>
+  <p class="home-closing__lines">
+    <span>{line1}</span>
+    <span class="home-closing__accent">{line2}</span>
+  </p>
+  <a class="home-closing__gate" href={href} data-testid="city-gate">
+    <svg
+      class="home-closing__art"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 300 240"
+      width="300"
+      height="240"
+    >
+      <g class="gate-lines">
+        <line class="gate-lamp-pole" x1="284" y1="222" x2="278" y2="120"></line>
+        <circle class="gate-lamp" cx="278" cy="112" r="11"></circle>
+        <line class="gate-lamp-pole" x1="16" y1="222" x2="22" y2="120"></line>
+        <circle class="gate-lamp" cx="22" cy="112" r="11"></circle>
+        <path class="gate-glow" d="M92 222 L92 132 Q150 96 208 132 L208 222 Z"></path>
+        <path class="gate-door" d="M92 222 L92 132 Q104 124 118 119 L118 222 Z"></path>
+        <path class="gate-door" d="M208 222 L208 132 Q196 124 182 119 L182 222 Z"></path>
+        <path class="gate-pylon" d="M66 86 L44 222 L70 222 L96 92 Z"></path>
+        <path class="gate-pylon" d="M234 86 L256 222 L230 222 L204 92 Z"></path>
+        <path class="gate-dome" d="M90 70 Q150 18 210 70 Z"></path>
+        <ellipse class="gate-saucer" cx="150" cy="76" rx="132" ry="20"></ellipse>
+      </g>
+    </svg>
+    <span class="home-closing__slab" aria-hidden="true"></span>
+    <span class="home-closing__hint">{gateHint}</span>
+  </a>
+</section>

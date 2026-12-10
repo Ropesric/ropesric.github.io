@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeRidePass from "@components/HomeRidePass/HomeRidePass.astro";
 import HomeStops from "@components/HomeStops/HomeStops.astro";
+import HomeClosing from "@components/HomeClosing/HomeClosing.astro";
 import HomeHero from "@components/HomeHero/HomeHero.astro";
 import { getPage, getPageMeta } from "@content/index";
 const { title } = await getPageMeta("home");
@@ -25,4 +26,11 @@ const { labels } = await getPageMeta("devScenes");
     scrollStart={home.scrollStart}
   />
   <HomeStops stops={home.stops} sample={labels?.cardSample ?? ""} />
+  <HomeClosing
+    headline={home.closing.headline}
+    line1={home.closing.line1}
+    line2={home.closing.line2}
+    gateHint={home.closing.gateHint}
+    href="/city"
+  />
 </BaseLayout>

@@ -1,0 +1,116 @@
+.home-closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  max-width: 69rem;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-5) var(--space-7);
+  color: var(--ink);
+  text-align: center;
+}
+
+.home-closing__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+
+.home-closing__lines {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.home-closing__accent {
+  color: var(--accent);
+}
+
+.home-closing__gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-top: var(--space-5);
+  padding: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+
+.home-closing__art {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  overflow: visible;
+}
+
+.home-closing__art .gate-lines {
+  stroke: var(--outline);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.gate-lamp-pole {
+  stroke-width: 4;
+}
+.gate-lamp {
+  fill: var(--accent-2);
+}
+.gate-glow {
+  fill: var(--yellow);
+}
+.gate-door {
+  fill: var(--sky-3);
+  fill-opacity: 0.9;
+}
+.gate-pylon {
+  fill: var(--lime);
+}
+.gate-dome {
+  fill: var(--glass-edge);
+}
+.gate-saucer {
+  fill: var(--accent);
+}
+
+.home-closing__slab {
+  display: block;
+  width: min(100%, 30rem);
+  height: 1rem;
+  margin-top: calc(-1 * var(--space-5));
+  border: 3px solid var(--outline);
+  border-radius: var(--radius-pill);
+  background: var(--lilac);
+}
+
+.home-closing__hint {
+  max-width: 34rem;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.home-closing__gate:hover .home-closing__hint {
+  color: var(--accent-2);
+}
+
+.home-closing__gate:focus-visible {
+  outline: 3px solid var(--outline);
+  outline-offset: 3px;
+}
+
+.home-closing__gate:active {
+  opacity: 0.85;
+}

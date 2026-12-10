@@ -92,3 +92,25 @@ test("tab order reaches the four stop links in order", async ({ page }) => {
     await expect(links.nth(i)).toBeFocused();
   }
 });
+
+test("closing block shows headline and both lines as an h2", async ({ page }) => {
+  const closing = page.locator(".home-closing");
+  await expect(closing.locator("h2")).toHaveText(home.closing.headline);
+  await expect(closing.getByText(home.closing.line1, { exact: true })).toBeVisible();
+  await expect(closing.getByText(home.closing.line2, { exact: true })).toBeVisible();
+});
+
+test("the city gate is a real link to /city, art is aria-hidden, hint is its name", async ({
+  page,
+}) => {
+  const gate = page.getByTestId("city-gate");
+  await expect(gate).toHaveAttribute("href", "/city");
+  await expect(gate).toContainText(home.closing.gateHint);
+  await expect(gate.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.getByRole("link", { name: home.closing.gateHint })).toHaveCount(1);
+});
+
+test("clicking the gate link reaches /city", async ({ page }) => {
+  await page.getByTestId("city-gate").click();
+  await expect(page).toHaveURL(/\/city\/?$/);
+});
