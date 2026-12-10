@@ -56,6 +56,17 @@ test("an unknown URL with a long path lands on the 404 page", async ({ page }) =
   await expect(page.getByTestId("not-found-home")).toHaveAttribute("href", "/");
 });
 
+test("a deep unknown path (/a/very/long/missing/path) gets the 404 content", async ({ page }) => {
+  const res = await page.goto("/a/very/long/missing/path");
+  expect(res?.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText(site.pages.notFound.heading);
+});
+
+test("descriptions are unique across public pages", () => {
+  const d = ["home", "services", "howWeWork", "why", "city"].map((k) => site.pages[k].description);
+  expect(new Set(d).size).toBe(d.length);
+});
+
 // T3: SEO head. Page values come from site.yaml; shape rules are asserted here.
 const PUBLIC_PAGES = [
   { path: "/", key: "home" },
@@ -136,6 +147,11 @@ test.describe("OG images, sitemap and robots", () => {
       expect(res.headers()["content-type"]).toContain("image/png");
     });
   }
+
+  test("sitemap leaves out privacy, terms and the free checklist", async ({ request }) => {
+    const body = await (await request.get("/sitemap-0.xml")).text();
+    for (const p of ["/privacy", "/terms", "/free-ai-checklist"]) expect(body).not.toContain(p);
+  });
 
   test("sitemap lists the 5 public pages and not 404, dev or draft pages", async ({ request }) => {
     const index = await request.get("/sitemap-index.xml");
