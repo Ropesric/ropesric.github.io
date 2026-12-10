@@ -52,7 +52,7 @@ const isCurrent = (href: string) => normalise(href) === normalise(currentPath);
   </nav>
   <div class="site-header__actions">
     <ThemeToggle />
-    <GlassButton variant="primary" href={emailHref}>
+    <GlassButton variant="primary" class="site-header__cta" href={emailHref}>
       {emailLabel}
     </GlassButton>
   </div>
