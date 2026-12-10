@@ -1,9 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPageMeta } from "@content/index";
-const { title, heading } = await getPageMeta("home");
+import HomeHero from "@components/HomeHero/HomeHero.astro";
+import { getPage, getPageMeta } from "@content/index";
+const { title } = await getPageMeta("home");
+const home = await getPage("home");
 ---
 
 <BaseLayout title={title}>
-  <h1>{heading}</h1>
+  <HomeHero
+    eyebrow={home.eyebrow}
+    line1={home.headline.line1}
+    line2={home.headline.line2}
+    lede={home.lede}
+    scrollHint={home.scrollHint}
+    target="journey"
+  />
+  <section id="journey"></section>
 </BaseLayout>

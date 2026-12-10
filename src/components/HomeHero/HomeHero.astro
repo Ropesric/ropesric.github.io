@@ -1,0 +1,69 @@
+---
+import "./home-hero.css";
+
+interface Props {
+  eyebrow: string;
+  line1: string;
+  line2: string;
+  lede: string;
+  scrollHint: string;
+  /** Section id the scroll hint jumps to, without the "#". */
+  target: string;
+}
+
+const { eyebrow, line1, line2, lede, scrollHint, target } = Astro.props;
+// The last word of line 1 gets the hand-lettered accent style from the board.
+const cut = line1.trimEnd().lastIndexOf(" ");
+const lead = cut === -1 ? "" : line1.slice(0, cut);
+const accent = cut === -1 ? line1 : line1.slice(cut + 1);
+---
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <p class="home-hero__eyebrow">{eyebrow}</p>
+  <h1 id="home-hero-title" class="home-hero__title">
+    {lead}
+    {lead && " "}
+    <span class="home-hero__move">
+      {accent}
+      <svg
+        class="home-hero__underline"
+        viewBox="0 0 120 12"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M2 8 C30 2 80 2 118 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+      <span class="home-hero__sub">
+        <svg class="home-hero__arrow" width="40" height="30" viewBox="0 0 40 30" aria-hidden="true">
+          <path
+            d="M37 27 C30 25 24 21 20 15 C16 9 12 6 5 4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M12 2.5 L4.5 4 L9 10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+        {line2}
+      </span>
+    </span>
+  </h1>
+  <p class="home-hero__lede">{lede}</p>
+  <a class="home-hero__hint" href={`#${target}`}>
+    {scrollHint}
+  </a>
+</section>
