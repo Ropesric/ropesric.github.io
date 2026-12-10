@@ -40,6 +40,15 @@ const seoFields = {
 };
 const publicPageCopy = pageCopy.extend(seoFields);
 
+/** /city under-construction banner (E3-S07). The email CTA label and address come from site.ctaLabel and site.email. */
+export const cityPageCopy = publicPageCopy.extend({
+  eyebrow: text,
+  body: text,
+  note: text,
+  servicesLabel: text,
+  servicesHref: link,
+});
+
 const EXTERNAL_URL = /^https:\/\/\S+$/;
 const legalSection = strict({ heading: text, items: z.array(text).min(1) });
 const legalPage = strict({
@@ -90,7 +99,7 @@ export const siteSchema = strict({
     devTokens: pageCopy,
     devComponents: pageCopy,
     devScenes: pageCopy,
-    city: publicPageCopy,
+    city: cityPageCopy,
   }),
 });
 
