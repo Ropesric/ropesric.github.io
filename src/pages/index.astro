@@ -1,10 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeRidePass from "@components/HomeRidePass/HomeRidePass.astro";
+import HomeStops from "@components/HomeStops/HomeStops.astro";
 import HomeHero from "@components/HomeHero/HomeHero.astro";
 import { getPage, getPageMeta } from "@content/index";
 const { title } = await getPageMeta("home");
 const home = await getPage("home");
+const { labels } = await getPageMeta("devScenes");
 ---
 
 <BaseLayout title={title}>
@@ -22,5 +24,5 @@ const home = await getPage("home");
     meta={home.ridePass.meta}
     scrollStart={home.scrollStart}
   />
-  <section id="journey"></section>
+  <HomeStops stops={home.stops} sample={labels?.cardSample ?? ""} />
 </BaseLayout>
