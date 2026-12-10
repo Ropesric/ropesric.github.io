@@ -33,6 +33,54 @@ footer:
 themeToggle:
   toNight: Switch to night theme
   toDay: Switch to day theme
+# Draft legal copy (pending owner review): /free-ai-checklist, /privacy, /terms. Pages are noindex.
+legal:
+  draftBanner: Draft — pending owner review
+  checklist:
+    title: Free AI checklist | Ropesric
+    heading: Free AI checklist
+    soon: The checklist is coming soon.
+    ask: Want it when it is ready? Email us.
+  privacy:
+    title: Privacy | Ropesric
+    heading: Privacy
+    intro: This is what this website does and does not do with visitor data.
+    sections:
+      - heading: What the site does not do
+        items:
+          - The site has no forms and no accounts.
+          - The site does not set cookies.
+          - The site does not run analytics or tracking scripts.
+      - heading: What is stored in your browser
+        items:
+          - If you choose a day or night theme, that choice is saved in your own browser (localStorage) so the site can remember it. It is not sent to us.
+      - heading: Hosting
+        items:
+          - The site is a static site served by Cloudflare.
+          - Cloudflare may process standard request logs, such as your IP address and browser user agent, when you load a page.
+      - heading: Contact
+        items:
+          - The only way to contact us is by email.
+    providerNote: Read how Cloudflare handles data in its privacy policy.
+    provider:
+      label: Cloudflare privacy policy
+      href: https://www.cloudflare.com/privacypolicy/
+    contactLabel: Email us
+  terms:
+    title: Terms | Ropesric
+    heading: Terms
+    intro: These are the terms for using this website.
+    sections:
+      - heading: Site content
+        items:
+          - The content on this site is provided as is, for information only.
+      - heading: No prices or offers
+        items:
+          - The site lists no prices and makes no offers.
+      - heading: Contact
+        items:
+          - The only way to contact us is by email.
+    contactLabel: Email us
 pages:
   home:
     title: Ropesric

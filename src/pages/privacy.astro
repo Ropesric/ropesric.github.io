@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSite, mailto } from "@content/index";
+const site = await getSite();
+const { legal } = site;
+const page = legal.privacy;
+---
+
+<BaseLayout title={page.title} noindex>
+  <h1>{page.heading}</h1>
+  <p role="note">{legal.draftBanner}</p>
+  <p>{page.intro}</p>
+  {page.sections.map((section) => (
+    <section>
+      <h2>{section.heading}</h2>
+      <ul>
+        {section.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p>
+    {page.providerNote}{" "}
+    <a href={page.provider.href} rel="noopener noreferrer">
+      {page.provider.label}
+    </a>
+  </p>
+  <p>
+    <a href={mailto(site)}>{page.contactLabel}</a>
+  </p>
+  {legal.lastReviewed && <p>{legal.lastReviewed}</p>}
+</BaseLayout>
