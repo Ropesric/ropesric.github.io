@@ -1,10 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPageMeta, getSeo } from "@content/index";
+import ConstructionBanner from "../components/ConstructionBanner/ConstructionBanner.astro";
+import { getPageMeta, getSeo, getSite, mailto } from "@content/index";
 const seo = await getSeo("city");
-const { title, heading } = await getPageMeta("city");
+const site = await getSite();
+const { title, heading, eyebrow, body, note, servicesLabel, servicesHref } =
+  await getPageMeta("city");
 ---
 
 <BaseLayout title={title} seo={seo}>
-  <h1>{heading}</h1>
+  <ConstructionBanner
+    eyebrow={eyebrow}
+    heading={heading}
+    body={body}
+    note={note}
+    emailLabel={site.ctaLabel}
+    emailHref={mailto(site)}
+    servicesLabel={servicesLabel}
+    servicesHref={servicesHref}
+  />
 </BaseLayout>
