@@ -7,17 +7,17 @@
  * omitted, the generator-config defaults are used (desktop then reproduces the
  * prototype). The geometry rules below do not depend on where anchors come from.
  */
-import { DESKTOP, PATH_CONFIGS } from './path-config';
-import type { PathBand, PathConfig, Point } from './path-config';
+import { DESKTOP, PATH_CONFIGS } from "./path-config";
+import type { PathBand, PathConfig, Point } from "./path-config";
 
 export type { PathBand, PathConfig, Point };
-export { PATH_CONFIGS, DESKTOP, TABLET, PHONE } from './path-config';
+export { PATH_CONFIGS, DESKTOP, TABLET, PHONE } from "./path-config";
 
 /** Typed error for invalid anchors. */
 export class PathConfigError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = 'PathConfigError';
+    this.name = "PathConfigError";
   }
 }
 
@@ -56,20 +56,20 @@ export interface SampledPath {
 const SAMPLES_PER_SEGMENT = 200;
 
 export function validateConfig(c: PathConfig): void {
-  if (c.stops.length !== 4) throw new PathConfigError('path needs exactly 4 stops');
+  if (c.stops.length !== 4) throw new PathConfigError("path needs exactly 4 stops");
   const all: Point[] = [c.start, ...c.stops, c.ent, c.park, [c.ex, c.park[1]]];
   for (const p of all) {
     if (!Number.isFinite(p[0]) || !Number.isFinite(p[1]) || p[0] < 0 || p[1] < 0) {
-      throw new PathConfigError('anchor coordinates must be finite and non-negative');
+      throw new PathConfigError("anchor coordinates must be finite and non-negative");
     }
   }
   let prev = c.start[1];
   for (const s of c.stops) {
-    if (s[1] <= prev) throw new PathConfigError('stops must run top to bottom');
+    if (s[1] <= prev) throw new PathConfigError("stops must run top to bottom");
     prev = s[1];
   }
-  if (c.ent[1] <= prev) throw new PathConfigError('tunnel entry must be below the last stop');
-  if (c.park[1] <= c.ent[1]) throw new PathConfigError('parking must be below the tunnel entry');
+  if (c.ent[1] <= prev) throw new PathConfigError("tunnel entry must be below the last stop");
+  if (c.park[1] <= c.ent[1]) throw new PathConfigError("parking must be below the tunnel entry");
 }
 
 /** Band config with anchors applied. */
@@ -79,7 +79,7 @@ export function resolveConfig(band: PathBand, anchors: PathAnchors = {}): PathCo
   const merged = {
     ...base,
     start: anchors.start ?? base.start,
-    stops: stops as PathConfig['stops'],
+    stops: stops as PathConfig["stops"],
     ent: anchors.ent ?? base.ent,
     ex: anchors.ex ?? base.ex,
     park: anchors.park ?? base.park,
@@ -111,7 +111,10 @@ export function buildSegments(c: PathConfig): PathSegments {
   let d = `M${c.start[0]} 0`;
   segments.forEach(([, c1, c2, e], k) => {
     if (k === hiddenIndex + 1) return;
-    d += k === hiddenIndex ? ` M${e[0]} ${e[1]}` : ` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${e[0]} ${e[1]}`;
+    d +=
+      k === hiddenIndex
+        ? ` M${e[0]} ${e[1]}`
+        : ` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${e[0]} ${e[1]}`;
   });
   return { segments, hiddenIndex, d };
 }
@@ -124,7 +127,10 @@ export function bezierAt(sg: BezierSegment, t: number): Point {
   const b = 3 * u * u * t;
   const c = 3 * u * t * t;
   const e = t * t * t;
-  return [a * p0[0] + b * p1[0] + c * p2[0] + e * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + e * p3[1]];
+  return [
+    a * p0[0] + b * p1[0] + c * p2[0] + e * p3[0],
+    a * p0[1] + b * p1[1] + c * p2[1] + e * p3[1],
+  ];
 }
 
 /** carlib.py lines 17-27: 200 samples per segment plus the park point. */
@@ -227,7 +233,7 @@ export function buildKeyframes(c: PathConfig, s: SampledPath): PathKeyframes {
   ];
   const atX = (xx: number): number => {
     let j = s.parkRunStart;
-    while (j < s.parkIndex && (at(j)[0] < xx)) j += 1;
+    while (j < s.parkIndex && at(j)[0] < xx) j += 1;
     return j;
   };
   for (let n = 0; n <= 40; n += 1) {
@@ -243,9 +249,9 @@ export function buildKeyframes(c: PathConfig, s: SampledPath): PathKeyframes {
 
 /** Band from viewport width (BUILD-SPEC section 6). Wide (>=1680) reuses desktop; any width maps to a band. */
 export function bandForWidth(width: number): PathBand {
-  if (!(width >= 600)) return 'phone';
-  if (width < 1024) return 'tablet';
-  return 'desktop';
+  if (!(width >= 600)) return "phone";
+  if (width < 1024) return "tablet";
+  return "desktop";
 }
 
 export interface BuiltPath {

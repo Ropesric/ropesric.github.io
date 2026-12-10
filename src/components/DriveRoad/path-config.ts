@@ -10,7 +10,7 @@
 export type Point = readonly [number, number];
 
 /** Breakpoint band (BUILD-SPEC section 6). Wide (>=1680) reuses desktop. */
-export type PathBand = 'phone' | 'tablet' | 'desktop';
+export type PathBand = "phone" | "tablet" | "desktop";
 
 export interface PathConfig {
   /** Road start (x, 0). carlib `start`. */
@@ -47,7 +47,7 @@ export interface PathConfig {
 
 const DEFAULTS = { endOffset: 180, exitScroll: 270, xOut: 74, laneTop: 240 } as const;
 
-function stopsFor(rx: number, wig: number): PathConfig['stops'] {
+function stopsFor(rx: number, wig: number): PathConfig["stops"] {
   return [
     [rx + wig, 450],
     [rx - wig, 1350],
@@ -60,7 +60,7 @@ function stopsFor(rx: number, wig: number): PathConfig['stops'] {
 export const DESKTOP: PathConfig = {
   ...DEFAULTS,
   laneWidth: 1120,
-  laneLeft: 'calc(50% - 560px)',
+  laneLeft: "calc(50% - 560px)",
   start: [560, 0],
   stops: [
     [600, 450],
@@ -87,7 +87,7 @@ export const DESKTOP: PathConfig = {
 export const TABLET: PathConfig = {
   ...DEFAULTS,
   laneWidth: 760,
-  laneLeft: 'calc(50% - 380px)',
+  laneLeft: "calc(50% - 380px)",
   start: [380, 0],
   stops: stopsFor(380, 24),
   park: [300, 4279],
@@ -108,7 +108,7 @@ export const PHONE: PathConfig = {
   ...DEFAULTS,
   xOut: 52,
   laneWidth: 390,
-  laneLeft: '0px',
+  laneLeft: "0px",
   start: [50, 0],
   stops: stopsFor(50, 5),
   park: [390 - 112, 4279],
