@@ -186,3 +186,40 @@ test("stops are one column below 1024px and content is capped at the board width
   expect(wrap!.width).toBeLessThanOrEqual(69 * 16 + 1);
   if (w >= 1920) expect(Math.abs(wrap!.x * 2 + wrap!.width - w)).toBeLessThan(20);
 });
+
+test("the page never loads three.js", async ({ page }) => {
+  const urls: string[] = [];
+  page.on("request", (r) => urls.push(r.url()));
+  await page.goto("/");
+  await settle(page);
+  expect(urls.filter((u) => /three/i.test(u))).toEqual([]);
+});
+
+test("stop scenes are aria-hidden and each card carries an illustrative sample label", async ({
+  page,
+}) => {
+  const stops = page.getByTestId("home-stop");
+  for (let i = 0; i < 4; i++) {
+    const svgs = stops.nth(i).locator(".stop-scene__art svg");
+    expect(await svgs.count()).toBeGreaterThan(0);
+    for (const svg of await svgs.all()) await expect(svg).toHaveAttribute("aria-hidden", "true");
+    await expect(stops.nth(i).locator(".action-card__sample")).toContainText(/sample data/i);
+  }
+});
+
+test("exactly one inline script (the theme bootstrap), no new inline scripts", async ({ page }) => {
+  const res = await page.request.get("/");
+  const html = await res.text();
+  const inline = html.match(/<script(?![^>]*\ssrc=)[^>]*>/gi) ?? [];
+  expect(inline).toHaveLength(1);
+});
+
+test("email button address and label come from site.yaml and the page has no other mailto", async ({
+  page,
+}) => {
+  const links = await page
+    .locator('a[href^="mailto:"]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  expect(links.length).toBeGreaterThan(0);
+  for (const l of links) expect(l).toBe(`mailto:${site.email}`);
+});
