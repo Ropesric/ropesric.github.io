@@ -1,0 +1,59 @@
+---
+import "./site-header.css";
+import GlassButton from "../GlassButton/GlassButton.astro";
+import ThemeToggle from "../ThemeToggle/ThemeToggle.astro";
+
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brand: string;
+  homeHref: string;
+  homeLabel: string;
+  navLabel: string;
+  nav: NavItem[];
+  currentPath: string;
+  emailHref: string;
+  emailLabel: string;
+}
+
+const { brand, homeHref, homeLabel, navLabel, nav, currentPath, emailHref, emailLabel } =
+  Astro.props;
+
+const normalise = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+const isCurrent = (href: string) => normalise(href) === normalise(currentPath);
+---
+
+<header class="site-header">
+  <a
+    class="site-header__logo"
+    href={homeHref}
+    aria-label={homeLabel}
+    aria-current={isCurrent(homeHref) ? "page" : undefined}
+  >
+    {brand}
+  </a>
+  <nav class="site-header__nav" aria-label={navLabel}>
+    <ul class="site-header__list">
+      {nav.map((item) => (
+        <li>
+          <a
+            class="site-header__link"
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="site-header__actions">
+    <ThemeToggle />
+    <GlassButton variant="primary" href={emailHref}>
+      {emailLabel}
+    </GlassButton>
+  </div>
+</header>
