@@ -36,7 +36,7 @@ test("404 page has a title, h1 and a link home", async ({ page }) => {
   await page.goto("/404");
   expect((await page.title()).trim().length).toBeGreaterThan(0);
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator('a[href="/"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="/"]')).toHaveCount(1);
 });
 
 test("wrangler deploy --dry-run succeeds against the built dist", () => {
