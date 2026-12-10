@@ -104,3 +104,31 @@
     align-self: stretch;
   }
 }
+
+construction-banner {
+  display: block;
+}
+
+/* Hook sway: 3 s full cycle, only while on screen; no motion at all under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .construction-banner__scene .cb-hook {
+    transform-box: view-box;
+    transform-origin: 176px 30px;
+    animation: cb-sway 1.5s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+
+  construction-banner[data-playing] .cb-hook {
+    animation-play-state: running;
+  }
+}
+
+@keyframes cb-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+
+  to {
+    transform: rotate(4deg);
+  }
+}

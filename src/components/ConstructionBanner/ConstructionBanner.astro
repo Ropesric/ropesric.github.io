@@ -20,66 +20,72 @@ const { eyebrow, heading, body, note, emailLabel, emailHref, servicesLabel, serv
   Astro.props;
 ---
 
-<section class="construction-banner" aria-labelledby="construction-banner-title">
-  <div class="construction-banner__frame">
-    <div class="construction-banner__stripes" aria-hidden="true"></div>
-    <GlassCard class="construction-banner__sign">
-      <svg
-        class="construction-banner__scene"
-        viewBox="0 0 320 170"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <line class="cb-ground" x1="8" y1="158" x2="312" y2="158"></line>
-        <g class="cb-skyline">
-          <rect x="196" y="112" width="30" height="46"></rect>
-          <rect x="230" y="86" width="26" height="72"></rect>
-          <rect x="260" y="126" width="34" height="32"></rect>
-          <path class="cb-dash" d="M230 86v-12M242 86v-8M256 86v-4"></path>
-        </g>
-        <g class="cb-crane">
-          <rect class="cb-fill" x="52" y="146" width="40" height="12"></rect>
-          <path
-            class="cb-mast"
-            d="M64 146V30h16v116M64 50l16 14M64 72l16 14M64 94l16 14M64 116l16 14"
-          ></path>
-          <path class="cb-jib" d="M30 30h170M80 30l-20-14h28zM176 30V22"></path>
-          <g class="cb-hook">
-            <line x1="176" y1="30" x2="176" y2="84"></line>
-            <path d="M176 84v10a7 7 0 1 1-7-7"></path>
-            <rect class="cb-fill" x="164" y="100" width="24" height="12"></rect>
+<construction-banner>
+  <section class="construction-banner" aria-labelledby="construction-banner-title">
+    <div class="construction-banner__frame">
+      <div class="construction-banner__stripes" aria-hidden="true"></div>
+      <GlassCard class="construction-banner__sign">
+        <svg
+          class="construction-banner__scene"
+          viewBox="0 0 320 170"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <line class="cb-ground" x1="8" y1="158" x2="312" y2="158"></line>
+          <g class="cb-skyline">
+            <rect x="196" y="112" width="30" height="46"></rect>
+            <rect x="230" y="86" width="26" height="72"></rect>
+            <rect x="260" y="126" width="34" height="32"></rect>
+            <path class="cb-dash" d="M230 86v-12M242 86v-8M256 86v-4"></path>
           </g>
-        </g>
-        <g class="cb-cone">
-          <path d="M112 158l10-34 10 34zM108 158h28"></path>
-          <path d="M115 144h14M118 134h8"></path>
-        </g>
-        <g class="cb-cone">
-          <path d="M148 158l8-28 8 28zM144 158h24"></path>
-          <path d="M151 146h10M153 138h6"></path>
-        </g>
-      </svg>
-      <Pill tone="ink" data-testid="city-eyebrow">
-        {eyebrow}
-      </Pill>
-      <h1 id="construction-banner-title" class="construction-banner__title">
-        {heading}
-      </h1>
-      <p class="construction-banner__body" data-testid="city-body">
-        {body}
-      </p>
-      <HandNote as="p" class="construction-banner__note" data-testid="city-note">
-        {note}
-      </HandNote>
-      <div class="construction-banner__actions">
-        <GlassButton variant="primary" href={emailHref} data-testid="city-email">
-          {emailLabel}
-        </GlassButton>
-        <GlassButton variant="secondary" href={servicesHref} data-testid="city-services">
-          {servicesLabel}
-        </GlassButton>
-      </div>
-    </GlassCard>
-    <div class="construction-banner__stripes" aria-hidden="true"></div>
-  </div>
-</section>
+          <g class="cb-crane">
+            <rect class="cb-fill" x="52" y="146" width="40" height="12"></rect>
+            <path
+              class="cb-mast"
+              d="M64 146V30h16v116M64 50l16 14M64 72l16 14M64 94l16 14M64 116l16 14"
+            ></path>
+            <path class="cb-jib" d="M30 30h170M80 30l-20-14h28zM176 30V22"></path>
+            <g class="cb-hook">
+              <line x1="176" y1="30" x2="176" y2="84"></line>
+              <path d="M176 84v10a7 7 0 1 1-7-7"></path>
+              <rect class="cb-fill" x="164" y="100" width="24" height="12"></rect>
+            </g>
+          </g>
+          <g class="cb-cone">
+            <path d="M112 158l10-34 10 34zM108 158h28"></path>
+            <path d="M115 144h14M118 134h8"></path>
+          </g>
+          <g class="cb-cone">
+            <path d="M148 158l8-28 8 28zM144 158h24"></path>
+            <path d="M151 146h10M153 138h6"></path>
+          </g>
+        </svg>
+        <Pill tone="ink" data-testid="city-eyebrow">
+          {eyebrow}
+        </Pill>
+        <h1 id="construction-banner-title" class="construction-banner__title">
+          {heading}
+        </h1>
+        <p class="construction-banner__body" data-testid="city-body">
+          {body}
+        </p>
+        <HandNote as="p" class="construction-banner__note" data-testid="city-note">
+          {note}
+        </HandNote>
+        <div class="construction-banner__actions">
+          <GlassButton variant="primary" href={emailHref} data-testid="city-email">
+            {emailLabel}
+          </GlassButton>
+          <GlassButton variant="secondary" href={servicesHref} data-testid="city-services">
+            {servicesLabel}
+          </GlassButton>
+        </div>
+      </GlassCard>
+      <div class="construction-banner__stripes" aria-hidden="true"></div>
+    </div>
+  </section>
+</construction-banner>
+
+<script>
+  import "./construction-banner.ts";
+</script>
