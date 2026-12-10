@@ -26,6 +26,20 @@ const pageCopy = strict({
   labels: z.record(z.string(), text).optional(),
 });
 
+/** Search and share fields. Public pages carry both; 404 and /dev pages omit them. */
+export const DESCRIPTION_MIN = 50;
+export const DESCRIPTION_MAX = 160;
+const seoFields = {
+  description: z
+    .string()
+    .min(DESCRIPTION_MIN, `must be at least ${DESCRIPTION_MIN} characters`)
+    .max(DESCRIPTION_MAX, `must be at most ${DESCRIPTION_MAX} characters`),
+  ogImage: z
+    .string()
+    .regex(/^\/(?!\/)[^\s]+\.(?:png|jpe?g|webp)$/i, 'must be a path like "/og/home.png"'),
+};
+const publicPageCopy = pageCopy.extend(seoFields);
+
 const EXTERNAL_URL = /^https:\/\/\S+$/;
 const legalSection = strict({ heading: text, items: z.array(text).min(1) });
 const legalPage = strict({
@@ -68,15 +82,15 @@ export const siteSchema = strict({
   a11y: strict({ skipLink: text, homeLabel: text, mainNavLabel: text, footerNavLabel: text }),
   legal: legalCopy,
   pages: strict({
-    home: pageCopy,
-    services: pageCopy,
-    howWeWork: pageCopy,
-    why: pageCopy,
+    home: publicPageCopy,
+    services: publicPageCopy,
+    howWeWork: publicPageCopy,
+    why: publicPageCopy,
     notFound: pageCopy,
     devTokens: pageCopy,
     devComponents: pageCopy,
     devScenes: pageCopy,
-    city: pageCopy,
+    city: publicPageCopy,
   }),
 });
 

@@ -26,6 +26,14 @@ export async function getPageMeta<K extends SitePageKey>(key: K): Promise<Site["
   return (await getSite()).pages[key];
 }
 
+/** Description and share image of a public page. Throws if the page has none (404 and /dev pages). */
+export async function getSeo(
+  key: "home" | "services" | "howWeWork" | "why" | "city",
+): Promise<{ description: string; ogImage: string }> {
+  const { description, ogImage } = (await getSite()).pages[key];
+  return { description, ogImage };
+}
+
 /** The mailto link for the single call to action. */
 export function mailto(site: Site): string {
   return `mailto:${site.email}`;
