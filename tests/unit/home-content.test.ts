@@ -69,3 +69,13 @@ describe("Home closing has no hard-coded copy", () => {
     for (const src of sources) for (const s of strings) expect(src).not.toContain(s);
   });
 });
+
+describe("Home CTA has no hard-coded copy", () => {
+  it("does not contain the cta strings", () => {
+    const sources = ["src/pages/index.astro", "src/components/HomeCta/HomeCta.astro"].map(read);
+    for (const src of sources) {
+      expect(src).not.toContain(home.cta.headline);
+      expect(src).not.toContain(home.cta.body);
+    }
+  });
+});
