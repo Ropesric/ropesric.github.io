@@ -29,6 +29,9 @@ describe("Home page has no hard-coded copy", () => {
       home.headline.line2,
       home.lede,
       home.scrollHint,
+      home.ridePass.label,
+      home.ridePass.meta,
+      home.scrollStart,
     ];
     for (const src of sources) for (const s of strings) expect(src).not.toContain(s);
   });
