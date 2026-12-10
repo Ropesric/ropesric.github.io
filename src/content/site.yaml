@@ -90,15 +90,23 @@ pages:
   home:
     title: Ropesric
     heading: Make your idea move.
+    description: Websites, apps, AI agents and private AI for small businesses. A person reads and replies to every email.
+    ogImage: /og/home.png
   services:
     title: Services | Ropesric
     heading: Services
+    description: Websites, apps, AI agents and LLM solutions for small businesses, built by a small studio with a human in the loop.
+    ogImage: /og/services.png
   howWeWork:
     title: How we work | Ropesric
     heading: How we work
+    description: "How Ropesric works: six chapters from first email to launch, with AI agents doing the work and people doing the thinking."
+    ogImage: /og/how-we-work.png
   why:
     title: Why Ropesric | Ropesric
     heading: Why Ropesric
+    description: "Why small businesses pick Ropesric: a small studio, a person on every email, and AI agents that do the work with you."
+    ogImage: /og/why.png
   notFound:
     title: Page not found | Ropesric
     heading: Page not found
@@ -148,3 +156,5 @@ pages:
   city:
     title: City | Ropesric
     heading: Ropesric City
+    description: Ropesric City is an optional explorable 3D map of the studio and its services. The normal pages work without it.
+    ogImage: /og/city.png
