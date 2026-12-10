@@ -1,0 +1,39 @@
+# Illustrative sample quest. Mira and her bakery are not a real client.
+id: q1-get-found
+title: Get found
+illustrative: true
+district: main-street
+npc: mira
+summary: A bakery that nobody can find online gets a simple website.
+steps:
+  - type: dialog
+    lines:
+      - "Hi, I'm Mira. I run the bakery on Main Street."
+      - "People walk past all day, but nobody can find us online."
+  - type: build
+    prompt: Pick the two things customers need first.
+    pick: 2
+    choices:
+      - id: menu
+        label: Menu
+        ai: Drafts the menu page from your notes.
+        human: Decides what goes on it and the prices.
+      - id: hours-map
+        label: Hours and map
+        ai: Formats the opening hours and adds a map pin.
+        human: Confirms the hours are right.
+      - id: order-link
+        label: Order link
+        ai: Adds a button that opens your order form.
+        human: Decides how orders are taken.
+      - id: story
+        label: Our story
+        ai: Suggests a short outline for the page.
+        human: Writes it in your own voice.
+  - type: result
+    text: The bakery's billboard lights up and a Found on Maps pin pops. Customers walk in.
+    play: bakery-billboard-lights
+    unlock: street-lamps
+reward:
+  badge: open-sign
+  title: Open Sign

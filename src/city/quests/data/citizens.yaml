@@ -1,0 +1,7 @@
+# Illustrative citizens from docs/CITY-GAME-DESIGN.md. Not real people or clients.
+citizens:
+  - { id: pip, name: Pip, role: guide, district: gate-plaza, illustrative: true }
+  - { id: mira, name: Mira, role: bakery owner, district: main-street, illustrative: true }
+  - { id: theo, name: Theo, role: cafe owner, district: market-square, illustrative: true }
+  - { id: jun, name: Jun, role: plumber, district: signal-heights, illustrative: true }
+  - { id: asha, name: Asha, role: clinic manager, district: library-hill, illustrative: true }
