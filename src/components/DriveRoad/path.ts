@@ -163,3 +163,80 @@ export function samplePath(c: PathConfig, geo: PathSegments): SampledPath {
     parkRunStart: segmentIds.indexOf(geo.hiddenIndex + 1),
   };
 }
+
+/** Top-view car frame (`jr-drive`): percent of the ride, position, rotation, opacity. */
+export interface CarKeyframe {
+  percent: number;
+  x: number;
+  y: number;
+  rotation: number;
+  opacity: number;
+}
+
+/** Side-view car frame (`jr-drive2`): percent of the ride, left offset, opacity. */
+export interface SideKeyframe {
+  percent: number;
+  x: number;
+  opacity: number;
+}
+
+export interface PathKeyframes {
+  car: CarKeyframe[];
+  side: SideKeyframe[];
+  /** Ride length in px (carlib `SVEND`); keyframe percents are of this. */
+  rideLength: number;
+}
+
+const r = (v: number, digits: number): number => Number(v.toFixed(digits));
+
+/** carlib.py lines 28-51. Percents 3 dp, positions 1 dp, as the prototype prints them. */
+export function buildKeyframes(c: PathConfig, s: SampledPath): PathKeyframes {
+  const { points: pts, lengths: L } = s;
+  const y = c.park[1];
+  const { ent } = c;
+  const svEnd = y - c.endOffset;
+  const se = svEnd - c.exitScroll;
+  const pct = (v: number): number => (v / svEnd) * 100;
+  const car: CarKeyframe[] = [];
+  const frame = (q: number, x: number, yy: number, rot: number, op = 1): void => {
+    car.push({ percent: r(q, 3), x: r(x, 1), y: r(yy, 1), rotation: r(rot, 1), opacity: op });
+  };
+  const at = (i: number): Point => pts[i] as Point;
+  const step = (L[s.hiddenStart] as number) / SAMPLES_PER_SEGMENT;
+  let nxt = 0;
+  for (let i = 0; i < s.hiddenStart; i += 1) {
+    if ((L[i] as number) >= nxt) {
+      const [x, yy] = at(i);
+      frame(pct(yy), x, yy, 180);
+      nxt = (L[i] as number) + step;
+    }
+  }
+  for (let i = s.hiddenStart; i < s.parkRunStart; i += 1) {
+    const [x, yy] = at(i);
+    const dist = Math.hypot(x - ent[0], yy - ent[1]);
+    if (dist > 40) break;
+    frame(pct(yy), x, yy, 180, dist < 8 ? 1 : 0);
+  }
+  frame(pct(ent[1] + 60), ent[0], ent[1] + 40, 180, 0);
+  frame(pct(se) - 0.01, c.ex, y, 90, 0);
+
+  const xOut = c.ex + c.xOut;
+  const side: SideKeyframe[] = [
+    { percent: 0, x: xOut, opacity: 0 },
+    { percent: r(pct(se) - 0.01, 3), x: xOut, opacity: 0 },
+  ];
+  const atX = (xx: number): number => {
+    let j = s.parkRunStart;
+    while (j < s.parkIndex && (at(j)[0] < xx)) j += 1;
+    return j;
+  };
+  for (let n = 0; n <= 40; n += 1) {
+    const t = n / 40;
+    const xx = xOut + (c.park[0] - xOut) * t;
+    const [x, yy] = n === 40 ? c.park : at(atX(xx));
+    const q = pct(se + t * (svEnd - se));
+    frame(q, x, yy, 90, 0);
+    side.push({ percent: r(q, 3), x: r(xx, 1), opacity: 1 });
+  }
+  return { car, side, rideLength: svEnd };
+}
