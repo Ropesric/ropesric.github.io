@@ -20,6 +20,8 @@ SHA=$(git rev-parse HEAD); V=$G/verdicts; mkdir -p "$V"
 
 # 1) gate (cached per commit)
 if [ ! -f "$V/gate-$SHA" ]; then
+  # Local-first (default): the gate runs the FULL Playwright matrix on this machine; CLOUD_CI=1 restores the fast gate + waiting for GitHub CI.
+  [ "${CLOUD_CI:-0}" = 1 ] || export GATE_FULL=1
   if bash scripts/verify-gate.sh "$ID" > $G/gate-report.txt 2>&1; then touch "$V/gate-$SHA"; bash scripts/journal.sh gate "$ID" PASS
   else
     cp $G/gate-report.txt $G/fix-input.txt
@@ -60,6 +62,7 @@ fi
 url=$(gh pr view "$BR" --json url -q .url); echo "merge-to-v2: PR $url"; bash scripts/journal.sh pr "$ID" OPEN "$url"
 # Wait for CI on the PR head (REST API). No checks at all → treat as "no CI yet".
 head=$(git rev-parse HEAD); ci=timeout
+if [ "${CLOUD_CI:-0}" != 1 ]; then ci=local; else
 for i in $(seq 1 90); do
   runs=$(gh api "repos/{owner}/{repo}/commits/$head/check-runs" --jq '[.check_runs[] | {n:.name, s:.status, c:(.conclusion // "")}]' 2>/dev/null || echo '[]')
   stat=$(gh api "repos/{owner}/{repo}/commits/$head/status" --jq '{state:.state, n:.total_count}' 2>/dev/null || echo '{"state":"","n":0}')
@@ -72,7 +75,9 @@ for i in $(seq 1 90); do
   [ "$pending" -eq 0 ] && [ "$(echo "$stat" | jq -r .state)" != "pending" -o "$(echo "$stat" | jq .n)" -eq 0 ] && { ci=green; break; }
   sleep 20
 done
+fi
 case "$ci" in
+  local) echo "merge-to-v2: full matrix passed locally — not waiting for cloud CI (CLOUD_CI=1 to wait)" ;;
   none)  echo "merge-to-v2: no CI checks on this PR yet — merging" ;;
   green) echo "merge-to-v2: CI green" ;;
   red)   echo "CI failed on $url: $bad" > $G/fix-input.txt; bash scripts/journal.sh merge "$ID" CI_RED "$bad"
