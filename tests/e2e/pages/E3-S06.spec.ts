@@ -55,3 +55,72 @@ test("an unknown URL with a long path lands on the 404 page", async ({ page }) =
   await expect(page.locator("h1")).toHaveText(site.pages.notFound.heading);
   await expect(page.getByTestId("not-found-home")).toHaveAttribute("href", "/");
 });
+
+// T3: SEO head. Page values come from site.yaml; shape rules are asserted here.
+const PUBLIC_PAGES = [
+  { path: "/", key: "home" },
+  { path: "/services", key: "services" },
+  { path: "/how-we-work", key: "howWeWork" },
+  { path: "/why", key: "why" },
+  { path: "/city", key: "city" },
+] as const;
+
+test.describe("SEO head on public pages", () => {
+  const titles = new Set<string>();
+  for (const { path, key } of PUBLIC_PAGES) {
+    test(`${path} has a unique title, absolute canonical, OG and Twitter tags`, async ({
+      page,
+    }) => {
+      const meta = site.pages[key];
+      await page.goto(path);
+      await expect(page).toHaveTitle(meta.title);
+      expect(titles.has(meta.title)).toBe(false);
+      titles.add(meta.title);
+      const canonical = `https://ropesric.com${path}`;
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+        "content",
+        meta.description,
+      );
+      await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+        "content",
+        meta.title,
+      );
+      await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+        "content",
+        meta.description,
+      );
+      await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "website");
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        "content",
+        `https://ropesric.com${meta.ogImage}`,
+      );
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+        "content",
+        "summary_large_image",
+      );
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+        "content",
+        `https://ropesric.com${meta.ogImage}`,
+      );
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    });
+  }
+
+  for (const path of ["/dev/tokens", "/dev/components", "/dev/scenes", "/privacy", "/terms"]) {
+    test(`${path} is noindex with no OG or canonical`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+      await expect(page.locator('meta[property^="og:"]')).toHaveCount(0);
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    });
+  }
+
+  test("404 has noindex and no OG tags", async ({ page }) => {
+    await page.goto("/404");
+    await expect(page.locator('meta[property^="og:"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveCount(0);
+  });
+});

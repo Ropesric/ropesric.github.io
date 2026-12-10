@@ -6,12 +6,18 @@ import "@styles/base.css";
 import SiteHeader from "@components/SiteHeader/SiteHeader.astro";
 import SiteFooter from "@components/SiteFooter/SiteFooter.astro";
 import { getSite, mailto } from "@content/index";
+import { absoluteUrl, canonicalUrl } from "../lib/seo";
 
 interface Props {
   title: string;
   noindex?: boolean;
+  /** Description and share image from site.yaml. Omit on pages that must not be shared or indexed. */
+  seo?: { description: string; ogImage: string };
 }
-const { title, noindex = false } = Astro.props;
+const { title, noindex = false, seo } = Astro.props;
+const origin = Astro.site ?? new URL("https://ropesric.com");
+const canonical = seo && !noindex ? canonicalUrl(origin, Astro.url.pathname) : undefined;
+const ogImage = seo ? absoluteUrl(origin, seo.ogImage) : undefined;
 const site = await getSite();
 const emailHref = mailto(site);
 const currentPath = Astro.url.pathname;
@@ -37,6 +43,23 @@ const currentPath = Astro.url.pathname;
       href="/fonts/dm-sans/dm-sans-latin-wght-normal.woff2"
     />
     <title>{title}</title>
+    {seo && <meta name="description" content={seo.description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      seo && canonical && (
+        <>
+          <meta property="og:type" content="website" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={seo.description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:image" content={ogImage} />
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={seo.description} />
+          <meta name="twitter:image" content={ogImage} />
+        </>
+      )
+    }
     <!--
       Theme boot: runs before first paint. CSP forbids inline scripts unless hashed, so the
       sha256 of this exact text lives in public/_headers (script-src). Change the script,

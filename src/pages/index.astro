@@ -5,14 +5,15 @@ import HomeStops from "@components/HomeStops/HomeStops.astro";
 import HomeClosing from "@components/HomeClosing/HomeClosing.astro";
 import HomeCta from "@components/HomeCta/HomeCta.astro";
 import HomeHero from "@components/HomeHero/HomeHero.astro";
-import { getPage, getPageMeta, getSite, mailto } from "@content/index";
+import { getPage, getPageMeta, getSeo, getSite, mailto } from "@content/index";
+const seo = await getSeo("home");
 const { title, heading } = await getPageMeta("home");
 const home = await getPage("home");
 const site = await getSite();
 const { labels } = await getPageMeta("devScenes");
 ---
 
-<BaseLayout title={title}>
+<BaseLayout title={title} seo={seo}>
   <HomeHero
     eyebrow={home.eyebrow}
     heading={heading}
