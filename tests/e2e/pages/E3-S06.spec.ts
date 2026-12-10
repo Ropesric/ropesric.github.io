@@ -124,3 +124,38 @@ test.describe("SEO head on public pages", () => {
     await expect(page.locator('meta[name="twitter:card"]')).toHaveCount(0);
   });
 });
+
+// T4: share images, sitemap and robots.
+test.describe("OG images, sitemap and robots", () => {
+  for (const { key } of PUBLIC_PAGES) {
+    test(`${key} og image exists in dist and is served`, async ({ request }) => {
+      const ogPath: string = site.pages[key].ogImage;
+      expect(existsSync(join(process.cwd(), "dist", ogPath))).toBe(true);
+      const res = await request.get(ogPath);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["content-type"]).toContain("image/png");
+    });
+  }
+
+  test("sitemap lists the 5 public pages and not 404, dev or draft pages", async ({ request }) => {
+    const index = await request.get("/sitemap-index.xml");
+    expect(index.status()).toBe(200);
+    expect(await index.text()).toContain("sitemap-0.xml");
+    const res = await request.get("/sitemap-0.xml");
+    expect(res.status()).toBe(200);
+    const locs = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(locs.sort()).toEqual(
+      PUBLIC_PAGES.map(({ path }) => `https://ropesric.com${path}`).sort(),
+    );
+  });
+
+  test("robots.txt allows the site, keeps /dev/ out and links the sitemap", async ({ request }) => {
+    const res = await request.get("/robots.txt");
+    expect(res.status()).toBe(200);
+    const body = await res.text();
+    expect(body).toMatch(/^User-agent: \*$/m);
+    expect(body).toMatch(/^Allow: \/$/m);
+    expect(body).toMatch(/^Disallow: \/dev\/$/m);
+    expect(body).toMatch(/^Sitemap: https:\/\/ropesric\.com\/sitemap-index\.xml$/m);
+  });
+});
