@@ -1,0 +1,21 @@
+---
+import "./home-cta.css";
+import GlassButton from "../GlassButton/GlassButton.astro";
+
+interface Props {
+  headline: string;
+  body: string;
+  label: string;
+  href: string;
+}
+
+const { headline, body, label, href } = Astro.props;
+---
+
+<section class="home-cta" aria-labelledby="home-cta-title">
+  <div class="home-cta__band">
+    <h2 id="home-cta-title" class="home-cta__title">{headline}</h2>
+    <p class="home-cta__body">{body}</p>
+    <GlassButton variant="primary" href={href} data-testid="cta-email">{label}</GlassButton>
+  </div>
+</section>

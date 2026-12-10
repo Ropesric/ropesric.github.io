@@ -24,6 +24,7 @@ describe("Home page has no hard-coded copy", () => {
     "src/pages/index.astro",
     "src/components/HomeHero/HomeHero.astro",
     "src/components/HomeStops/HomeStops.astro",
+    "src/components/HomeClosing/HomeClosing.astro",
   ].map(read);
 
   it("does not contain the hero or ride pass strings", () => {
@@ -51,5 +52,20 @@ describe("Home page has no hard-coded copy", () => {
       ].filter((t) => t.length > 6);
       for (const src of sources) for (const t of strings) expect(src).not.toContain(t);
     }
+  });
+});
+
+describe("Home closing has no hard-coded copy", () => {
+  it("does not contain the closing strings", () => {
+    const sources = ["src/pages/index.astro", "src/components/HomeClosing/HomeClosing.astro"].map(
+      read,
+    );
+    const strings = [
+      home.closing.headline,
+      home.closing.line1,
+      home.closing.line2,
+      home.closing.gateHint,
+    ];
+    for (const src of sources) for (const s of strings) expect(src).not.toContain(s);
   });
 });
