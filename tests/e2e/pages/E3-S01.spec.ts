@@ -139,3 +139,50 @@ test("tab order: gate link comes before the email button, then the footer", asyn
   await page.keyboard.press("Tab");
   expect(await page.evaluate(() => !!document.activeElement?.closest("footer"))).toBe(true);
 });
+
+test("chat bubble text sits fully inside its card", async ({ page }) => {
+  const chat = page.locator(".action-card--chat, .action-card:has(.action-card__bubble)").first();
+  await chat.scrollIntoViewIfNeeded();
+  const card = await chat.boundingBox();
+  expect(card).not.toBeNull();
+  for (const bubble of await chat.locator(".action-card__bubble").all()) {
+    const box = await bubble.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeGreaterThanOrEqual(card!.x);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(card!.x + card!.width + 0.5);
+    const clipped = await bubble.evaluate((el) => el.scrollWidth > el.clientWidth);
+    expect(clipped).toBe(false);
+    const pad = await bubble.evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft));
+    expect(pad).toBeGreaterThan(0);
+  }
+});
+
+test("reduced motion shows all four stops with their cards visible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await settle(page);
+  const stops = page.getByTestId("home-stop");
+  await expect(stops).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    await expect(stops.nth(i)).toBeVisible();
+    await expect(stops.nth(i).locator("h2")).toBeVisible();
+    const opacity = await stops
+      .nth(i)
+      .locator(".action-card")
+      .evaluate((el) => getComputedStyle(el).opacity);
+    expect(opacity).toBe("1");
+  }
+});
+
+test("stops are one column below 1024px and content is capped at the board width", async ({
+  page,
+}, info) => {
+  const w = (info.project.metadata as { width: number }).width;
+  const stops = page.getByTestId("home-stop");
+  const a = await stops.nth(0).locator(".stop-scene__art").boundingBox();
+  const t = await stops.nth(0).locator(".stop-scene__text").boundingBox();
+  if (w < 1024) expect(t!.y).toBeGreaterThanOrEqual(a!.y + a!.height - 1);
+  const wrap = await page.locator(".home-stops").boundingBox();
+  expect(wrap!.width).toBeLessThanOrEqual(69 * 16 + 1);
+  if (w >= 1920) expect(Math.abs(wrap!.x * 2 + wrap!.width - w)).toBeLessThan(20);
+});
