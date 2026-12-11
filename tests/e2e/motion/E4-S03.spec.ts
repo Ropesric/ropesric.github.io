@@ -114,11 +114,8 @@ test("layout shift total stays under 0.01 over a full-page scroll", async ({
   browserName,
   meta,
 }) => {
-  test.skip(
-    browserName !== "chromium",
-    "layout-shift entries exist in Chromium only; runs on Chromium",
-  );
-  test.skip(![390, 1440].includes(meta.width), "CLS is measured at 390 and 1440 only");
+  test.skip(browserName !== "chromium", "layout-shift entries runs on Chromium only");
+  test.skip(![390, 1440].includes(meta.width), "CLS runs on 390 and 1440 only");
   await page.addInitScript(() => {
     const w = window as unknown as { __cls: number };
     w.__cls = 0;
