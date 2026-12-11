@@ -71,11 +71,14 @@ export function scaleKeyframesX(built: BuiltPath, sx: number): BuiltPath {
   };
 }
 
-/** Scroll direction from the last two scroll positions. Unchanged when the position did not move. */
+/** Scroll moves smaller than this many px are jitter and never change the car direction. */
+export const SCROLL_JITTER_PX = 2;
+
+/** Scroll direction from the anchor and current scroll positions. Unchanged when the move is under the jitter threshold. */
 export function directionFromScroll(prevY: number, y: number, current: ScrollDir): ScrollDir {
-  if (y > prevY) return "down";
-  if (y < prevY) return "up";
-  return current;
+  const delta = y - prevY;
+  if (Math.abs(delta) < SCROLL_JITTER_PX) return current;
+  return delta > 0 ? "down" : "up";
 }
 
 /** A frame with a ride percent (0 to 100) and numeric channels. */

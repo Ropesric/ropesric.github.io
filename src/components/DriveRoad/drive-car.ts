@@ -8,6 +8,7 @@ import {
   anchorsFromMeasure,
   directionFromScroll,
   rideScrollLength,
+  SCROLL_JITTER_PX,
   sampleChannel,
   scaleKeyframesX,
 } from "./drive-car-measure";
@@ -55,6 +56,8 @@ export class DriveCar extends HTMLElement {
     this.dataset.dir = this.scrollDir;
     const onScroll = (): void => {
       const y = window.scrollY;
+      // Anchor-based: lastY only advances once the move reaches the jitter threshold, so slow scrolling still flips.
+      if (Math.abs(y - this.lastY) < SCROLL_JITTER_PX) return;
       this.scrollDir = directionFromScroll(this.lastY, y, this.scrollDir);
       this.lastY = y;
       if (this.dataset.dir !== this.scrollDir) this.dataset.dir = this.scrollDir;

@@ -5,6 +5,7 @@ import {
   directionFromScroll,
   minExit,
   scaleKeyframesX,
+  SCROLL_JITTER_PX,
 } from "../../src/components/DriveRoad/drive-car-measure";
 
 const lane = (over = {}) => ({
@@ -72,6 +73,15 @@ describe("directionFromScroll", () => {
     expect(directionFromScroll(100, 150, "up")).toBe("down");
     expect(directionFromScroll(150, 100, "down")).toBe("up");
     expect(directionFromScroll(100, 100, "up")).toBe("up");
+  });
+
+  it("ignores jitter under 2px and flips at 2px or more, both ways", () => {
+    expect(directionFromScroll(100, 101, "up")).toBe("up");
+    expect(directionFromScroll(100, 99, "down")).toBe("down");
+    expect(directionFromScroll(100, 101.9, "up")).toBe("up");
+    expect(directionFromScroll(100, 102, "up")).toBe("down");
+    expect(directionFromScroll(100, 98, "down")).toBe("up");
+    expect(SCROLL_JITTER_PX).toBe(2);
   });
 });
 
