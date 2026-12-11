@@ -100,11 +100,10 @@ export class DriveCar extends HTMLElement {
     const k = built.keyframes;
     const apply = (progress: number): void => {
       const p = progress * 100;
-      car.style.left = `${sampleChannel(k.car, p, "x")}px`;
-      car.style.top = `${sampleChannel(k.car, p, "y")}px`;
+      car.style.translate = `${sampleChannel(k.car, p, "x")}px ${sampleChannel(k.car, p, "y")}px`;
       car.style.opacity = String(sampleChannel(k.car, p, "opacity"));
       car.style.transform = `translate(-50%,-50%) rotate(${sampleChannel(k.car, p, "rotation")}deg)`;
-      side.style.left = `${sampleChannel(k.side, p, "x")}px`;
+      side.style.translate = `${sampleChannel(k.side, p, "x")}px 0`;
       side.style.opacity = String(sampleChannel(k.side, p, "opacity"));
     };
     this.trigger?.kill();

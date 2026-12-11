@@ -10,7 +10,7 @@ import type { BuiltPath, PathBand } from "./path";
 export type KeyframeUnit = "pct" | "px";
 
 export interface KeyframeOptions {
-  /** `pct`: left/top as a percent of the lane box (stretches with the page). `px`: measured pixels. */
+  /** `pct`: translate in container units (cqw/cqh) of the lane box, which is a size container (stretches with the page). `px`: measured pixels. */
   unit: KeyframeUnit;
   /** Override the generated @keyframes names (the runtime uses its own so it can replace the build ones). */
   names?: { car: string; side: string };
@@ -31,24 +31,26 @@ export function keyframeNames(band: PathBand): { car: string; side: string } {
 
 const fixed = (v: number, digits = 3): string => String(Number(v.toFixed(digits)));
 
-/** `@keyframes` for the top-view car (left, top, rotate, opacity) and the side-view car (left, opacity). */
+/** `@keyframes` for the top-view car (translate, rotate, opacity) and the side-view car (translate, opacity).
+ * Position uses the individual `translate` property, never left/top, so scrolling moves the cars on the
+ * compositor and causes no layout shift. The cars sit at left:0/top:0 (see drive-road.css). */
 export function keyframesToCss(built: BuiltPath, opts: KeyframeOptions): string {
   const { car, side } = opts.names ?? keyframeNames(built.band);
   const w = built.config.laneWidth;
   const h = laneHeight(built);
   const x = (v: number): string =>
-    opts.unit === "pct" ? `${fixed((v / w) * 100)}%` : `${fixed(v, 1)}px`;
+    opts.unit === "pct" ? `${fixed((v / w) * 100)}cqw` : `${fixed(v, 1)}px`;
   const y = (v: number): string =>
-    opts.unit === "pct" ? `${fixed((v / h) * 100)}%` : `${fixed(v, 1)}px`;
+    opts.unit === "pct" ? `${fixed((v / h) * 100)}cqh` : `${fixed(v, 1)}px`;
   const topFrames = built.keyframes.car
     .map(
       (f) =>
-        `${fixed(f.percent)}%{left:${x(f.x)};top:${y(f.y)};opacity:${f.opacity};` +
+        `${fixed(f.percent)}%{translate:${x(f.x)} ${y(f.y)};opacity:${f.opacity};` +
         `transform:translate(-50%,-50%) rotate(${f.rotation}deg)}`,
     )
     .join("");
   const sideFrames = built.keyframes.side
-    .map((f) => `${fixed(f.percent)}%{left:${x(f.x)};opacity:${f.opacity}}`)
+    .map((f) => `${fixed(f.percent)}%{translate:${x(f.x)} 0;opacity:${f.opacity}}`)
     .join("");
   return `@keyframes ${car}{${topFrames}}@keyframes ${side}{${sideFrames}}`;
 }

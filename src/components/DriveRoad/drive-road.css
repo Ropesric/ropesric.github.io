@@ -34,6 +34,8 @@
   width: min(100%, 390px);
   pointer-events: none;
   z-index: 1;
+  /* Size container: the car keyframes use cqw/cqh so they track the stretched lane without left/top. */
+  container-type: size;
 }
 
 /* Lane widths and offsets come from the generator config (carlib LW and lane_left). */
@@ -359,9 +361,13 @@ drive-car {
   }
 }
 
-/* No scroll timelines: gsap drives the top-view car (inline left/top/opacity/transform). */
+/* No scroll timelines: gsap drives both cars (inline translate/opacity/transform), anchored at left:0/top:0. */
 drive-car[data-gsap] .drive-car {
   display: block;
+  left: 0;
+}
+
+drive-car[data-gsap] .drive-car2 {
   left: 0;
 }
 
@@ -391,6 +397,7 @@ drive-car[data-dir="up"] .drive-car2 svg {
     }
 
     .drive-car2 {
+      left: 0;
       animation: var(--dr-side-name) linear both;
       animation-timeline: --drive;
       animation-range: cover 50vh cover var(--dr-range-end);
