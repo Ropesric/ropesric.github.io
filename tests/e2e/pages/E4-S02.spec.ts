@@ -111,3 +111,84 @@ test("the car is at the parking row when scrolled to the end, and moves down whi
   await page.evaluate(() => scrollTo(0, 3000));
   await expect.poll(top).toBeGreaterThan(a);
 });
+
+const gsapRequests = (page: import("@playwright/test").Page): string[] => {
+  const urls: string[] = [];
+  page.on("request", (r) => {
+    if (/gsap|ScrollTrigger/i.test(r.url())) urls.push(r.url());
+  });
+  return urls;
+};
+
+const noTimelines = (page: import("@playwright/test").Page) =>
+  page.addInitScript(() => {
+    const orig = CSS.supports.bind(CSS);
+    CSS.supports = ((a: string, b?: string) =>
+      /animation-timeline/.test(a)
+        ? false
+        : b === undefined
+          ? orig(a)
+          : orig(a, b)) as typeof CSS.supports;
+  });
+
+test("with scroll timelines and motion allowed no gsap chunk is requested", async ({ page }) => {
+  test.skip(!(await motionOk(page)), "not built yet here: runs on Chromium");
+  const urls = gsapRequests(page);
+  await page.reload();
+  await settle(page);
+  await page.evaluate(() => scrollTo(0, 2500));
+  await page.waitForTimeout(200);
+  expect(urls).toHaveLength(0);
+});
+
+test("without scroll timelines gsap is requested and the car moves with scroll", async ({
+  page,
+}) => {
+  const reduce = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  test.skip(reduce, "fallback test runs on no-preference projects");
+  await noTimelines(page);
+  const urls = gsapRequests(page);
+  await page.reload();
+  await settle(page);
+  await expect.poll(() => urls.length).toBeGreaterThan(0);
+  const car = page.locator("[data-drive-car]");
+  await expect(page.locator("drive-car")).toHaveAttribute("data-gsap", "");
+  await page.evaluate(() => scrollTo(0, 1500));
+  await expect.poll(() => car.evaluate((e) => (e as HTMLElement).style.top)).not.toBe("");
+  const a = await car.evaluate((e) => (e as HTMLElement).style.top);
+  await page.evaluate(() => scrollTo(0, 3200));
+  await expect.poll(() => car.evaluate((e) => (e as HTMLElement).style.top)).not.toBe(a);
+});
+
+test("reduced motion requests no gsap and leaves the car parked at the STOP sign", async ({
+  page,
+}) => {
+  const urls = gsapRequests(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await noTimelines(page);
+  await page.reload();
+  await settle(page);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(200);
+  expect(urls).toHaveLength(0);
+  const side = page.locator("[data-drive-car-side]");
+  await expect(side).toBeVisible();
+  const box = await side.evaluate((e) => {
+    const r = e.getBoundingClientRect();
+    const s = document.querySelector(".dr-sign-text")!.getBoundingClientRect();
+    return { right: r.right, signLeft: s.left, left: r.left };
+  });
+  expect(box.left).toBeGreaterThanOrEqual(-1);
+  expect(box.right).toBeLessThanOrEqual(box.signLeft + 1);
+});
+
+test("no horizontal scroll at 1024 and at common widths", async ({ page }) => {
+  for (const width of [390, 834, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(250);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, `width ${width}`).toBeLessThanOrEqual(0);
+  }
+});

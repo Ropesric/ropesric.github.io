@@ -77,3 +77,40 @@ export function directionFromScroll(prevY: number, y: number, current: ScrollDir
   if (y < prevY) return "up";
   return current;
 }
+
+/** A frame with a ride percent (0 to 100) and numeric channels. */
+export interface PercentFrame {
+  percent: number;
+}
+
+/** Linear value of one channel at `percent` of the ride, clamped to the first and last frame. Frames are sorted. */
+export function sampleChannel<T extends PercentFrame>(
+  frames: readonly T[],
+  percent: number,
+  key: Exclude<keyof T, "percent">,
+): number {
+  const get = (f: T): number => f[key] as unknown as number;
+  if (frames.length === 0) return 0;
+  if (percent <= frames[0].percent) return get(frames[0]);
+  const last = frames[frames.length - 1];
+  if (percent >= last.percent) return get(last);
+  for (let i = 1; i < frames.length; i++) {
+    const b = frames[i];
+    if (percent <= b.percent) {
+      const a = frames[i - 1];
+      const span = b.percent - a.percent;
+      const t = span === 0 ? 1 : (percent - a.percent) / span;
+      return get(a) + (get(b) - get(a)) * t;
+    }
+  }
+  return get(last);
+}
+
+/** Scroll distance of the ride, matching the CSS `animation-range` (`cover 50vh` to `rangeEnd`). */
+export function rideScrollLength(
+  rideLength: number,
+  laneHeightPx: number,
+  boxHeight: number,
+): number {
+  return laneHeightPx <= 0 ? 0 : (rideLength / laneHeightPx) * boxHeight;
+}
