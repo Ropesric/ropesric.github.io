@@ -83,6 +83,16 @@ describe("Home closing has no hard-coded copy", () => {
   });
 });
 
+describe("Home road art has no hard-coded copy", () => {
+  it("does not contain the road labels", () => {
+    const sources = ["src/pages/index.astro", "src/components/DriveRoad/DriveRoad.astro"].map(read);
+    for (const src of sources) {
+      expect(src).not.toContain(home.road.tunnel);
+      expect(src).not.toMatch(/>\s*STOP\s*</);
+    }
+  });
+});
+
 describe("Home CTA has no hard-coded copy", () => {
   it("does not contain the cta strings", () => {
     const sources = ["src/pages/index.astro", "src/components/HomeCta/HomeCta.astro"].map(read);

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HomeRidePass from "@components/HomeRidePass/HomeRidePass.astro";
+import DriveRoad from "@components/DriveRoad/DriveRoad.astro";
 import HomeStops from "@components/HomeStops/HomeStops.astro";
 import HomeClosing from "@components/HomeClosing/HomeClosing.astro";
 import HomeCta from "@components/HomeCta/HomeCta.astro";
@@ -28,14 +29,17 @@ const { labels } = await getPageMeta("devScenes");
     meta={home.ridePass.meta}
     scrollStart={home.scrollStart}
   />
-  <HomeStops stops={home.stops} sample={labels?.cardSample ?? ""} />
-  <HomeClosing
-    headline={home.closing.headline}
-    line1={home.closing.line1}
-    line2={home.closing.line2}
-    gateHint={home.closing.gateHint}
-    href="/city"
-  />
+  <DriveRoad stop={home.road.stop} tunnel={home.road.tunnel}>
+    <HomeStops stops={home.stops} sample={labels?.cardSample ?? ""} />
+    <HomeClosing
+      slot="closing"
+      headline={home.closing.headline}
+      line1={home.closing.line1}
+      line2={home.closing.line2}
+      gateHint={home.closing.gateHint}
+      href="/city"
+    />
+  </DriveRoad>
   <HomeCta
     headline={home.cta.headline}
     body={home.cta.body}
