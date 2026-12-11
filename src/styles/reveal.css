@@ -1,0 +1,39 @@
+/*
+ * Scroll reveals (E4-S03). Default state is fully visible: no opacity, no transform.
+ * The animation only exists where scroll-driven timelines are supported AND motion is allowed.
+ * Opacity and transform only, so nothing shifts layout. .reveal--art runs first (scene before text).
+ */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes reveal-in {
+      from {
+        opacity: 0;
+        transform: translateY(var(--reveal-distance));
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: var(--reveal-range-start) var(--reveal-range-end);
+    }
+
+    .reveal--art {
+      animation-range: var(--reveal-range-start) var(--reveal-range-end);
+    }
+
+    .reveal--text {
+      animation-range: var(--reveal-text-range-start) var(--reveal-text-range-end);
+    }
+  }
+}
