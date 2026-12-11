@@ -76,6 +76,13 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
+
+  --reveal-distance: 24px;
+  --reveal-duration: 360ms;
+  --reveal-range-start: entry 0%;
+  --reveal-range-end: entry 35%;
+  --reveal-text-range-start: entry 8%;
+  --reveal-text-range-end: entry 43%;
 }
 
 [data-theme="night"] {
