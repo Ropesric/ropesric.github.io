@@ -3,7 +3,13 @@
 document.querySelector<HTMLAnchorElement>("a.skip-link")?.addEventListener("click", (event) => {
   const href = (event.currentTarget as HTMLAnchorElement).getAttribute("href") ?? "";
   if (!href.startsWith("#") || href.length < 2) return;
-  const target = document.getElementById(decodeURIComponent(href.slice(1)));
+  let id: string;
+  try {
+    id = decodeURIComponent(href.slice(1));
+  } catch {
+    return; // malformed escape: leave the native jump alone
+  }
+  const target = document.getElementById(id);
   if (!target) return;
   target.setAttribute("tabindex", "-1");
   target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
