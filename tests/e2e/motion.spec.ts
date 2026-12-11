@@ -26,7 +26,13 @@ test("drive car faces the scroll direction (drive-car[data-dir])", async ({ page
   await page.goto("/");
   const noCar = (await page.locator("drive-car, .drive-car, .drive-car2").count()) === 0;
   test.skip(noCar, "drive car not built yet (E4-S02)");
-  await page.evaluate(() => window.scrollBy(0, 1200));
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        addEventListener("scroll", () => done(), { once: true });
+        window.scrollBy(0, 1200);
+      }),
+  );
   await expect
     .poll(() => page.evaluate(() => document.querySelector("drive-car")?.getAttribute("data-dir")))
     .toBe("down");

@@ -74,7 +74,21 @@ test("resizing from desktop to tablet changes the band and keyframes", async ({ 
 
 test("scrolling up flips the car (data-dir up)", async ({ page }) => {
   test.skip(!(await motionOk(page)), "not built yet here: runs on Chromium");
-  await page.evaluate(() => scrollTo(0, 2000));
+  // "down" is also the default on connect, so wait until the scroll event for the first move
+  // has fired and a couple of frames have passed before scrolling up. Otherwise both moves can
+  // coalesce into one scroll event.
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        addEventListener(
+          "scroll",
+          () => requestAnimationFrame(() => requestAnimationFrame(() => done())),
+          { once: true },
+        );
+        scrollTo(0, 2000);
+      }),
+  );
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThanOrEqual(1990);
   await expect(page.locator("drive-car")).toHaveAttribute("data-dir", "down");
   await page.evaluate(() => scrollTo(0, 1500));
   await expect(page.locator("drive-car")).toHaveAttribute("data-dir", "up");
