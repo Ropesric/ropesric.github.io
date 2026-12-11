@@ -4,15 +4,9 @@ import EnquiriesScene from "./EnquiriesScene.astro";
 import OrderScene from "./OrderScene.astro";
 import ChatScene from "./ChatScene.astro";
 import HandbookScene from "./HandbookScene.astro";
+import { revealClassesFor, resolveScene } from "./reveal-config";
 
-// Board names (website, app, agent, llm) are accepted as aliases of the card names.
 type StopSceneName = "enquiries" | "order" | "chat" | "handbook";
-const ALIASES: Record<string, StopSceneName> = {
-  website: "enquiries",
-  app: "order",
-  agent: "chat",
-  llm: "handbook",
-};
 
 interface Props {
   scene: StopSceneName | "website" | "app" | "agent" | "llm";
@@ -24,7 +18,8 @@ interface Props {
 }
 
 const { scene, title, body, flip = false, class: className = "", ...rest } = Astro.props;
-const name = (ALIASES[scene] ?? scene) as StopSceneName;
+const name = resolveScene(scene);
+const reveal = revealClassesFor(name);
 ---
 
 <section
@@ -32,7 +27,7 @@ const name = (ALIASES[scene] ?? scene) as StopSceneName;
   data-scene={name}
   {...rest}
 >
-  <div class="stop-scene__art">
+  <div class:list={["stop-scene__art", reveal.art]}>
     <slot name="art">
       {name === "enquiries" && <EnquiriesScene />}
       {name === "order" && <OrderScene />}
@@ -40,7 +35,7 @@ const name = (ALIASES[scene] ?? scene) as StopSceneName;
       {name === "handbook" && <HandbookScene />}
     </slot>
   </div>
-  <div class="stop-scene__text">
+  <div class:list={["stop-scene__text", reveal.text]}>
     <slot name="eyebrow" />
     <h2 class="stop-scene__title">{title}</h2>
     <p class="stop-scene__body">{body}</p>
