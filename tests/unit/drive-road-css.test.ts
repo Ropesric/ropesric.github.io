@@ -21,23 +21,24 @@ describe("keyframesToCss", () => {
     expect(css.match(/@keyframes/g)).toHaveLength(2);
   });
 
-  it("pct mode uses percent left/top, px mode uses pixels", () => {
+  it("pct mode uses cqw/cqh translate, px mode uses pixels, never left/top", () => {
     const built = buildPath("desktop");
     const pct = keyframesToCss(built, { unit: "pct" });
     const px = keyframesToCss(built, { unit: "px" });
-    expect(pct).toMatch(/left:[\d.]+%;top:[\d.]+%/);
-    expect(pct).not.toMatch(/left:[\d.]+px/);
-    expect(px).toMatch(/left:[\d.]+px;top:[\d.]+px/);
-    expect(px).not.toMatch(/top:[\d.]+%/);
+    expect(pct).toMatch(/translate:[\d.]+cqw [\d.]+cqh;/);
+    expect(pct).not.toMatch(/translate:[^;}]*px/);
+    expect(px).toMatch(/translate:[\d.]+px [\d.]+px;/);
+    expect(px).not.toMatch(/cq[wh]/);
+    for (const css of [pct, px]) expect(css).not.toMatch(/(^|[{;])(left|top):/);
   });
 
   it("first car frame is the road start, last side frame is the parking x", () => {
     const built = buildPath("desktop");
     const px = keyframesToCss(built, { unit: "px" });
     expect(px).toContain(
-      "0%{left:560px;top:0px;opacity:1;transform:translate(-50%,-50%) rotate(180deg)}",
+      "0%{translate:560px 0px;opacity:1;transform:translate(-50%,-50%) rotate(180deg)}",
     );
-    expect(px).toContain("100%{left:300px;opacity:1}");
+    expect(px).toContain("100%{translate:300px 0;opacity:1}");
   });
 
   it("honours custom names and measured anchors", () => {
@@ -45,7 +46,7 @@ describe("keyframesToCss", () => {
     const css = keyframesToCss(measured, { unit: "px", names: { car: "c1", side: "s1" } });
     expect(css).toContain("@keyframes c1{");
     expect(css).toContain("@keyframes s1{");
-    expect(css).toContain("100%{left:320px;opacity:1}");
+    expect(css).toContain("100%{translate:320px 0;opacity:1}");
   });
 
   it("is deterministic and pure", () => {
