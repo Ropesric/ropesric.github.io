@@ -1,0 +1,86 @@
+---
+import "./drive-road.css";
+import { buildPath } from "./path";
+import type { PathAnchors, PathBand } from "./path";
+import { bandCss } from "./keyframes-css";
+
+interface Props {
+  /** Word on the stop sign (home.yaml road.stop). */
+  stop: string;
+  /** Word on the tunnel sign (home.yaml road.tunnel). */
+  tunnel: string;
+}
+
+const { stop, tunnel } = Astro.props;
+const BANDS: PathBand[] = ["phone", "tablet", "desktop"];
+// Build-time defaults: a correct static road without JS. <drive-car> may replace them with measured values.
+// Phone: the closing block is pushed down 150px (drive-road.css) so the tunnel sign clears its headline;
+// the parking row moves down with it (HomeG_Phone board: park y 4430 on a 4490px lane).
+const ANCHORS: Partial<Record<PathBand, PathAnchors>> = { phone: { park: [278, 4432] } };
+const built = BANDS.map((b) => buildPath(b, ANCHORS[b]));
+// Comma-separated coordinates: same path, and long digit runs are not mistaken for phone numbers by scans.
+const pathData = (d: string): string => d.replace(/(\d) (?=[-\d])/g, "$1,");
+const css = built.map(bandCss).join("");
+---
+
+<div class="drive-road" data-drive-road>
+  <style is:inline set:html={css}></style>
+  <slot />
+  <slot name="closing" />
+  <div class="drive-road__gap"></div>
+  <div class="drive-road__lane" aria-hidden="true" data-drive-lane>
+    {built.map((b) => (
+      <svg
+        class={`drive-road__road drive-road__road--${b.band}`}
+        viewBox={`0 0 ${b.config.laneWidth} ${b.config.park[1] + 60}`}
+        preserveAspectRatio="none"
+        focusable="false"
+      >
+        <path class="drive-road__edge" d={pathData(b.d)}></path>
+        <path class="drive-road__surface" d={pathData(b.d)}></path>
+        <path class="drive-road__dash" d={pathData(b.d)}></path>
+      </svg>
+    ))}
+
+    <div class="drive-road__portal">
+      <svg viewBox="-70 -62 140 132" focusable="false">
+        <path class="dr-tunnel" d="M-34 -40 L-34 0 A34 34 0 0 0 34 0 L34 -40 Z"></path>
+        <path class="dr-arch dr-arch--line" d="M-50 -38 L-50 0 A50 50 0 0 0 50 0 L50 -38"></path>
+        <path class="dr-arch dr-arch--wall" d="M-50 -38 L-50 0 A50 50 0 0 0 50 0 L50 -38"></path>
+        <path class="dr-arch dr-arch--rim" d="M-50 -38 L-50 0 A50 50 0 0 0 50 0 L50 -38"></path>
+      </svg>
+      <span class="drive-road__pill">{tunnel}</span>
+    </div>
+
+    <svg class="drive-road__street" viewBox="-192 -108 244 110" focusable="false">
+      <rect class="dr-building" x="-190" y="-82" width="150" height="80"></rect>
+      <path class="dr-window" d="M-150 -81 V-3 M-110 -81 V-3 M-70 -81 V-3"></path>
+      <path class="dr-shine" d="M-180 -70 L-56 -70"></path>
+      <path class="dr-tunnel" d="M-50 -2 L-50 -42 Q-50 -90 0 -90 Q50 -90 50 -42 L50 -2 Z"></path>
+      <path
+        class="dr-arch dr-arch--line"
+        d="M-50 -2 L-50 -42 Q-50 -90 0 -90 Q50 -90 50 -42 L50 -2"
+      ></path>
+      <path
+        class="dr-arch dr-arch--wall"
+        d="M-50 -2 L-50 -42 Q-50 -90 0 -90 Q50 -90 50 -42 L50 -2"
+      ></path>
+      <path
+        class="dr-arch dr-arch--rim"
+        d="M-50 -2 L-50 -42 Q-50 -90 0 -90 Q50 -90 50 -42 L50 -2"
+      ></path>
+    </svg>
+    <div class="drive-road__ground"></div>
+
+    <svg class="drive-road__sign" viewBox="-22 -80 44 82" focusable="false">
+      <path class="dr-pole" d="M0 0 V-38"></path>
+      <polygon
+        class="dr-octagon"
+        points="17.6,-50.7 7.3,-40.4 -7.3,-40.4 -17.6,-50.7 -17.6,-65.3 -7.3,-75.6 7.3,-75.6 17.6,-65.3"
+      ></polygon>
+      <text class="dr-sign-text" x="0" y="-54" text-anchor="middle">
+        {stop}
+      </text>
+    </svg>
+  </div>
+</div>

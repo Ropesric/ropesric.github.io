@@ -18,6 +18,7 @@
   --glass-blur: 18px;
   --glass-edge: rgba(255, 255, 255, 0.5);
   --glow-accent: none;
+  --tunnel: #12163a; /* tunnel interior and dark car parts, same in both themes */
 }
 
 [data-theme="night"] {
@@ -37,8 +38,10 @@
 }
 
 :root {
-  --font-head: "Jost", "Jost Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head:
+    "Jost", "Jost Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:
+    "DM Sans", "DM Sans Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-hand: "Yellowtail", "Segoe Script", "Brush Script MT", cursive;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 

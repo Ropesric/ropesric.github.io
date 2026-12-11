@@ -1,0 +1,275 @@
+/*
+ * DriveRoad: the decorative road that runs behind the four stops, into a tunnel, and ends at a STOP sign.
+ * Everything inside .drive-road__lane is aria-hidden art. Positions are percentages of the lane box
+ * (custom properties from keyframes-css.ts); <drive-car> may override them with measured pixels.
+ */
+.drive-road {
+  position: relative;
+  overflow-x: clip;
+  view-timeline: --drive block;
+}
+
+/* Room under the closing block for the side-view street. */
+.drive-road__gap {
+  height: 8rem;
+}
+
+/* Each stop owns a 900px band so the stops sit where the generator expects them (450, 1350, 2250, 3150). */
+.drive-road .home-stops {
+  gap: 0;
+  padding-block: 0;
+}
+
+.drive-road .home-stops > div {
+  display: flex;
+  align-items: center;
+  min-height: 900px;
+}
+
+.drive-road__lane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100%, 390px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Lane widths and offsets come from the generator config (carlib LW and lane_left). */
+@media (min-width: 1024px) {
+  .drive-road__lane {
+    left: calc(50% - 560px);
+    width: 1120px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .drive-road__lane {
+    left: calc(50% - 380px);
+    width: 760px;
+  }
+}
+
+.drive-road__road {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.drive-road__road path {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 599px) {
+  .drive-road__road--phone {
+    display: block;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .drive-road__road--tablet {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .drive-road__road--desktop {
+    display: block;
+  }
+}
+
+.drive-road__edge {
+  stroke: var(--glass-edge);
+  stroke-width: 68;
+}
+
+.drive-road__surface {
+  stroke: var(--sky-3);
+  stroke-width: 64;
+}
+
+.drive-road__dash {
+  stroke: var(--on-accent);
+  stroke-width: 3;
+  stroke-dasharray: 14 16;
+}
+
+/* Tunnel portal (top view): arch plus its label, anchored on the tunnel entry point. */
+.drive-road__portal {
+  position: absolute;
+  left: var(--dr-ent-x);
+  top: var(--dr-ent-y);
+  width: 0;
+  height: 0;
+}
+
+.drive-road__portal svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(140px * var(--dr-pk, 1));
+  height: calc(132px * var(--dr-pk, 1));
+  transform: translate(-50%, -47%);
+  overflow: visible;
+}
+
+.drive-road__pill {
+  position: absolute;
+  left: calc(78px * var(--dr-pk, 1));
+  top: calc(-30px * var(--dr-pk, 1));
+  box-sizing: border-box;
+  padding: 0.25rem 0.75rem;
+  border: 2.5px solid var(--tunnel);
+  border-radius: var(--radius-pill);
+  background: var(--yellow);
+  color: var(--tunnel);
+  font-family: var(--font-head);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Side-view street under the city: building, arch, ground line, STOP sign. */
+.drive-road__street {
+  position: absolute;
+  left: var(--dr-st-x);
+  top: var(--dr-st-y);
+  width: calc(244px * var(--dr-sk, 1));
+  height: calc(110px * var(--dr-sk, 1));
+  transform: translate(-78.69%, -98.18%);
+  overflow: visible;
+}
+
+.drive-road__ground {
+  position: absolute;
+  left: var(--dr-gr-x);
+  top: var(--dr-st-y);
+  width: var(--dr-gr-w);
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-pill);
+  background: var(--outline);
+}
+
+.drive-road__sign {
+  position: absolute;
+  left: var(--dr-sign-x);
+  top: var(--dr-st-y);
+  width: calc(44px * 1.35);
+  height: calc(82px * 1.35);
+  transform: translate(-50%, -97.6%);
+  overflow: visible;
+}
+
+.dr-tunnel {
+  fill: var(--tunnel);
+}
+
+.dr-arch {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.dr-arch--line {
+  stroke: var(--outline);
+  stroke-width: 34;
+}
+
+.dr-arch--wall {
+  stroke: var(--lilac);
+  stroke-width: 27;
+}
+
+.dr-arch--rim {
+  stroke: var(--accent);
+  stroke-width: 5;
+}
+
+.dr-building {
+  fill: var(--lilac);
+  stroke: var(--outline);
+  stroke-width: 3;
+}
+
+.dr-window {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 2;
+  stroke-opacity: 0.3;
+}
+
+.dr-shine {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.dr-pole {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 4;
+}
+
+.dr-octagon {
+  fill: var(--accent);
+  stroke: var(--on-accent);
+  stroke-width: 2.5;
+}
+
+.dr-sign-text {
+  fill: var(--on-accent);
+  font-family: var(--font-head);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Keep the road clear of text. Desktop: the stops sit at the lane edges, as on the 1440 board. */
+@media (min-width: 1024px) {
+  .drive-road .home-stop.stop-scene {
+    justify-content: space-between;
+  }
+
+  .drive-road .home-stop .stop-scene__art {
+    flex: 0 0 25rem;
+  }
+
+  .drive-road .home-stop .stop-scene__text {
+    flex: 0 0 23.75rem;
+  }
+}
+
+/* Tablet: each stop is one column (scene above text) on alternating sides of the road, as on the 834 board. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .drive-road .home-stop.stop-scene {
+    flex: none;
+    width: calc(50% - 4.5rem);
+    margin-right: auto;
+  }
+
+  .drive-road .home-stop.stop-scene--flip {
+    margin-right: 0;
+    margin-left: auto;
+  }
+}
+
+/* Phone: the road runs down the left edge, so content starts to its right. */
+@media (max-width: 599px) {
+  .drive-road {
+    padding-left: 4.5rem;
+  }
+
+  /* Room for the tunnel sign above the closing headline. */
+  .drive-road .home-closing {
+    padding-top: calc(var(--space-8) + 150px);
+  }
+}
