@@ -103,6 +103,10 @@ for (const route of ROUTES) {
       expect(inMain).toBe(true);
     });
 
+    test("main has no tabindex attribute on load", async ({ page }) => {
+      await expect(page.locator("main#main")).not.toHaveAttribute("tabindex", /.*/);
+    });
+
     test("keyboard order: logo, nav, theme toggle, Email us", async ({ page, browserName }) => {
       skipTabOnMacWebkit(browserName);
       const navVisible = await page.locator("header nav").isVisible();

@@ -95,7 +95,7 @@ const currentPath = Astro.url.pathname;
       emailHref={emailHref}
       emailLabel={site.ctaLabel}
     />
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
     <SiteFooter
@@ -111,6 +111,10 @@ const currentPath = Astro.url.pathname;
     />
   </body>
 </html>
+
+<script>
+  import "../scripts/skip-link";
+</script>
 
 <style is:global>
   /* Page canvas from the boards: sky gradient, ink text, footer pinned below short pages. */
@@ -128,7 +132,7 @@ const currentPath = Astro.url.pathname;
   }
 
   /* main takes focus only as the skip-link target; it is not a control, so no ring. */
-  body > main:focus {
+  body > main[tabindex="-1"]:focus {
     outline: none;
   }
 </style>
