@@ -21,15 +21,22 @@ for (const route of ROUTES) {
   });
 }
 
-test("drive car faces the scroll direction (html[data-dir])", async ({ page, meta }) => {
+test("drive car faces the scroll direction (drive-car[data-dir])", async ({ page, meta }) => {
   test.skip(meta.theme === "night", "once per width");
   await page.goto("/");
   const noCar = (await page.locator("drive-car, .drive-car, .drive-car2").count()) === 0;
   test.skip(noCar, "drive car not built yet (E4-S02)");
-  await page.mouse.wheel(0, 1200);
+  await page.evaluate(() => window.scrollBy(0, 1200));
   await expect
-    .poll(() => page.evaluate(() => document.documentElement.dataset.dir ?? "down"))
+    .poll(() => page.evaluate(() => document.querySelector("drive-car")?.getAttribute("data-dir")))
     .toBe("down");
-  await page.mouse.wheel(0, -600);
-  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.dir)).toBe("up");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(1190);
+  // Let the scroll event for the first move fire before the second move starts.
+  await page.evaluate(
+    () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  );
+  await page.evaluate(() => window.scrollBy(0, -600));
+  await expect
+    .poll(() => page.evaluate(() => document.querySelector("drive-car")?.getAttribute("data-dir")))
+    .toBe("up");
 });

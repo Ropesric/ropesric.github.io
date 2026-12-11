@@ -192,3 +192,62 @@ test("no horizontal scroll at 1024 and at common widths", async ({ page }) => {
     expect(overflow, `width ${width}`).toBeLessThanOrEqual(0);
   }
 });
+
+test("real fallback: Firefox has no scroll timelines, so gsap is requested and the car moves", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "firefox", "real engine fallback runs on Firefox only");
+  const reduce = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  test.skip(reduce, "fallback test runs on no-preference projects");
+  const native = await page.evaluate(() => CSS.supports("animation-timeline: scroll()"));
+  test.skip(native, "real fallback runs on engines without scroll timelines; this build has them");
+  const urls = gsapRequests(page);
+  await page.reload();
+  await settle(page);
+  await expect.poll(() => urls.length).toBeGreaterThan(0);
+  const car = page.locator("[data-drive-car]");
+  const tf = () =>
+    car.evaluate((e) => getComputedStyle(e).transform + (e as HTMLElement).style.top);
+  await page.evaluate(() => scrollTo(0, 1200));
+  await expect.poll(tf).not.toBe("");
+  const a = await tf();
+  await page.evaluate(() => scrollTo(0, 3000));
+  await expect.poll(tf).not.toBe(a);
+});
+
+test("real engine with scroll timelines requests no gsap chunk", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "native scroll timelines run on Chromium only");
+  const reduce = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  test.skip(reduce, "motion-allowed check runs on no-preference projects");
+  const urls = gsapRequests(page);
+  await page.reload();
+  await settle(page);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(200);
+  expect(urls).toHaveLength(0);
+});
+
+test("the car is hidden while inside the tunnel range and visible on the road", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "scroll-driven opacity sampling runs on Chromium only");
+  const reduce = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  test.skip(reduce, "motion test runs on no-preference projects");
+  const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  const samples: number[] = [];
+  for (let i = 0; i <= 40; i++) {
+    await page.evaluate((y) => scrollTo(0, y), Math.round((max * i) / 40));
+    await page.waitForTimeout(40);
+    samples.push(
+      await page
+        .locator("[data-drive-car]")
+        .evaluate((e) => parseFloat(getComputedStyle(e).opacity)),
+    );
+  }
+  expect(Math.max(...samples), "visible while driving").toBeGreaterThan(0.9);
+  const firstHidden = samples.findIndex((o) => o === 0);
+  expect(firstHidden, "hidden inside the tunnel").toBeGreaterThan(0);
+  expect(samples.indexOf(Math.max(...samples))).toBeLessThan(firstHidden);
+});
