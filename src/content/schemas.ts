@@ -127,6 +127,8 @@ export const homeSchema = strict({
   stops: z.array(homeStop).length(4),
   closing: strict({ headline: text, line1: text, line2: text, gateHint: text }),
   cta: strict({ headline: text, body: text }),
+  /** Labels drawn on the decorative road art (stop sign, tunnel portal). Counted in the Home word budget. */
+  road: strict({ stop: text, tunnel: text }),
 });
 
 export const servicesSchema = strict({

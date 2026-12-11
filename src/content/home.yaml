@@ -73,3 +73,7 @@ closing:
 cta:
   headline: Have an idea? Let’s make it move.
   body: Tell us about your business, what to improve, and any deadline.
+# Words on the road art (decorative, aria-hidden).
+road:
+  stop: STOP
+  tunnel: TO THE CITY ↓

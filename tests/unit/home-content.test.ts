@@ -14,6 +14,15 @@ describe("home.yaml", () => {
     expect(home.stops).toHaveLength(4);
   });
 
+  it("has the road art labels", () => {
+    expect(home.road.stop).toBe("STOP");
+    expect(home.road.tunnel.length).toBeGreaterThan(0);
+  });
+
+  it("rejects an unknown road key", () => {
+    expect(() => homeSchema.parse({ ...home, road: { ...home.road, extra: "x" } })).toThrow();
+  });
+
   it("rejects unknown keys", () => {
     expect(() => homeSchema.parse({ ...home, extra: "x" })).toThrow();
   });
