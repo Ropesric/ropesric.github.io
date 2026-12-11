@@ -34,7 +34,6 @@ test("there are four stops and each has art and text parts", async ({ page }) =>
 test("reveal classes sit on the art and text of every stop, never on the hero", async ({
   page,
 }) => {
-  test.skip(true, "reveal classes not built yet (E4-S03-T2)");
   await page.goto("/");
   await settle(page);
   await expect(page.locator(`${STOP} .stop-scene__art.reveal--art`)).toHaveCount(4);
@@ -145,8 +144,7 @@ test("every [data-loop] is paused off-screen and running on-screen", async ({
   test.skip(await reducedMotion(page), "loops run on no-preference projects only");
   await page.goto("/");
   await settle(page);
-  const loops = await page.locator(`${STOP} .stop-scene__svg [data-loop]`).count();
-  test.skip(loops === 0, "idle loops not built yet (E4-S03-T3)");
+  expect(await page.locator(`${STOP} .stop-scene__svg [data-loop]`).count()).toBe(4);
   const read = () =>
     page.evaluate((sel) => {
       const out: { onScreen: boolean; state: string }[] = [];
@@ -182,12 +180,52 @@ test("every [data-loop] is paused off-screen and running on-screen", async ({
   expect(sawOn && sawOff).toBe(true);
 });
 
+test("data-in-view is set on a stop when on-screen and absent when off-screen", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "in-view toggle check runs on Chromium only");
+  await page.goto("/");
+  await settle(page);
+  const scenes = page.locator(`${STOP}.stop-scene, ${STOP} .stop-scene, .stop-scene`);
+  const count = await scenes.count();
+  expect(count).toBeGreaterThanOrEqual(4);
+  let sawOn = false;
+  let sawOff = false;
+  for (let i = 0; i < 4; i++) {
+    await page
+      .locator(STOP)
+      .nth(i)
+      .evaluate((e) => e.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(300);
+    const states = await page.evaluate(() =>
+      [...document.querySelectorAll(".stop-scene")].map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          on: r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4,
+          off: r.bottom < 0 || r.top > innerHeight,
+          flag: el.hasAttribute("data-in-view"),
+        };
+      }),
+    );
+    for (const s of states) {
+      if (s.on) {
+        sawOn = true;
+        expect(s.flag, "on-screen has data-in-view").toBe(true);
+      } else if (s.off) {
+        sawOff = true;
+        expect(s.flag, "off-screen lacks data-in-view").toBe(false);
+      }
+    }
+  }
+  expect(sawOn && sawOff).toBe(true);
+});
+
 test("reduced motion: loops are not running", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await settle(page);
-  const loops = await page.locator(`${STOP} .stop-scene__svg [data-loop]`).count();
-  test.skip(loops === 0, "idle loops not built yet (E4-S03-T3)");
+  expect(await page.locator(`${STOP} .stop-scene__svg [data-loop]`).count()).toBe(4);
   await scrollThrough(page);
   const running = await page.evaluate(() =>
     document
