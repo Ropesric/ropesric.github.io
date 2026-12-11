@@ -89,6 +89,7 @@ export function pieceVars(built: BuiltPath): string {
     `--dr-gr-x:${pct(groundStart, w)}`,
     `--dr-gr-w:${pct(c.groundEnd - groundStart, w)}`,
     `--dr-sign-x:${pct(c.signX, w)}`,
+    `--dr-park-x:${pct(c.park[0], w)}`,
     `--dr-range-end:${rangeEnd(built)}`,
   ].join(";");
 }
