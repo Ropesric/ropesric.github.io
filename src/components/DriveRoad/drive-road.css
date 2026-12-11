@@ -273,3 +273,94 @@
     padding-top: calc(var(--space-8) + 150px);
   }
 }
+
+/*
+ * Cars. Without scroll timelines (or with reduced motion) only the side-view car shows, parked at the STOP sign.
+ * The top-view car and both rides appear only where animation-timeline works and motion is allowed.
+ */
+.drive-car,
+.drive-car2 {
+  position: absolute;
+  filter: drop-shadow(0 4px 4px var(--glass-edge));
+}
+
+.drive-car {
+  display: none;
+  left: var(--dr-ent-x);
+  top: 0;
+  width: 40px;
+  height: 78px;
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.drive-car2 {
+  left: var(--dr-park-x);
+  top: var(--dr-st-y);
+  width: 84px;
+  height: 46px;
+  transform: translate(-50%, -100%);
+}
+
+.drive-car svg,
+.drive-car2 svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dc-body {
+  fill: var(--accent);
+  stroke: var(--tunnel);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.dc-glass {
+  fill: var(--sky-3);
+  stroke: var(--tunnel);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.dc-roof {
+  fill: var(--lilac);
+}
+
+.dc-beam {
+  fill: var(--yellow);
+  opacity: 0.55;
+}
+
+.dc-lamp {
+  fill: var(--yellow);
+  stroke: var(--tunnel);
+  stroke-width: 1.5;
+}
+
+.dc-stripe,
+.dc-hub {
+  fill: var(--on-accent);
+}
+
+.dc-wheel {
+  fill: var(--tunnel);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drive-car {
+      display: block;
+      left: 0;
+      animation: var(--dr-car-name) linear both;
+      animation-timeline: --drive;
+      animation-range: cover 50vh cover var(--dr-range-end);
+    }
+
+    .drive-car2 {
+      animation: var(--dr-side-name) linear both;
+      animation-timeline: --drive;
+      animation-range: cover 50vh cover var(--dr-range-end);
+    }
+  }
+}

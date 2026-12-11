@@ -76,3 +76,9 @@ describe("range and piece variables", () => {
     expect(bandCss(buildPath("desktop"))).toMatch(/^@media \(min-width:1024px\)\{/);
   });
 });
+
+describe("parking variable", () => {
+  it("places the parked car by percent of the lane width", () => {
+    expect(pieceVars(buildPath("desktop"))).toContain("--dr-park-x:26.786%");
+  });
+});
