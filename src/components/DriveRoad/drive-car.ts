@@ -2,9 +2,18 @@
 // scroll direction and pauses off-screen. No inline script. Does nothing without scroll timelines or with
 // reduced motion (the static parked car stays). T6 adds the fallback for browsers without scroll timelines.
 import { buildPath, bandForWidth } from "./path";
+import type { BuiltPath } from "./path";
 import { keyframesToCss, laneHeight, pieceVars } from "./keyframes-css";
-import { anchorsFromMeasure, directionFromScroll, scaleKeyframesX } from "./drive-car-measure";
+import {
+  anchorsFromMeasure,
+  directionFromScroll,
+  rideScrollLength,
+  sampleChannel,
+  scaleKeyframesX,
+} from "./drive-car-measure";
 import type { ScrollDir } from "./drive-car-measure";
+
+type ScrollTriggerStatic = typeof import("gsap/ScrollTrigger").ScrollTrigger;
 
 const NAMES = { car: "drive-car-live", side: "drive-side-live" };
 const DEBOUNCE_MS = 120;
@@ -18,10 +27,15 @@ export class DriveCar extends HTMLElement {
   private scrollDir: ScrollDir = "down";
   private observers: { disconnect(): void }[] = [];
   private cleanups: (() => void)[] = [];
+  private fallback = false;
+  private trigger: { kill(): void; progress: number } | null = null;
+  private gsapMods: { ScrollTrigger: ScrollTriggerStatic } | null = null;
 
   connectedCallback(): void {
-    if (typeof CSS === "undefined" || !CSS.supports("animation-timeline: scroll()")) return;
+    if (typeof CSS === "undefined") return;
+    // Reduced motion: no animation and no gsap request. The side car stays parked at the STOP sign.
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    this.fallback = !CSS.supports("animation-timeline: scroll()");
     this.root = this.closest<HTMLElement>(".drive-road");
     this.lane = this.querySelector<HTMLElement>("[data-drive-lane]");
     if (!this.root || !this.lane) return;
@@ -65,6 +79,48 @@ export class DriveCar extends HTMLElement {
     this.cleanups = [];
     this.ownedStyle?.remove();
     this.ownedStyle = null;
+    this.trigger?.kill();
+    this.trigger = null;
+  }
+
+  /** Browsers without scroll timelines: scrub the same measured keyframes with gsap ScrollTrigger (lazy chunk). */
+  private async drive(built: BuiltPath, lane: HTMLElement, root: HTMLElement): Promise<void> {
+    const car = lane.querySelector<HTMLElement>("[data-drive-car]");
+    const side = lane.querySelector<HTMLElement>("[data-drive-car-side]");
+    if (!car || !side) return;
+    if (!this.gsapMods) {
+      const [core, st] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      core.gsap.registerPlugin(st.ScrollTrigger);
+      this.gsapMods = { ScrollTrigger: st.ScrollTrigger };
+    }
+    if (!this.isConnected) return;
+    const k = built.keyframes;
+    const apply = (progress: number): void => {
+      const p = progress * 100;
+      car.style.left = `${sampleChannel(k.car, p, "x")}px`;
+      car.style.top = `${sampleChannel(k.car, p, "y")}px`;
+      car.style.opacity = String(sampleChannel(k.car, p, "opacity"));
+      car.style.transform = `translate(-50%,-50%) rotate(${sampleChannel(k.car, p, "rotation")}deg)`;
+      side.style.left = `${sampleChannel(k.side, p, "x")}px`;
+      side.style.opacity = String(sampleChannel(k.side, p, "opacity"));
+    };
+    this.trigger?.kill();
+    this.dataset.gsap = "";
+    const distance = rideScrollLength(
+      k.rideLength,
+      laneHeight(built),
+      root.getBoundingClientRect().height,
+    );
+    this.trigger = this.gsapMods.ScrollTrigger.create({
+      trigger: root,
+      start: "top center",
+      end: `+=${Math.max(1, Math.round(distance))}`,
+      onUpdate: (self) => {
+        if (!this.hasAttribute("data-offscreen")) apply(self.progress);
+      },
+      onRefresh: (self) => apply(self.progress),
+    });
+    apply(this.trigger.progress);
   }
 
   private schedule(): void {
@@ -121,6 +177,7 @@ export class DriveCar extends HTMLElement {
       svg.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
     }
     this.dataset.band = band;
+    if (this.fallback) void this.drive(scaleKeyframesX(built, sx), lane, root);
   }
 }
 

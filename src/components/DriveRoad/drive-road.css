@@ -359,6 +359,12 @@ drive-car {
   }
 }
 
+/* No scroll timelines: gsap drives the top-view car (inline left/top/opacity/transform). */
+drive-car[data-gsap] .drive-car {
+  display: block;
+  left: 0;
+}
+
 /* Going back up the page: the cars face the other way. */
 drive-car[data-dir="up"] .drive-car svg {
   transform: rotate(180deg);

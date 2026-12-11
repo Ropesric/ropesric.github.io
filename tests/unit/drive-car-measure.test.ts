@@ -74,3 +74,23 @@ describe("directionFromScroll", () => {
     expect(directionFromScroll(100, 100, "up")).toBe("up");
   });
 });
+
+import { rideScrollLength, sampleChannel } from "../../src/components/DriveRoad/drive-car-measure";
+
+describe("sampleChannel and rideScrollLength", () => {
+  const frames = [
+    { percent: 0, x: 0 },
+    { percent: 50, x: 100 },
+    { percent: 100, x: 100 },
+  ];
+  it("interpolates and clamps", () => {
+    expect(sampleChannel(frames, 25, "x")).toBe(50);
+    expect(sampleChannel(frames, -5, "x")).toBe(0);
+    expect(sampleChannel(frames, 120, "x")).toBe(100);
+    expect(sampleChannel([], 10, "x" as never)).toBe(0);
+  });
+  it("scales the ride to the box height", () => {
+    expect(rideScrollLength(3000, 4000, 4000)).toBe(3000);
+    expect(rideScrollLength(3000, 0, 4000)).toBe(0);
+  });
+});

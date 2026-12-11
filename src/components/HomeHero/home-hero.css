@@ -63,7 +63,8 @@
 
 .home-hero__sub {
   position: absolute;
-  right: -8.5rem;
+  /* Eases in from -6rem at 1024px so the line stays inside the viewport */
+  right: max(-8.5rem, calc(-6rem - (100vw - 1024px) / 2));
   /* Hangs below "move.": the title's bottom padding minus the gap under the word */
   top: calc(100% - var(--space-9) + var(--space-5));
   margin: 0;
