@@ -58,7 +58,8 @@ test("drive-car owns one style with px keyframes after load", async ({ page }) =
   await expect(style).toHaveCount(1);
   const css = (await style.textContent()) ?? "";
   expect(css).toContain("@keyframes drive-car-live");
-  expect(css).toMatch(/left:[\d.]+px/);
+  expect(css).toMatch(/translate:\s*[\d.-]+px\s+[\d.-]+px/);
+  expect(css).not.toMatch(/(?:^|[{;])\s*(?:left|top):/);
 });
 
 test("resizing from desktop to tablet changes the band and keyframes", async ({ page }) => {
@@ -168,10 +169,16 @@ test("without scroll timelines gsap is requested and the car moves with scroll",
   const car = page.locator("[data-drive-car]");
   await expect(page.locator("drive-car")).toHaveAttribute("data-gsap", "");
   await page.evaluate(() => scrollTo(0, 1500));
-  await expect.poll(() => car.evaluate((e) => (e as HTMLElement).style.top)).not.toBe("");
-  const a = await car.evaluate((e) => (e as HTMLElement).style.top);
+  // WebKit drops a zero y from the serialised value ("50px 0px" -> "50px"), so a missing y is 0.
+  const ty = () =>
+    car.evaluate((e) => {
+      const t = (e as HTMLElement).style.translate.trim();
+      return t === "" ? "" : String(parseFloat(t.split(/\s+/)[1] ?? "0"));
+    });
+  await expect.poll(ty).not.toBe("");
+  const a = await ty();
   await page.evaluate(() => scrollTo(0, 3200));
-  await expect.poll(() => car.evaluate((e) => (e as HTMLElement).style.top)).not.toBe(a);
+  await expect.poll(ty).not.toBe(a);
 });
 
 test("reduced motion requests no gsap and leaves the car parked at the STOP sign", async ({
