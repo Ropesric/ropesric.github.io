@@ -16,7 +16,11 @@ const BANDS: PathBand[] = ["phone", "tablet", "desktop"];
 // Build-time defaults: a correct static road without JS. <drive-car> may replace them with measured values.
 // Phone: the closing block is pushed down 150px (drive-road.css) so the tunnel sign clears its headline;
 // the parking row moves down with it (HomeG_Phone board: park y 4430 on a 4490px lane).
-const ANCHORS: Partial<Record<PathBand, PathAnchors>> = { phone: { park: [278, 4432] } };
+// The exit x is pushed right on tablet and phone so the side street stays inside the viewport.
+const ANCHORS: Partial<Record<PathBand, PathAnchors>> = {
+  phone: { park: [278, 4432], ex: 84 },
+  tablet: { ex: 56 },
+};
 const built = BANDS.map((b) => buildPath(b, ANCHORS[b]));
 // Comma-separated coordinates: same path, and long digit runs are not mistaken for phone numbers by scans.
 const pathData = (d: string): string => d.replace(/(\d) (?=[-\d])/g, "$1,");
@@ -28,6 +32,7 @@ const css = built.map(bandCss).join("");
   <slot />
   <slot name="closing" />
   <div class="drive-road__gap"></div>
+  <drive-car>
   <div class="drive-road__lane" aria-hidden="true" data-drive-lane>
     {built.map((b) => (
       <svg
@@ -110,4 +115,9 @@ const css = built.map(bandCss).join("");
       </text>
     </svg>
   </div>
+  </drive-car>
 </div>
+
+<script>
+  import "./drive-car";
+</script>

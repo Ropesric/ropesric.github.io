@@ -347,7 +347,34 @@
   fill: var(--tunnel);
 }
 
+/* <drive-car> wraps the lane without changing layout. */
+drive-car {
+  display: contents;
+}
+
+/* Side street on tablet and phone: trim the building's left end so it stays inside the viewport. */
+@media (max-width: 1023px) {
+  .drive-road__street {
+    clip-path: inset(0 0 0 calc(102px * var(--dr-sk, 1)));
+  }
+}
+
+/* Going back up the page: the cars face the other way. */
+drive-car[data-dir="up"] .drive-car svg {
+  transform: rotate(180deg);
+}
+
+drive-car[data-dir="up"] .drive-car2 svg {
+  transform: scaleX(-1);
+}
+
 @supports (animation-timeline: view()) {
+  /* Off-screen lane: nothing to animate. */
+  drive-car[data-offscreen] .drive-car,
+  drive-car[data-offscreen] .drive-car2 {
+    animation-play-state: paused;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .drive-car {
       display: block;
