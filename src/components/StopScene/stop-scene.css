@@ -132,3 +132,50 @@
 .stop-scene__svg .ss-lil {
   fill: var(--lilac);
 }
+
+/*
+ * Idle loops (E4-S03-T3): one small loop per scene, opacity or transform only.
+ * Paused by default; running only while in-view.ts has set data-in-view on the stop.
+ * Reduced motion: no animation at all, so the static final frame shows.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes stop-blink {
+    50% {
+      opacity: var(--loop-low-opacity);
+    }
+  }
+
+  @keyframes stop-twinkle {
+    50% {
+      transform: scale(var(--loop-scale));
+      opacity: var(--loop-low-opacity);
+    }
+  }
+
+  .stop-scene__svg [data-loop] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-duration: var(--loop-duration);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+
+  .stop-scene__svg [data-loop="blink"] {
+    animation-name: stop-blink;
+  }
+
+  .stop-scene__svg [data-loop="pulse"] {
+    animation-name: stop-blink;
+    animation-duration: var(--loop-duration-slow);
+  }
+
+  .stop-scene__svg [data-loop="twinkle"] {
+    animation-name: stop-twinkle;
+    animation-duration: var(--loop-duration-slow);
+  }
+
+  .stop-scene[data-in-view] .stop-scene__svg [data-loop] {
+    animation-play-state: running;
+  }
+}

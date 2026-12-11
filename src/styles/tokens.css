@@ -83,6 +83,11 @@
   --reveal-range-end: entry 35%;
   --reveal-text-range-start: entry 8%;
   --reveal-text-range-end: entry 43%;
+
+  --loop-duration: 3s;
+  --loop-duration-slow: 4s;
+  --loop-low-opacity: 0.55;
+  --loop-scale: 1.12;
 }
 
 [data-theme="night"] {
